@@ -250,6 +250,9 @@
     --text-secondary-rgb: var(--gray-80);
     --text-placeholder-rgb: var(--gray-70);
     --text-muted-rgb: var(--gray-70);
+    --text-error: #bf4535;
+    --text-success: #4d784d;
+    --text-warning: #956415;
 
 
     --icon-primary-rgb: var(--gray-100);
@@ -349,6 +352,9 @@
     --text-secondary-rgb: var(--gray-20);
     --text-placeholder-rgb: var(--gray-30);
     --text-muted-rgb: var(--gray-30);
+    --text-error: #e59f94;
+    --text-success: #91bc91;
+    --text-warning: #f0b95a;
     --icon-primary-rgb: var(--text-primary-rgb);
     --icon-secondary-rgb: var(--text-secondary-rgb);
     --icon-on-color-rgb: var(--white);
@@ -529,9 +535,6 @@ body {
     --text-selection: color-mix(in srgb, var(--interactive) 25%, transparent);
     --text-selection-highlight: color-mix(in srgb, var(--interactive) 20%, transparent);
 
-    --text-error: rgb(var(--color-error-rgb));
-    --text-success: rgb(var(--color-success-rgb));
-    --text-warning: rgb(var(--color-warning-rgb));
 
     --border-color: var(--border-subtle-1);
     --border-color-hover: var(--border-subtle-2);
