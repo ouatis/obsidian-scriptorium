@@ -4,7 +4,7 @@
 
 _長い思考のための、静かな机。_
 
-[English](./README.md) | [Chinese](./README.zh-CN.md)
+[English](./README.md) | [简体中文](./README.zh-CN.md) | **日本語**
 
 <a href="https://community.obsidian.md/themes/scriptorium"><img src="img/open-in-obsidian-button.svg" alt="Obsidian で Scriptorium を開く" width="150"></a>
 
@@ -67,39 +67,18 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 | `indent` | 長文・書籍風の段落頭 2 字下げ（`2em`）と引き締めた段落間余白（見出し直後や引用内は除外） |
 | タスクの `[!]` `[?]` `[>]` `[-]` | セマンティックチェックボックス：琥珀、緑、銅、打ち消し。それぞれ固有の字形（! ? > と空枠）付き——読書とライブプレビュー両方 |
 
-## 削除した変数
-
-カスタムプロパティ 21 個は宣言だけがあり、読み手がありませんでした——このテーマも Obsidian 1.15.1 も読んでいません——ので、2026-11-20 に削除しました。これらを設定していた snippet は以前から効いておらず、今回消えたのは名前だけです。古い snippet を確認しやすいよう、系統別に挙げます：
-
-| 系統 | 削除した変数 |
-| --- | --- |
-| リンク色 | `--text-link`、`--text-link-hover`、`--text-link-active`、`--text-link-subtle` |
-| 二次サーフェス | `--secondary-bg-light`、`--secondary-bg-medium`、`--secondary-bg-strong` |
-| メニューの文字 | `--menu-text-color`、`--menu-text-color-hover`、`--menu-background-hover` |
-| マーカー色 | `--text-mark`、`--text-mark-subtle`、`--text-mark-strong` |
-| 反転サーフェス | `--background-inverse` |
-| 検索クリアボタン | `--search-clear-button-color-hover` |
-| 見出しの罫線 | `--title-rule-color` |
-| スクロールバー | `--scrollbar-size` |
-| テーブル見出し | `--table-header-bg` |
-| リンク hover の別名 | `--text-a-hover` |
-| ハイライト背景 | `--text-highlight-bg-active` |
-| ハイライトのインク | `--highlight-color` |
-
-マーカー色の 3 つは別名で、本体は残っています：`--highlight`、`--highlight-subtle`、`--highlight-strong` がハイライト文字の色階を、`--text-highlight-bg` が背景を持ちます。
-
 ## プラグイン対応
 
 構造的な揃えのみ——[Dataview](https://github.com/blacksmithgu/obsidian-dataview) と [Quiet Outline](https://github.com/guopenghui/obsidian-quiet-outline) のペインとカードはテーマの面と罫線を引き継ぎます。再配色も再レイアウトもしません。
 
 ## 開発
 
-可読ソースは `src/theme.css` にあり、調整可能なものはすべて冒頭のトークン契約に懸かっています（注釈付きツアーは [snippet-example.css](snippet-example.css) を参照）。コード面のセレクタはペアで書きます——CodeMirror `.cm-*` と Prism `.token.*` が同じトークンを指す形です。面を追加するときはこの形をどうぞ。
+可読ソースは役割別の `src/*.css` モジュールに分かれており（`src/theme.css` から一括インポート）、調整可能なトークンは `src/tokens.css` にまとめています（注釈付きツアーは [snippet-example.css](snippet-example.css) を参照）。コード面のセレクタはペアで書きます——CodeMirror `.cm-*` と Prism `.token.*` が同じトークンを指す形です。面を追加するときはこの形をどうぞ。
 
-`src/theme.css` を編集した後は、次の検証・ビルドスクリプトを実行してください：
+`src/` 配下を編集した後は、次の検証・ビルドスクリプトを実行してください：
 
-- `npm run lint` —— `src/theme.css` に stylelint を実行
-- `npm run build` —— esbuild で `src/theme.css` を圧縮し `theme.css` を生成
+- `npm run lint` —— `src/**/*.css` に stylelint を実行
+- `npm run build` —— esbuild で `src/theme.css` をバンドル・圧縮し `theme.css` を生成
 - `npm run check:css` —— `@settings` 宣言の維持、余分なコメントがないこと、160 KiB 予算内であることを検証
 - `npm run audit:contrast` —— ライト/ダーク両チェーンを解決し、WCAG しきい値を下回る組み合わせがあれば失敗
 

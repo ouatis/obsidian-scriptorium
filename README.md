@@ -4,7 +4,7 @@
 
 _A quiet desk for long thoughts._
 
-[Chinese](./README.zh-CN.md) | [Japanese](./README.ja.md)
+**English** | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md)
 
 <a href="https://community.obsidian.md/themes/scriptorium"><img src="img/open-in-obsidian-button.svg" alt="Open Scriptorium in Obsidian" width="150"></a>
 
@@ -67,39 +67,18 @@ Per-file helper classes go in the `cssClasses` frontmatter key and compose:
 | `indent` | Book-style first-line indentation (`2em`) with tighter paragraph spacing for long-form CJK prose |
 | `[!]` `[?]` `[>]` `[-]` in tasks | Semantic task markers: amber, green, copper, and struck-muted chips, each with its own glyph (! ? > and an empty box) — in reading and live preview |
 
-## Removed variables
-
-Twenty-one custom properties were declared but read by nothing — not by this theme, not by Obsidian 1.15.1 — so they were removed on 2026-11-20. A snippet that sets one of them has had no visible effect for a long time; the only change is that the name is gone. They are listed by family so old snippets are easy to check:
-
-| Family | Removed |
-| --- | --- |
-| Link tones | `--text-link`, `--text-link-hover`, `--text-link-active`, `--text-link-subtle` |
-| Secondary surfaces | `--secondary-bg-light`, `--secondary-bg-medium`, `--secondary-bg-strong` |
-| Menu text | `--menu-text-color`, `--menu-text-color-hover`, `--menu-background-hover` |
-| Mark tones | `--text-mark`, `--text-mark-subtle`, `--text-mark-strong` |
-| Inverse surface | `--background-inverse` |
-| Search clear button | `--search-clear-button-color-hover` |
-| Title rule | `--title-rule-color` |
-| Scrollbar | `--scrollbar-size` |
-| Table header | `--table-header-bg` |
-| Link hover alias | `--text-a-hover` |
-| Highlight background | `--text-highlight-bg-active` |
-| Highlight ink | `--highlight-color` |
-
-The mark tones were aliases of tokens that remain: `--highlight`, `--highlight-subtle`, and `--highlight-strong` still carry the highlighted-text colours, and `--text-highlight-bg` still carries the background.
-
 ## Plugin support
 
 Structural styling only — panes and cards from [Dataview](https://github.com/blacksmithgu/obsidian-dataview) and [Quiet Outline](https://github.com/guopenghui/obsidian-quiet-outline) inherit the theme's surfaces and borders. No plugin is re-colored or re-laid-out.
 
 ## Development
 
-The readable source lives in `src/theme.css`, with all adjustable tokens hanging off the contract at the top of the file (and documented in [snippet-example.css](snippet-example.css)). Code-face selectors are written as pairs — CodeMirror `.cm-*` and Prism `.token.*` over the same tokens; copy that shape when adding a surface.
+The readable source lives in modular `src/*.css` files (imported by `src/theme.css`), with all adjustable tokens in `src/tokens.css` (and documented in [snippet-example.css](snippet-example.css)). Code-face selectors are written as pairs — CodeMirror `.cm-*` and Prism `.token.*` over the same tokens; copy that shape when adding a surface.
 
-After editing `src/theme.css`, run the verification and build scripts:
+After editing files in `src/`, run the verification and build scripts:
 
-- `npm run lint` — runs stylelint against `src/theme.css`
-- `npm run build` — minifies `src/theme.css` into `theme.css` with esbuild
+- `npm run lint` — runs stylelint against `src/**/*.css`
+- `npm run build` — bundles and minifies `src/theme.css` into `theme.css` with esbuild
 - `npm run check:css` — verifies the `@settings` block stays intact, no stray comments remain, and `theme.css` stays under the 160 KiB budget
 - `npm run audit:contrast` — resolves both light/dark token chains and fails if any text/surface pair drops below WCAG thresholds
 

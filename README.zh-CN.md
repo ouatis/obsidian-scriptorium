@@ -4,7 +4,7 @@
 
 _一张安静的书桌。_
 
-[English](./README.md) | [Japanese](./README.ja.md)
+[English](./README.md) | **简体中文** | [日本語](./README.ja.md)
 
 <a href="https://community.obsidian.md/themes/scriptorium"><img src="img/open-in-obsidian-button.svg" alt="在 Obsidian 中打开 Scriptorium" width="150"></a>
 
@@ -67,39 +67,18 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 | `indent` | 中文长文书稿式首行缩进（`2em`）并收紧段距，标题与引用后首段不缩进 |
 | 任务语法 `[!]` `[?]` `[>]` `[-]` | 语义复选框：琥珀、苔绿、铜橙、删除线淡墨，每种各有自己的字形（! ? > 与空框）——阅读与实时预览都生效 |
 
-## 已移除的变量
-
-有 21 个自定义属性只有声明、没有任何读取方——主题自身不读，Obsidian 1.15.1 也不读——已于 2026-11-20 移除。写过这些名字的 snippet 早就不生效，这次只是把名字清掉。按族列出，方便核对旧 snippet：
-
-| 族 | 已移除 |
-| --- | --- |
-| 链接色 | `--text-link`、`--text-link-hover`、`--text-link-active`、`--text-link-subtle` |
-| 次级表面 | `--secondary-bg-light`、`--secondary-bg-medium`、`--secondary-bg-strong` |
-| 菜单文字 | `--menu-text-color`、`--menu-text-color-hover`、`--menu-background-hover` |
-| 标记色 | `--text-mark`、`--text-mark-subtle`、`--text-mark-strong` |
-| 反相表面 | `--background-inverse` |
-| 搜索清除按钮 | `--search-clear-button-color-hover` |
-| 标题分隔线 | `--title-rule-color` |
-| 滚动条 | `--scrollbar-size` |
-| 表头 | `--table-header-bg` |
-| 链接 hover 别名 | `--text-a-hover` |
-| 高亮背景 | `--text-highlight-bg-active` |
-| 高亮墨色 | `--highlight-color` |
-
-标记色三个只是别名，本体仍在：`--highlight`、`--highlight-subtle`、`--highlight-strong` 仍然承载高亮文字的色阶，`--text-highlight-bg` 仍然是高亮背景。
-
 ## 插件适配
 
 只做结构性对齐——[Dataview](https://github.com/blacksmithgu/obsidian-dataview) 与 [Quiet Outline](https://github.com/guopenghui/obsidian-quiet-outline) 的面板与卡片继承主题的表面与边线，不重新着色、不重新排版。
 
 ## 开发
 
-可读源码在 `src/theme.css`，所有可调项挂在文件顶部的 token 契约上（完整导览见 [snippet-example.css](snippet-example.css)）。代码面选择器成对书写——CodeMirror `.cm-*` 与 Prism `.token.*` 指向同一组 token；新增表面时照这个形状抄。
+可读源码按职责拆在 `src/*.css` 模块中（由 `src/theme.css` 统一导入），所有可调项定义在 `src/tokens.css`（完整导览见 [snippet-example.css](snippet-example.css)）。代码面选择器成对书写——CodeMirror `.cm-*` 与 Prism `.token.*` 指向同一组 token；新增表面时照这个形状抄。
 
-修改 `src/theme.css` 后，运行以下脚本构建与校验：
+修改 `src/` 下文件后，运行以下脚本构建与校验：
 
-- `npm run lint` —— 对 `src/theme.css` 运行 stylelint
-- `npm run build` —— 使用 esbuild 将 `src/theme.css` 压缩生成 `theme.css`
+- `npm run lint` —— 对 `src/**/*.css` 运行 stylelint
+- `npm run build` —— 使用 esbuild 将 `src/theme.css` 打包压缩生成 `theme.css`
 - `npm run check:css` —— 校验 `@settings` 声明保留、无多余注释，且产物在 160 KiB 体积预算内
 - `npm run audit:contrast` —— 解析亮暗两套令牌链，任一对文本/表面组合跌破 WCAG 阈值即失败
 
