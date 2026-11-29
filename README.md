@@ -79,7 +79,7 @@ After editing files in `src/`, run the verification and build scripts:
 
 - `npm run lint` — runs stylelint against `src/**/*.css`
 - `npm run build` — bundles and minifies `src/theme.css` into `theme.css` with esbuild
-- `npm run check:css` — verifies the `@settings` block stays intact, no stray comments remain, and `theme.css` stays under the 160 KiB budget
+- `npm run check:css` — verifies the `@settings` block stays intact, no stray comments remain, `theme.css` stays under the 160 KiB budget, and the callout icons keep their `forced-colors` fallback
 - `npm run audit:contrast` — resolves both light/dark token chains and fails if any text/surface pair drops below WCAG thresholds
 
 Created by [@ouatis](https://github.com/ouatis/). Inspired by [Sanctum](https://github.com/jdanielmourao/obsidian-sanctum) and [Baseline](https://github.com/aaaaalexis/obsidian-baseline).

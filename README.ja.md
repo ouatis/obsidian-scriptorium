@@ -79,7 +79,7 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 
 - `npm run lint` —— `src/**/*.css` に stylelint を実行
 - `npm run build` —— esbuild で `src/theme.css` をバンドル・圧縮し `theme.css` を生成
-- `npm run check:css` —— `@settings` 宣言の維持、余分なコメントがないこと、160 KiB 予算内であることを検証
+- `npm run check:css` —— `@settings` 宣言の維持、余分なコメントがないこと、160 KiB 予算内であること、callout アイコンに `forced-colors` のフォールバックが残っていることを検証
 - `npm run audit:contrast` —— ライト/ダーク両チェーンを解決し、WCAG しきい値を下回る組み合わせがあれば失敗
 
 Created by [@ouatis](https://github.com/ouatis/). Inspired by [Sanctum](https://github.com/jdanielmourao/obsidian-sanctum) and [Baseline](https://github.com/aaaaalexis/obsidian-baseline).

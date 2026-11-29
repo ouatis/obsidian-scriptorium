@@ -222,10 +222,19 @@ if (out !== null) {
     );
   }
 
-  if (split !== null && bodyOk) {
+  const forcedColors = out.includes("@media(forced-colors:active)");
+  if (!forcedColors) {
+    problems.push(
+      `${outPath}: no @media(forced-colors:active) block — the callout icons are masked, so ` +
+        `Windows high-contrast repaints the mask itself and the icons disappear; regenerate them with "npm run icons"`,
+    );
+  }
+
+  if (split !== null && bodyOk && forcedColors) {
     successes.push(
       `${outPath}: @settings declaration intact, no other comment markers, ` +
-        `parses as CSS (${bytes} bytes, within the 160 KiB budget)`,
+        `parses as CSS (${bytes} bytes, within the 160 KiB budget), ` +
+        `callout icons survive the forced-colors theme`,
     );
   }
 }
