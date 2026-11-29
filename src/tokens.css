@@ -451,20 +451,11 @@
     --text-highlight-bg: var(--highlight);
     --color-accent-1: color-mix(in srgb, var(--interactive) 90%, var(--layer-1));
     --color-accent-2: color-mix(in srgb, var(--interactive) 82%, var(--layer-1));
-    --color-accent-3: color-mix(in srgb, var(--interactive) 70%, var(--layer-1));
-    --color-accent-4: color-mix(in srgb, var(--interactive) 55%, var(--layer-1));
-    --color-accent-dark-1: color-mix(in srgb, var(--interactive) 88%, var(--background));
-    --color-accent-dark-2: color-mix(in srgb, var(--interactive) 78%, var(--background));
-    --color-accent-dark-3: color-mix(in srgb, var(--interactive) 68%, var(--background));
 
 
-    --color-secondary-1: color-mix(in srgb, var(--color-secondary) 90%, var(--layer-1));
     --color-secondary-2: color-mix(in srgb, var(--color-secondary) 82%, var(--layer-1));
     --color-secondary-3: color-mix(in srgb, var(--color-secondary) 70%, var(--layer-1));
     --color-secondary-4: color-mix(in srgb, var(--color-secondary) 55%, var(--layer-1));
-    --color-secondary-dark-1: color-mix(in srgb, var(--color-secondary) 88%, var(--background));
-    --color-secondary-dark-2: color-mix(in srgb, var(--color-secondary) 78%, var(--background));
-    --color-secondary-dark-3: color-mix(in srgb, var(--color-secondary) 68%, var(--background));
 
 
     --text-secondary-accent: color-mix(in srgb, var(--color-secondary) 86%, var(--text-primary));
