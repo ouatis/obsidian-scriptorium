@@ -1,0 +1,159 @@
+.markdown-embed,
+.markdown-preview-view .internal-embed {
+    border: var(--border-width) solid var(--scrip-native-rule);
+    border-radius: var(--radius-m);
+    background-color: var(--scrip-native-surface);
+    box-shadow: none;
+}
+
+.markdown-embed-content {
+    padding: var(--size-3);
+}
+
+.markdown-embed .markdown-preview-view {
+    max-width: none;
+    margin-block: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    line-height: inherit;
+}
+
+.popover .markdown-embed {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.popover .markdown-embed-content {
+    padding: 0;
+}
+
+.canvas-node-container {
+    border-radius: var(--radius-m);
+    border-color: var(--border-subtle-1);
+    background-color: var(--layer-1);
+    box-shadow: var(--scrip-shadow-s);
+}
+
+.canvas-node.is-selected .canvas-node-container,
+.canvas-node:focus-within .canvas-node-container {
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 var(--focus-ring-width-large) color-mix(in srgb, var(--interactive-accent) 28%, transparent);
+}
+
+.canvas-node-label {
+    font-family: var(--font-headings);
+    color: var(--text-primary);
+}
+
+.canvas-node .markdown-embed {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.canvas-node .markdown-embed-content {
+    padding: 0;
+}
+
+.graph-view.color-fill {
+    color: var(--color-secondary);
+}
+
+.graph-view.color-circle {
+    color: var(--color-accent);
+}
+
+.graph-view.color-line {
+    color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+
+.graph-view.color-text {
+    color: var(--text-primary);
+}
+
+.graph-view.color-fill-highlight {
+    color: var(--interactive-accent);
+}
+
+.graph-view.color-line-highlight {
+    color: var(--interactive-accent);
+}
+
+.canvas-controls {
+    background-color: var(--layer-1);
+    border: var(--border-width) solid var(--border-subtle-1);
+    border-radius: var(--radius-m);
+    box-shadow: var(--scrip-shadow-tactile);
+    padding: var(--size-1);
+}
+
+.canvas-controls .canvas-control-item {
+    color: var(--text-secondary);
+    border-radius: var(--radius-s);
+}
+
+.canvas-controls .canvas-control-item:hover {
+    color: var(--text-primary);
+    background-color: var(--background-hover);
+}
+
+.canvas-card-menu {
+    background-color: var(--layer-1);
+    border: var(--border-width) solid var(--border-subtle-1);
+    border-radius: var(--radius-m);
+    box-shadow: var(--scrip-shadow-l);
+}
+
+.graph-controls {
+    background-color: var(--layer-1);
+    border: var(--border-width) solid var(--border-subtle-1);
+    border-radius: var(--radius-m);
+    box-shadow: var(--scrip-shadow-tactile);
+}
+
+.bases-view {
+    border-radius: var(--radius-s);
+}
+
+.mod-sidedock .bases-table-container,
+.mod-sidedock .bases-tbody {
+    background-color: transparent;
+}
+
+.bases-thead .bases-td {
+    box-shadow: none;
+    border-radius: var(--radius-s);
+    overflow: visible;
+}
+
+.bases-thead .bases-td:hover {
+    --bases-table-header-color: var(--text-normal);
+}
+
+.bases-table-cell > * {
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.bases-cards-label {
+    color: var(--text-muted);
+}
+
+.workspace-leaf-content[data-type="markdown"] .bases-embed .bases-view {
+    border: var(--border-width) solid var(--scrip-native-rule);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.math-block {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: var(--size-2) 0;
+}

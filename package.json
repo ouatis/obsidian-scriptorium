@@ -4,8 +4,8 @@
   "private": true,
   "description": "A warm, minimal Obsidian theme for long-form reading and writing.",
   "scripts": {
-    "lint": "stylelint \"src/theme.css\"",
-    "build": "esbuild src/theme.css --minify --outfile=theme.css",
+    "lint": "stylelint \"src/**/*.css\"",
+    "build": "esbuild src/theme.css --bundle --minify --legal-comments=inline --outfile=theme.css",
     "icons": "node scripts/build-callout-icons.mjs",
     "check:css": "node scripts/check-css.mjs",
     "audit:contrast": "node scripts/audit-contrast.mjs",

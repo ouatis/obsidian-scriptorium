@@ -146,59 +146,8 @@ svg.lucide-${lucide} {
 `;
 }
 
-const themePath = path.join(process.cwd(), "src", "theme.css");
-const css = fs.readFileSync(themePath, "utf8");
-
-// The generated block carries no comments (scripts/check-css.mjs forbids every
-// comment after the @settings declaration), so it is located by its own rules:
-// the first callout hide rule through the last chrome paint rule, optionally
-// preceded by the token block this script writes.
-const HIDE_RULE = /^\.callout\[data-callout="[a-z-]+"\] \.callout-icon svg(?:,|\s\{)$/m;
-const CHROME_PAINT = /^svg\.lucide-[a-z0-9-]+ \{$/gm;
-const TOKEN_BLOCK = /^:root \{\n(?:\t--scrip-icon-[a-z0-9-]+: url\("data:image\/svg\+xml,[^"]+"\);\n)+\}\n\n/mg;
-
-const hideMatch = HIDE_RULE.exec(css);
-const chromePaints = [...css.matchAll(CHROME_PAINT)];
-if (hideMatch === null || chromePaints.length === 0) {
-	console.error("generated icon region not found (callout hide rule or chrome paint rule)");
-	process.exit(1);
-}
-let start = hideMatch.index;
-for (const tokens of css.matchAll(TOKEN_BLOCK)) {
-	if (tokens.index + tokens[0].length === start) start = tokens.index;
-}
-const closeBrace = css.indexOf("}", chromePaints.at(-1).index);
-const endsWithBlankLine = css.startsWith("\n\n", closeBrace + 1);
-if (closeBrace < 0 || !endsWithBlankLine) {
-	console.error("the last chrome rule is not followed by a blank line; refusing to guess the region end");
-	process.exit(1);
-}
-const end = closeBrace + 3;
-if (end <= start) {
-	console.error(`generated region has no extent (start ${start}, end ${end})`);
-	process.exit(1);
-}
-
-const region = css.slice(start, end);
-const regionCallouts = (region.match(/^\.callout\[data-callout="[a-z-]+"\] \.callout-icon \{$/gm) || []).length;
-const regionChrome = (region.match(CHROME_PAINT) || []).length;
-if (regionCallouts !== CALLOUTS.length || regionChrome !== CHROME.length) {
-	console.error(
-		`refusing to replace an unexpected region: ${regionCallouts} callout paint rules (expected ${CALLOUTS.length}), ${regionChrome} chrome paint rules (expected ${CHROME.length})`,
-	);
-	process.exit(1);
-}
-
-const next = css.slice(0, start) + block + css.slice(end);
-const commentOpens = (next.match(/\/\*/g) || []).length;
-const commentCloses = (next.match(/\*\//g) || []).length;
-if (commentOpens !== commentCloses) {
-	console.error(
-		`comment markers unbalanced: ${commentOpens} "/*" vs ${commentCloses} "*/" — refusing to write broken CSS`,
-	);
-	process.exit(1);
-}
-fs.writeFileSync(themePath, next);
+const iconsPath = path.resolve("src/icons.css");
+fs.writeFileSync(iconsPath, block.trimEnd() + "\n");
 console.log(
-	`callout groups: ${CALLOUTS.length} · chrome icons: ${CHROME.length} · icon tokens: ${TOKEN_NAMES.length} · ${(next.match(/mask(-image)?:/g) || []).length} mask declarations`,
+	`callout groups: ${CALLOUTS.length} · chrome icons: ${CHROME.length} · icon tokens: ${TOKEN_NAMES.length} · ${(block.match(/mask(-image)?:/g) || []).length} mask declarations`,
 );

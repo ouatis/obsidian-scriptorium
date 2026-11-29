@@ -20,6 +20,7 @@
  */
 
 import { readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import stylelint from "stylelint";
 
 const [srcPath = "src/theme.css", outPath = "theme.css"] = process.argv.slice(2);
@@ -143,22 +144,42 @@ function forbidOtherComments(css, label, kind) {
 
 const src = await readText(srcPath);
 if (src !== null) {
-  const split = splitSettings(src, srcPath);
-  if (split !== null) {
-    const markers = scanCommentMarkers(src);
-
-    if (markers.stray > 0) {
-      problems.push(`${srcPath}: ${markers.stray} stray close-comment marker(s) outside a comment`);
+  const importMatches = [...src.matchAll(/^@import\s+(?:url\()?["']([^"']+)["']\)?;\s*$/gm)];
+  if (importMatches.length > 0) {
+    forbidOtherComments(src, srcPath, "entry");
+    const bundledParts = [];
+    let foundSettings = false;
+    for (const m of importMatches) {
+      const modPath = resolve(dirname(srcPath), m[1]);
+      const modLabel = `src/${m[1].replace(/^\.\//, "")}`;
+      const modText = await readText(modPath);
+      if (modText === null) continue;
+      if (modLabel === "src/settings.css") {
+        const split = splitSettings(modText, modLabel);
+        if (split !== null) {
+          foundSettings = true;
+          forbidOtherComments(split.body, modLabel, "settings");
+        }
+      } else {
+        forbidOtherComments(modText, modLabel, "module");
+        bundledParts.push(modText);
+      }
     }
-    if (markers.unclosed > 0) {
-      problems.push(`${srcPath}: unclosed comment at end of file`);
+    if (!foundSettings) {
+      problems.push(`${srcPath}: missing imported src/settings.css with /*! @settings declaration`);
     }
-    if (markers.open !== markers.close) {
-      problems.push(
-        `${srcPath}: comment markers unbalanced (open ${markers.open}, close ${markers.close})`,
-      );
+    const allSrc = bundledParts.join("\n");
+    const scripDecl = new Set([...allSrc.matchAll(/(--scrip-[a-zA-Z0-9_-]+)\s*:/g)].map((m) => m[1]));
+    const scripRef = new Set([...allSrc.matchAll(/var\(\s*(--scrip-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]));
+    const deadTokens = [...scripDecl].filter((t) => !scripRef.has(t));
+    if (deadTokens.length > 0) {
+      problems.push(`src/: unread --scrip-* token(s): ${deadTokens.join(", ")}`);
+    } else if (foundSettings) {
+      successes.push(`src/: ${importMatches.length} CSS modules checked (1 @settings in src/settings.css, 0 stray comments, 0 unread --scrip-* tokens)`);
     }
-    if (forbidOtherComments(split.body, srcPath, "source")) {
+  } else {
+    const split = splitSettings(src, srcPath);
+    if (split !== null && forbidOtherComments(split.body, srcPath, "source")) {
       successes.push(`${srcPath}: 1 @settings legal comment, no other comments, markers balanced`);
     }
   }

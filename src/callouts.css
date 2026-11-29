@@ -1,0 +1,192 @@
+.callout {
+    --callout-default-rgb: var(--gray-60);
+
+
+    --callout-info-rgb: var(--color-secondary-rgb);
+
+
+    --callout-success-rgb: var(--color-success-rgb);
+
+
+    --callout-accent-rgb: var(--color-accent-rgb);
+
+
+    --callout-warning-rgb: var(--color-warning-rgb);
+
+
+    --callout-danger-rgb: var(--color-error-rgb);
+
+
+    --callout-quote-rgb: var(--gray-50);
+
+
+    --callout-question-rgb: 190, 140, 80;
+
+    --callout-radius: var(--radius-m);
+    --callout-padding: var(--size-4);
+    --callout-bg-opacity: 0.055;
+    --callout-border-opacity: 0.28;
+    --callout-title-weight: var(--font-semibold);
+    --callout-color: rgb(var(--callout-default-rgb));
+    --callout-icon-column: calc(var(--icon-size) + var(--size-2));
+
+    --callout-shadow: none;
+
+    background-color: color-mix(in srgb, var(--panel-surface) 95%, color-mix(in srgb, var(--callout-color) calc(var(--callout-bg-opacity) * 100%), transparent));
+    border: var(--border-width) solid color-mix(in srgb, var(--paper-frame-border) 64%, color-mix(in srgb, var(--callout-color) 18%, transparent));
+    border-left: var(--indicator-width-wide) solid color-mix(in srgb, var(--callout-color) calc(var(--callout-border-opacity) * 100%), transparent);
+    border-radius: var(--callout-radius);
+    padding: 0;
+    margin: var(--size-5) 0;
+    overflow: hidden;
+    box-shadow: var(--callout-shadow);
+}
+
+.callout-title {
+    display: flex;
+    align-items: flex-start;
+    padding: var(--size-1) var(--callout-padding);
+    gap: var(--size-2);
+    min-width: 0;
+    line-height: var(--line-height-relaxed);
+    font-weight: var(--callout-title-weight);
+    font-size: 1em;
+    letter-spacing: 0;
+    color: var(--scrip-ink-strong);
+    background:
+        linear-gradient(90deg,
+            color-mix(in srgb, var(--callout-color) 3%, transparent),
+            transparent 82%);
+    border-bottom: var(--border-width) solid color-mix(in srgb, color-mix(in srgb, var(--callout-color) 12%, transparent) 58%, transparent);
+}
+
+.callout-title .callout-icon {
+    flex: 0 0 auto;
+    width: var(--icon-size);
+    margin-top: 0.36em;
+    color: color-mix(in srgb, var(--callout-color) 58%, var(--scrip-ink-soft));
+}
+
+.callout-title .callout-title-inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-wrap: pretty;
+}
+
+.callout-title .callout-title-inner p {
+    margin: 0;
+}
+
+.callout-title .callout-fold {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    margin-top: 0.36em;
+    opacity: var(--opacity-half);
+    transition: transform var(--duration-moderate) var(--motion-spring),
+        opacity var(--ease-fast-smooth);
+}
+
+.callout-title:hover .callout-fold {
+    opacity: 0.8;
+}
+
+.callout.is-collapsed .callout-fold {
+    transform: rotate(-90deg);
+}
+
+.callout-content {
+    min-width: 0;
+    padding: var(--size-2) var(--callout-padding) var(--callout-padding) calc(var(--callout-padding) + var(--callout-icon-column));
+    color: var(--scrip-ink-strong);
+    line-height: var(--line-height-relaxed);
+    background: transparent;
+}
+
+.callout-content>*:first-child {
+    margin-top: 0;
+}
+
+.callout-content>*:last-child {
+    margin-bottom: 0;
+}
+
+.callout-content>p:last-child {
+    margin-bottom: 0;
+}
+
+.callout-content>p {
+    margin-block-end: calc(var(--paragraph-spacing-tight) * 0.72);
+}
+
+.markdown-source-view.mod-cm6 .cm-callout .callout {
+    margin: 0;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-callout.cm-line {
+    margin-block-end: 0;
+    line-height: var(--line-height-relaxed);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-callout :is(.cm-quote, .cm-formatting-quote) {
+    font-style: normal;
+    color: inherit;
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="info"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"],
+.callout[data-callout="todo"] {
+    --callout-color: rgb(var(--callout-info-rgb));
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+    --callout-color: rgb(var(--callout-success-rgb));
+}
+
+.callout[data-callout="important"],
+.callout[data-callout="example"] {
+    --callout-color: rgb(var(--callout-accent-rgb));
+    --callout-shadow: 0 10px 24px rgba(var(--gray-100), 0.035);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+    --callout-color: rgb(var(--callout-warning-rgb));
+    --callout-shadow: 0 10px 24px rgba(var(--gray-100), 0.035);
+}
+
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"],
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"] {
+    --callout-color: rgb(var(--callout-danger-rgb));
+    --callout-shadow: 0 10px 24px rgba(var(--gray-100), 0.035);
+}
+
+.callout[data-callout="quote"],
+.callout[data-callout="cite"] {
+    --callout-color: rgb(var(--callout-quote-rgb));
+    font-style: italic;
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="faq"],
+.callout[data-callout="help"] {
+    --callout-color: rgb(var(--callout-question-rgb));
+}
+
+.callout .callout {
+    margin: var(--size-3) 0;
+    border-left-width: var(--indicator-width);
+}

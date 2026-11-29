@@ -34,8 +34,10 @@ CI(lint.yml)跑 lint + build + check:css + audit:contrast,并用 `git diff --exi
 
 ## 地图
 
-- `src/theme.css` —— **唯一事实来源**,顶部一段 `/*! @settings` 声明(4 个控件),
-  其余纯 CSS 无注释。token 契约的带注释导览见 `snippet-example.css`。
+- `src/theme.css` + `src/*.css` —— **唯一事实来源**：`src/theme.css` 只保留顶部
+  `/*! @settings` 声明(4 个控件)和 `@import` 顺序，样式按职责拆为
+  `tokens` / `typography` / `chrome` / `callouts` / `icons` / `surfaces` / `print` / `helpers`
+  8 个无注释模块（`esbuild --bundle` 打成根目录单文件 `theme.css`）。token 导览见 `snippet-example.css`。
 - `theme.css` —— 构建产物,随商店分发。**不要手改**。
 - `manifest.json` —— name/version/minAppVersion;version 与发布标签保持
   一致(package.json 的 version 字段是它的镜像)。

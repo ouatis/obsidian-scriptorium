@@ -30,6 +30,21 @@
  */
 
 import { readFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+
+async function readBundledCss(filePath) {
+  const text = await readFile(filePath, "utf8");
+  const baseDir = dirname(filePath);
+  const importRe = /^@import\s+(?:url\()?["']([^"']+)["']\)?;\s*$/gm;
+  let out = "";
+  let last = 0;
+  for (const m of text.matchAll(importRe)) {
+    out += text.slice(last, m.index);
+    out += await readBundledCss(resolve(baseDir, m[1])) + "\n";
+    last = m.index + m[0].length;
+  }
+  return out + text.slice(last);
+}
 
 const args = process.argv.slice(2);
 const verbose = args.includes("--verbose");
@@ -702,7 +717,7 @@ function motionOverrides(css) {
 
 /* -------------------------------------------------------------------- run */
 
-const css = stripComments(await readFile(srcPath, "utf8"));
+const css = stripComments(await readBundledCss(srcPath));
 const blocks = parseBlocks(css);
 const decls = declarationsOf(blocks);
 

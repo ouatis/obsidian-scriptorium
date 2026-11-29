@@ -1,0 +1,102 @@
+@media print {
+    .theme-light,
+    .theme-dark {
+        --scrip-app-texture: none;
+    }
+
+    .theme-dark {
+        color-scheme: light;
+        --background-base-rgb: var(--gray-10);
+        --layer-1-rgb: var(--white);
+        --layer-2-rgb: var(--gray-10);
+        --field-1-rgb: var(--white);
+        --text-primary-rgb: var(--gray-100);
+        --text-secondary-rgb: var(--gray-80);
+        --text-placeholder-rgb: var(--gray-70);
+        --text-muted-rgb: var(--gray-70);
+        --icon-primary-rgb: var(--gray-100);
+        --icon-secondary-rgb: var(--gray-70);
+        --icon-inverse-rgb: var(--white);
+        --border-subtle-0-rgb: var(--gray-20);
+        --border-subtle-1-rgb: var(--gray-20);
+        --border-subtle-2-rgb: var(--gray-20);
+        --border-strong-1-rgb: var(--gray-50);
+        --border-strong-2-rgb: var(--gray-50);
+        --color-accent-rgb: var(--color-accent-rgb-light);
+        --color-accent-fill-rgb: var(--color-accent-fill-rgb-light);
+        --color-secondary-rgb: var(--color-secondary-rgb-light);
+        --h4-color-rgb: var(--h4-color-rgb-light);
+        --h5-color-rgb: var(--h5-color-rgb-light);
+        --table-zebra: var(--table-zebra-light);
+        --table-hover: var(--table-hover-light);
+        --scrip-table-header-bg: rgb(var(--gray-30));
+        --scrip-shadow-color: 28deg 15% 35%;
+        --scrip-inset-highlight: rgba(255, 255, 255, 0.4);
+        --mermaid-background: rgb(var(--white));
+        --mermaid-text-color: rgb(var(--gray-100));
+        --mermaid-muted-color: rgb(var(--gray-70));
+        --mermaid-line-color: rgb(var(--gray-70));
+        --mermaid-surface: rgb(var(--gray-20));
+        --mermaid-surface-alt: rgb(var(--gray-30));
+        --mermaid-critical: rgb(201, 76, 59);
+        --mermaid-error: rgb(201, 76, 59);
+        --mermaid-color-3: color-mix(in srgb, rgb(227, 163, 59) 60%, rgb(var(--gray-100)));
+        --mermaid-color-4: rgb(201, 76, 59);
+        --mermaid-color-5: #086ddd;
+        --mermaid-color-6: #7852ee;
+        --mermaid-color-7: color-mix(in srgb, #00bfbc 60%, rgb(var(--gray-100)));
+        --mermaid-color-8: #d53984;
+    }
+
+    body {
+        background-color: rgb(var(--gray-10));
+        background-image: none;
+    }
+
+    :is(h1, h2, h3, h4) {
+        break-after: avoid;
+    }
+
+    :is(blockquote, pre, table, .callout, .math-block) {
+        break-inside: avoid;
+    }
+
+    p {
+        orphans: 3;
+        widows: 3;
+    }
+
+
+    .markdown-reading-view .markdown-preview-view {
+        max-width: none;
+        margin-block: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+
+    .markdown-preview-view pre,
+    .callout,
+    .markdown-embed,
+    table {
+        box-shadow: none;
+    }
+
+
+    .markdown-preview-view p {
+        orphans: 2;
+        widows: 2;
+    }
+
+
+    .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
+        break-after: avoid;
+    }
+
+    .markdown-preview-view :is(pre, .callout, table, blockquote, .markdown-embed) {
+        break-inside: avoid;
+    }
+}
