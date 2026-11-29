@@ -402,6 +402,8 @@
     --layer-2: rgb(var(--layer-2-rgb));
     --field-1: rgb(var(--field-1-rgb));
     --field-hover-1: rgb(var(--field-hover-1-rgb));
+    --bases-table-header-background: var(--scrip-table-header-bg);
+    --bases-table-header-color: var(--text-normal);
 
 
     --h3-color: rgb(var(--color-accent-rgb));
