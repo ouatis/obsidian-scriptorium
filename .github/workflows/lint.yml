@@ -3,7 +3,7 @@ name: lint-and-build
 on:
   push:
     paths:
-      - "src/theme.css"
+      - "src/**"
       - "theme.css"
       - "package.json"
       - "package-lock.json"
@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Dependency audit
+        run: npm audit --audit-level=moderate
       - run: npm run lint
       - name: Build theme.css from src
         run: npm run build
