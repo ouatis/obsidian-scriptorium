@@ -408,6 +408,14 @@
     --layer-2: rgb(var(--layer-2-rgb));
     --field-1: rgb(var(--field-1-rgb));
     --field-hover-1: rgb(var(--field-hover-1-rgb));
+    --code-function: var(--scrip-syntax-function);
+    --code-important: var(--scrip-syntax-number);
+    --code-keyword: var(--scrip-syntax-keyword);
+    --code-operator: var(--text-muted);
+    --code-property: var(--text-normal);
+    --code-string: var(--scrip-syntax-string);
+    --code-tag: var(--scrip-syntax-keyword);
+    --code-value: var(--scrip-syntax-number);
     --bases-table-header-background: var(--scrip-table-header-bg);
     --bases-table-header-color: var(--text-normal);
 

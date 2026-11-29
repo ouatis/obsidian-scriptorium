@@ -423,7 +423,7 @@
 .markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-string, .cm-string-2) {
     color: var(--scrip-syntax-string);
 }
-.markdown-source-view.mod-cm6 .HyperMD-codeblock .cm-comment {
+.markdown-source-view.mod-cm6 .HyperMD-codeblock :is(.cm-comment, .cm-meta) {
     color: var(--scrip-syntax-comment);
     font-style: italic;
 }
@@ -446,7 +446,7 @@
     color: var(--scrip-syntax-string);
 }
 :is(.markdown-preview-view, .markdown-rendered)
-    :is(.token.comment, .token.prolog, .token.cdata) {
+    :is(.token.comment, .token.prolog, .token.cdata, .token.doctype) {
     color: var(--scrip-syntax-comment);
     font-style: italic;
 }

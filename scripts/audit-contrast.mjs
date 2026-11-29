@@ -487,6 +487,14 @@ const PAIRS = [
   { id: "code-number/code", fg: "--scrip-syntax-number", bg: "--scrip-syntax-surface", min: 4.5 },
   { id: "code-comment/code", fg: "--scrip-syntax-comment", bg: "--scrip-syntax-surface", min: 4.5 },
   { id: "code-function/code", fg: "--scrip-syntax-function", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-keyword-block/code", fg: "--code-keyword", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-string-block/code", fg: "--code-string", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-value-block/code", fg: "--code-value", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-function-block/code", fg: "--code-function", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-tag-block/code", fg: "--code-tag", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-property-block/code", fg: "--code-property", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-operator-block/code", fg: "--code-operator", bg: "--scrip-syntax-surface", min: 4.5 },
+  { id: "code-important-block/code", fg: "--code-important", bg: "--scrip-syntax-surface", min: 4.5 },
   // Mermaid series colours and the node border are non-text graphics: 3:1 is the
   // WCAG floor. Series 3/6 previously shared the warning amber (2.14:1 on the
   // light card); the border was gray-30 (1.53:1). Both now clear the floor.
