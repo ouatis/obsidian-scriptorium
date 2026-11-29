@@ -83,3 +83,7 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 - `npm run audit:contrast` —— 解析亮暗两套令牌链，任一对文本/表面组合跌破 WCAG 阈值即失败
 
 由 [@ouatis](https://github.com/ouatis/) 制作。受 [Sanctum](https://github.com/jdanielmourao/obsidian-sanctum) 与 [Baseline](https://github.com/aaaaalexis/obsidian-baseline) 启发。
+
+## 更多项目
+
+[Desk Lamp](https://github.com/ouatis/obsidian-desklamp)（Obsidian 写作聚焦插件） · [Collate (比稿)](https://github.com/ouatis/obsidian-bigao)（Obsidian 并排对照与差异高亮插件） · [Skill Switchboard](https://github.com/ouatis/obsidian-skill-switchboard)（Agent Skills 跨运行时分发插件） · [SIGIL](https://github.com/ouatis/hugo-theme-sigil)（极简 Hugo 博客主题） · [全部项目](https://ouatis.com/projects/)

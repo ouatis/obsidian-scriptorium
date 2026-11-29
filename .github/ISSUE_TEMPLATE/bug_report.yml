@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a visual glitch, contrast issue, or layout bug
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the visual or layout issue and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian version
+      placeholder: e.g. 1.8.10
+    validations:
+      required: true
+  - type: input
+    id: theme-version
+    attributes:
+      label: Theme version
+      placeholder: e.g. 0.23.0
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Color scheme & OS
+      options:
+        - Light mode (Desktop)
+        - Dark mode (Desktop)
+        - Light mode (Mobile)
+        - Dark mode (Mobile)
+        - Both / Other
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots / active CSS snippets or plugins (optional)
+      description: Mention any Style Settings overrides, custom snippets, or plugins that might interact.
