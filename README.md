@@ -88,6 +88,17 @@ Twenty-one custom properties were declared but read by nothing — not by this t
 
 The mark tones were aliases of tokens that remain: `--highlight`, `--highlight-subtle`, and `--highlight-strong` still carry the highlighted-text colours, and `--text-highlight-bg` still carries the background.
 
+### Removed 2026-11-29
+
+Nine more properties were removed on 2026-11-29: this theme has no `var()` reference to them, and Obsidian 1.15.1 neither declares nor reads them. The members of the same ramps that Obsidian does read (`--color-accent-1`, `--color-accent-2`, `--color-secondary-2` to `--color-secondary-4`) stay.
+
+| Family | Removed |
+| --- | --- |
+| Accent ramp | `--color-accent-3`, `--color-accent-4` |
+| Accent dark ramp | `--color-accent-dark-1`, `--color-accent-dark-2`, `--color-accent-dark-3` |
+| Secondary ramp | `--color-secondary-1` |
+| Secondary dark ramp | `--color-secondary-dark-1`, `--color-secondary-dark-2`, `--color-secondary-dark-3` |
+
 ## Plugin support
 
 Structural styling only — panes and cards from [Dataview](https://github.com/blacksmithgu/obsidian-dataview) and [Quiet Outline](https://github.com/guopenghui/obsidian-quiet-outline) inherit the theme's surfaces and borders. No plugin is re-colored or re-laid-out.

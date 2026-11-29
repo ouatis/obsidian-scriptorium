@@ -88,6 +88,17 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 
 マーカー色の 3 つは別名で、本体は残っています：`--highlight`、`--highlight-subtle`、`--highlight-strong` がハイライト文字の色階を、`--text-highlight-bg` が背景を持ちます。
 
+### 2026-11-29 の追加削除
+
+さらに 9 個のカスタムプロパティを 2026-11-29 に削除しました。このテーマからの `var()` 参照はなく、Obsidian 1.15.1 も宣言・参照していません。同じ色階で Obsidian が実際に読むもの（`--color-accent-1`、`--color-accent-2`、`--color-secondary-2` から `--color-secondary-4`）は残しています。
+
+| 系統 | 削除した変数 |
+| --- | --- |
+| アクセント色階 | `--color-accent-3`、`--color-accent-4` |
+| ダークアクセント階 | `--color-accent-dark-1`、`--color-accent-dark-2`、`--color-accent-dark-3` |
+| セカンダリ色階 | `--color-secondary-1` |
+| ダークセカンダリ階 | `--color-secondary-dark-1`、`--color-secondary-dark-2`、`--color-secondary-dark-3` |
+
 ## プラグイン対応
 
 構造的な揃えのみ——[Dataview](https://github.com/blacksmithgu/obsidian-dataview) と [Quiet Outline](https://github.com/guopenghui/obsidian-quiet-outline) のペインとカードはテーマの面と罫線を引き継ぎます。再配色も再レイアウトもしません。

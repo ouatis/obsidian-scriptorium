@@ -30,6 +30,11 @@
         --table-zebra: var(--table-zebra-light);
         --table-hover: var(--table-hover-light);
         --scrip-table-header-bg: rgb(var(--gray-30));
+        --scrip-syntax-keyword: #9c4512;
+        --scrip-syntax-string: #56653a;
+        --scrip-syntax-number: #8a6a1e;
+        --scrip-syntax-function: #3d5a80;
+        --scrip-syntax-comment: #61594f;
         --scrip-shadow-color: 28deg 15% 35%;
         --scrip-inset-highlight: rgba(255, 255, 255, 0.4);
         --mermaid-background: rgb(var(--white));

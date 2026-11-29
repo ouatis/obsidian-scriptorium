@@ -88,6 +88,17 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 
 标记色三个只是别名，本体仍在：`--highlight`、`--highlight-subtle`、`--highlight-strong` 仍然承载高亮文字的色阶，`--text-highlight-bg` 仍然是高亮背景。
 
+### 2026-11-29 追加移除
+
+又有 9 个自定义属性在 2026-11-29 移除：主题自身没有任何 `var()` 读取，Obsidian 1.15.1 也不声明、不读取。同一色阶里 Obsidian 确实会读的成员（`--color-accent-1`、`--color-accent-2`、`--color-secondary-2` 到 `--color-secondary-4`）继续保留。
+
+| 族 | 已移除 |
+| --- | --- |
+| 强调色阶 | `--color-accent-3`、`--color-accent-4` |
+| 暗色强调阶 | `--color-accent-dark-1`、`--color-accent-dark-2`、`--color-accent-dark-3` |
+| 次级色阶 | `--color-secondary-1` |
+| 暗色次级阶 | `--color-secondary-dark-1`、`--color-secondary-dark-2`、`--color-secondary-dark-3` |
+
 ## 插件适配
 
 只做结构性对齐——[Dataview](https://github.com/blacksmithgu/obsidian-dataview) 与 [Quiet Outline](https://github.com/guopenghui/obsidian-quiet-outline) 的面板与卡片继承主题的表面与边线，不重新着色、不重新排版。

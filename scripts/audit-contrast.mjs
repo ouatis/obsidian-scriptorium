@@ -627,6 +627,11 @@ function statusBarRule(blocks) {
  */
 const PRINT_TOKENS = [
   "--scrip-table-header-bg",
+  "--scrip-syntax-keyword",
+  "--scrip-syntax-string",
+  "--scrip-syntax-number",
+  "--scrip-syntax-function",
+  "--scrip-syntax-comment",
   "--mermaid-background",
   "--mermaid-text-color",
   "--mermaid-muted-color",
