@@ -429,3 +429,36 @@ svg.lucide-edit-3 {
 	-webkit-mask: var(--scrip-icon-pencil-line) center / contain no-repeat;
 	mask: var(--scrip-icon-pencil-line) center / contain no-repeat;
 }
+
+@media (forced-colors: active) {
+	.callout[data-callout="note"] .callout-icon,
+	.callout[data-callout="abstract"] .callout-icon,
+	.callout[data-callout="summary"] .callout-icon,
+	.callout[data-callout="tldr"] .callout-icon,
+	.callout[data-callout="info"] .callout-icon,
+	.callout[data-callout="todo"] .callout-icon,
+	.callout[data-callout="tip"] .callout-icon,
+	.callout[data-callout="hint"] .callout-icon,
+	.callout[data-callout="important"] .callout-icon,
+	.callout[data-callout="success"] .callout-icon,
+	.callout[data-callout="check"] .callout-icon,
+	.callout[data-callout="done"] .callout-icon,
+	.callout[data-callout="question"] .callout-icon,
+	.callout[data-callout="help"] .callout-icon,
+	.callout[data-callout="faq"] .callout-icon,
+	.callout[data-callout="warning"] .callout-icon,
+	.callout[data-callout="caution"] .callout-icon,
+	.callout[data-callout="attention"] .callout-icon,
+	.callout[data-callout="failure"] .callout-icon,
+	.callout[data-callout="fail"] .callout-icon,
+	.callout[data-callout="missing"] .callout-icon,
+	.callout[data-callout="danger"] .callout-icon,
+	.callout[data-callout="error"] .callout-icon,
+	.callout[data-callout="bug"] .callout-icon,
+	.callout[data-callout="example"] .callout-icon,
+	.callout[data-callout="quote"] .callout-icon,
+	.callout[data-callout="cite"] .callout-icon {
+	forced-color-adjust: none;
+	background-color: CanvasText;
+}
+}

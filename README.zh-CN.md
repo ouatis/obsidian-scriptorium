@@ -79,7 +79,7 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 
 - `npm run lint` —— 对 `src/**/*.css` 运行 stylelint
 - `npm run build` —— 使用 esbuild 将 `src/theme.css` 打包压缩生成 `theme.css`
-- `npm run check:css` —— 校验 `@settings` 声明保留、无多余注释，且产物在 160 KiB 体积预算内
+- `npm run check:css` —— 校验 `@settings` 声明保留、无多余注释、产物在 160 KiB 体积预算内，且 callout 图标保留 `forced-colors` 兜底
 - `npm run audit:contrast` —— 解析亮暗两套令牌链，任一对文本/表面组合跌破 WCAG 阈值即失败
 
 由 [@ouatis](https://github.com/ouatis/) 制作。受 [Sanctum](https://github.com/jdanielmourao/obsidian-sanctum) 与 [Baseline](https://github.com/aaaaalexis/obsidian-baseline) 启发。

@@ -146,6 +146,23 @@ svg.lucide-${lucide} {
 `;
 }
 
+// Windows contrast themes force `background-color` to Canvas, which erases a
+// mask-painted glyph: the mask survives but paints the page colour. Opt the
+// masked callout icons out of forced colours and paint them with the system
+// text colour instead. Chrome icons are real inline svg fills, so the forced
+// palette already keeps them visible and they are left alone.
+const forcedPaint = CALLOUTS.flatMap(({ types }) =>
+	types.map((t) => `\t.callout[data-callout="${t}"] .callout-icon`),
+).join(",\n");
+block += `@media (forced-colors: active) {
+${forcedPaint} {
+\tforced-color-adjust: none;
+\tbackground-color: CanvasText;
+}
+}
+
+`;
+
 const iconsPath = path.resolve("src/icons.css");
 fs.writeFileSync(iconsPath, block.trimEnd() + "\n");
 console.log(

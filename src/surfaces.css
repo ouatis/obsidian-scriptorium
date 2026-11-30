@@ -132,10 +132,6 @@
     overflow: visible;
 }
 
-.bases-thead .bases-td:hover {
-    --bases-table-header-color: var(--text-normal);
-}
-
 .bases-table-cell > * {
     text-overflow: ellipsis;
     overflow: hidden;
