@@ -134,12 +134,15 @@
    (--scrip-syntax-surface). The stock set is warm-paper tuned and
    audit-locked: every ink meets 4.5:1 against the surface in BOTH
    modes — scripts/audit-contrast.mjs resolves the real surface mixes
-   and fails the build under threshold. Two rules keep a re-palette
+   and fails the build under threshold. Three rules keep a re-palette
    safe:
    - edit light and dark as a pair (.theme-light vs .theme-dark);
      dark inks are not light inks brightened, they are re-picked.
    - run `npm run audit:contrast` after re-inking; it catches any
      pair that drops, before a user does.
+   - dark mode prints with the light inks. A snippet loads after the
+     theme, so its `.theme-dark` inks would win on paper too; repeat
+     the light values in a print block after them, as below.
    The values below are a cool-slate variant that passes both modes.
    =====================================================================
 
@@ -157,6 +160,16 @@
     --scrip-syntax-number: #d0a85c;
     --scrip-syntax-function: #8fb0cc;
     --scrip-syntax-comment: #9c9684;
+}
+
+@media print {
+    .theme-dark {
+        --scrip-syntax-keyword: #7c3aed;
+        --scrip-syntax-string: #2f6f4f;
+        --scrip-syntax-number: #8a6a1e;
+        --scrip-syntax-function: #2b5aa0;
+        --scrip-syntax-comment: #6e6660;
+    }
 }
 
 ===================================================================== */
