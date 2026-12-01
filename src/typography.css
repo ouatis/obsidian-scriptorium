@@ -937,14 +937,14 @@
     }
 
     :is(.markdown-rendered, .markdown-source-view.mod-cm6) .math-block,
-    mjx-container[display="true"] {
+    :where(.MathJax)[display="true"] {
         margin-block: var(--size-4);
         padding-block: var(--size-2);
         overflow-x: auto;
         overflow-y: hidden;
     }
 
-    mjx-container {
+    .MathJax {
         color: var(--text-primary);
     }
 }

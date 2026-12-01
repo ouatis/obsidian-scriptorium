@@ -18,6 +18,8 @@
     "rule-empty-line-before": null,
     "selector-class-pattern": null,
     "selector-not-notation": null,
+    "selector-pseudo-class-disallowed-list": [["has"], { "message": "Avoid :has() - the Obsidian theme review flags it for broad selector invalidation" }],
+    "selector-type-no-unknown": true,
     "value-keyword-case": ["lower", { "ignoreKeywords": ["optimizeLegibility"] }]
   }
 }
