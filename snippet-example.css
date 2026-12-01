@@ -15,8 +15,10 @@
      is built from (paper, ink, rules, shadows, type scale). Overriding
      these is the intended way to adjust the theme.
    - Tier 2 — the palette ramps in `:root` (`--white`, `--gray-*`,
-     `--color-accent-rgb-*`): the bedrock every mapping derives from.
-     Re-inking the whole theme means touching these.
+     `--color-accent-rgb-*`) and the eight pigments in each mode
+     (`--color-red-rgb` … `--color-pink-rgb`): the bedrock every
+     mapping derives from. Re-inking the whole theme means touching
+     these.
    - Tier 3 — Obsidian's own controls: the accent color picker under
      Appearance drives `--color-accent`, and `--font-text-size` (or the
      Text size slider) drives the type scale. The theme respects both.
@@ -161,6 +163,44 @@
 
 
 /* =====================================================================
+   [G] Re-pigment the eight core colors
+   ---------------------------------------------------------------------
+   Obsidian's eight colors paint Canvas cards and group labels, the
+   graph's tag and attachment nodes, colored highlights, Mermaid
+   series 5–8, and any plugin text drawn in them. Scriptorium mixes
+   each one as an RGB triplet per mode (`--color-<name>-rgb`) and
+   derives `--color-<name>` from it, so overriding the triplet is
+   enough. The stock pigments are audit-locked at 4.5:1 as text on the
+   raised surface (--layer-2) in both modes. Two rules:
+   - edit light and dark as a pair, as with the syntax inks.
+   - dark mode prints with the light set. A snippet loads after the
+     theme, so its `.theme-dark` values would win on paper too; repeat
+     the light values in a print block after them, as below.
+   The values below swap in a cooler blue and violet; each reads at
+   5.0:1 or better on the raised surface in either mode.
+   =====================================================================
+
+.theme-light {
+    --color-blue-rgb: 52, 100, 160;
+    --color-purple-rgb: 106, 84, 154;
+}
+
+.theme-dark {
+    --color-blue-rgb: 156, 186, 240;
+    --color-purple-rgb: 192, 170, 236;
+}
+
+@media print {
+    .theme-dark {
+        --color-blue-rgb: 52, 100, 160;
+        --color-purple-rgb: 106, 84, 154;
+    }
+}
+
+===================================================================== */
+
+
+/* =====================================================================
    Token reference
    ---------------------------------------------------------------------
    One line per token, grouped by family. Values shown are the stock
@@ -213,6 +253,16 @@
      --scrip-syntax-function       functions, class names (slate / cornflower)
      --scrip-syntax-comment        comments, prolog, cdata (warm gray, italic)
      --scrip-syntax-surface        code block surface behind the five inks
+
+   Pigments (one RGB triplet per mode; --color-<name> derives from it)
+     --color-red-rgb               Canvas color 1, red highlights
+     --color-orange-rgb            Canvas color 2, orange highlights
+     --color-yellow-rgb            Canvas color 3, yellow highlights, graph attachments
+     --color-green-rgb             Canvas color 4, green highlights, graph tags
+     --color-cyan-rgb              Canvas color 5, Mermaid series 7
+     --color-blue-rgb              blue highlights, Mermaid series 5
+     --color-purple-rgb            Canvas color 6, purple highlights, Mermaid series 6
+     --color-pink-rgb              Mermaid series 8
 
    Type
      --scrip-type-h1-size          h1, derived from text size (x2.16)
