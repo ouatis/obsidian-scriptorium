@@ -40,6 +40,7 @@ Manual install: copy `theme.css` and `manifest.json` into `.obsidian/themes/Scri
 - Navigation, search, menus, tags, callouts, and embeds stay quiet so prose remains central.
 - The theme ships as a single `theme.css` with no external dependencies and no `backdrop-filter`; a CI size budget keeps it lean, so typing stays instant.
 - Interface chrome icons (quick switcher, graph, calendar, canvas, database, settings, search and more) and callout icons are drawn in the Phosphor line language; same-shape icons, plugin icons and directional glyphs stay native.
+- The eight colours Obsidian hands out — Canvas cards and groups, graph tags and attachments, coloured highlights, Mermaid series and plugin text — are re-mixed as muted manuscript pigments, and each stays readable as text in both modes (4.5:1 or more).
 
 | Light reading | Dark reading |
 | --- | --- |

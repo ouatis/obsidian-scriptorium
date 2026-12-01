@@ -38,6 +38,14 @@
         --text-error: #bf4535;
         --text-success: #4d784d;
         --text-warning: #956415;
+        --color-red-rgb: 174, 61, 52;
+        --color-orange-rgb: 134, 70, 0;
+        --color-yellow-rgb: 141, 108, 0;
+        --color-green-rgb: 67, 110, 52;
+        --color-cyan-rgb: 38, 125, 124;
+        --color-blue-rgb: 71, 115, 170;
+        --color-purple-rgb: 127, 83, 140;
+        --color-pink-rgb: 175, 81, 122;
         --scrip-shadow-color: 28deg 15% 35%;
         --scrip-inset-highlight: rgba(255, 255, 255, 0.4);
         --mermaid-background: rgb(var(--white));
@@ -50,10 +58,10 @@
         --mermaid-error: rgb(201, 76, 59);
         --mermaid-color-3: color-mix(in srgb, rgb(227, 163, 59) 60%, rgb(var(--gray-100)));
         --mermaid-color-4: rgb(201, 76, 59);
-        --mermaid-color-5: #086ddd;
-        --mermaid-color-6: #7852ee;
-        --mermaid-color-7: color-mix(in srgb, #00bfbc 60%, rgb(var(--gray-100)));
-        --mermaid-color-8: #d53984;
+        --mermaid-color-5: var(--color-blue);
+        --mermaid-color-6: var(--color-purple);
+        --mermaid-color-7: var(--color-cyan);
+        --mermaid-color-8: var(--color-pink);
     }
 
     body {

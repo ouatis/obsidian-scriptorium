@@ -279,6 +279,15 @@
 
     --color-warning-rgb: 227, 163, 59;
 
+    --color-red-rgb: 174, 61, 52;
+    --color-orange-rgb: 134, 70, 0;
+    --color-yellow-rgb: 141, 108, 0;
+    --color-green-rgb: 67, 110, 52;
+    --color-cyan-rgb: 38, 125, 124;
+    --color-blue-rgb: 71, 115, 170;
+    --color-purple-rgb: 127, 83, 140;
+    --color-pink-rgb: 175, 81, 122;
+
 
 
     --scrip-app-texture: var(--scrip-texture-noise);
@@ -292,10 +301,10 @@
     --mermaid-surface: rgb(var(--gray-20));
     --mermaid-surface-alt: rgb(var(--gray-30));
     --mermaid-color-3: color-mix(in srgb, rgb(var(--color-warning-rgb)) 60%, rgb(var(--gray-100)));
-    --mermaid-color-5: var(--color-blue, #086ddd);
-    --mermaid-color-6: var(--color-purple, #7852ee);
-    --mermaid-color-7: color-mix(in srgb, var(--color-cyan, #00bfbc) 60%, rgb(var(--gray-100)));
-    --mermaid-color-8: var(--color-pink, #d53984);
+    --mermaid-color-5: var(--color-blue);
+    --mermaid-color-6: var(--color-purple);
+    --mermaid-color-7: var(--color-cyan);
+    --mermaid-color-8: var(--color-pink);
 }
 
 .theme-dark {
@@ -369,6 +378,14 @@
     --color-error-rgb: 214, 102, 84;
     --color-success-rgb: 142, 186, 142;
     --color-warning-rgb: 240, 185, 90;
+    --color-red-rgb: 244, 147, 134;
+    --color-orange-rgb: 255, 188, 136;
+    --color-yellow-rgb: 205, 169, 74;
+    --color-green-rgb: 167, 215, 151;
+    --color-cyan-rgb: 104, 186, 185;
+    --color-blue-rgb: 148, 190, 244;
+    --color-purple-rgb: 200, 158, 213;
+    --color-pink-rgb: 255, 181, 208;
 
 
     --tag-color: color-mix(in srgb, var(--color-secondary) 90%, var(--text-primary));
@@ -394,10 +411,10 @@
     --mermaid-surface: rgb(var(--gray-90));
     --mermaid-surface-alt: rgb(var(--gray-80));
     --mermaid-color-3: rgb(var(--color-warning-rgb));
-    --mermaid-color-5: var(--color-blue, #027aff);
-    --mermaid-color-6: var(--color-purple, #a882ff);
-    --mermaid-color-7: var(--color-cyan, #53dfdd);
-    --mermaid-color-8: var(--color-pink, #fa99cd);
+    --mermaid-color-5: var(--color-blue);
+    --mermaid-color-6: var(--color-purple);
+    --mermaid-color-7: var(--color-cyan);
+    --mermaid-color-8: var(--color-pink);
 }
 
 .theme-light,
@@ -418,6 +435,14 @@
     --code-value: var(--scrip-syntax-number);
     --bases-table-header-background: var(--scrip-table-header-bg);
     --bases-table-header-color: var(--text-normal);
+    --color-red: rgb(var(--color-red-rgb));
+    --color-orange: rgb(var(--color-orange-rgb));
+    --color-yellow: rgb(var(--color-yellow-rgb));
+    --color-green: rgb(var(--color-green-rgb));
+    --color-cyan: rgb(var(--color-cyan-rgb));
+    --color-blue: rgb(var(--color-blue-rgb));
+    --color-purple: rgb(var(--color-purple-rgb));
+    --color-pink: rgb(var(--color-pink-rgb));
 
 
     --h3-color: rgb(var(--color-accent-rgb));
