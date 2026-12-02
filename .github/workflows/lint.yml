@@ -31,6 +31,8 @@ jobs:
         run: npm run build
       - name: Check generated CSS parses and comment markers are balanced
         run: npm run check:css
+      - name: Check the README compatibility badge and install link
+        run: npm run check:readme
       - name: Audit WCAG contrast of the token pairs
         run: npm run audit:contrast
       - name: Fail if the committed theme.css drifted from src

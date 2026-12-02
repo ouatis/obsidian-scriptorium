@@ -12,6 +12,7 @@ _長い思考のための、静かな机。_
   <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=c24e18" alt="Latest release">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freleases.obsidian.md%2Fstats%2Ftheme&query=$.Scriptorium.download&style=flat-square&logo=obsidian&logoColor=white&label=downloads&color=6d665d&cacheSeconds=3600" alt="Gallery downloads">
   <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=406e40" alt="MIT License">
+  <a href="https://community.obsidian.md/themes/Scriptorium"><img src="https://img.shields.io/badge/Obsidian-1.5.8%2B-6d665d?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian 1.5.8 or newer"></a>
 </p>
 
 </div>
@@ -28,6 +29,7 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 
 1. Obsidian の Community Themes で `Scriptorium` を検索します。
 2. **Install and use** をクリックします。
+直接開く場合は [Obsidian で開く](obsidian://show-theme?name=Scriptorium)。
 
 手動インストール: `theme.css` と `manifest.json` を `.obsidian/themes/Scriptorium/` にコピーし、Appearance -> Themes で `Scriptorium` を選択します。
 

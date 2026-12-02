@@ -9,6 +9,7 @@
     "icons": "node scripts/build-callout-icons.mjs",
     "check:css": "node scripts/check-css.mjs",
     "audit:contrast": "node scripts/audit-contrast.mjs",
+  "check:readme": "node scripts/check-readme.mjs",
     "install:vault": "node scripts/install-vault.mjs"
   },
   "devDependencies": {

@@ -12,6 +12,7 @@ _A quiet desk for long thoughts._
   <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=c24e18" alt="Latest release">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freleases.obsidian.md%2Fstats%2Ftheme&query=$.Scriptorium.download&style=flat-square&logo=obsidian&logoColor=white&label=downloads&color=6d665d&cacheSeconds=3600" alt="Gallery downloads">
   <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=406e40" alt="MIT License">
+  <a href="https://community.obsidian.md/themes/Scriptorium"><img src="https://img.shields.io/badge/Obsidian-1.5.8%2B-6d665d?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian 1.5.8 or newer"></a>
 </p>
 
 </div>
@@ -28,6 +29,7 @@ Paper, light and connections: Scriptorium shares quiet shapes and a visual rhyth
 
 1. Search for `Scriptorium` in Obsidian Community Themes.
 2. Click **Install and use**.
+Or [open it in Obsidian](obsidian://show-theme?name=Scriptorium).
 
 Manual install: copy `theme.css` and `manifest.json` into `.obsidian/themes/Scriptorium/`, then select `Scriptorium` in Appearance -> Themes.
 

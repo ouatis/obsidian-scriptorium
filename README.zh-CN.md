@@ -12,6 +12,7 @@ _一张安静的书桌。_
   <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=c24e18" alt="Latest release">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freleases.obsidian.md%2Fstats%2Ftheme&query=$.Scriptorium.download&style=flat-square&logo=obsidian&logoColor=white&label=downloads&color=6d665d&cacheSeconds=3600" alt="Gallery downloads">
   <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=406e40" alt="MIT License">
+  <a href="https://community.obsidian.md/themes/Scriptorium"><img src="https://img.shields.io/badge/Obsidian-1.5.8%2B-6d665d?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian 1.5.8 or newer"></a>
 </p>
 
 </div>
@@ -28,6 +29,7 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 
 1. 在 Obsidian 社区主题中搜索 `Scriptorium`。
 2. 点击“安装并启用”。
+也可以在 Obsidian 里直接打开：[安装 Scriptorium](obsidian://show-theme?name=Scriptorium)。
 
 手动安装：将 `theme.css` 和 `manifest.json` 放入 `.obsidian/themes/Scriptorium/`，再在“外观 -> 主题”中选择 `Scriptorium`。
 
