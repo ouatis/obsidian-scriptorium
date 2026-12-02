@@ -5,7 +5,7 @@ on:
     tags: ["*"]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   verify:
@@ -17,14 +17,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Validate release tag and version metadata
+        run: npm run validate:release -- "$GITHUB_REF_NAME"
       - name: Verify tagged source and generated theme.css
         run: npm run verify
-      - name: Guard manifest and package versions against the tag
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          grep -q "\"version\": \"$TAG\"" manifest.json
-          grep -q "\"version\": \"$TAG\"" package.json
 
   release:
     needs: verify
@@ -32,6 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -40,6 +38,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            theme.css
+            manifest.json
       - uses: softprops/action-gh-release@v3
         with:
           files: |
