@@ -24,16 +24,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Dependency audit
-        run: npm audit --audit-level=moderate
-      - run: npm run lint
-      - name: Build theme.css from src
-        run: npm run build
-      - name: Check generated CSS parses and comment markers are balanced
-        run: npm run check:css
-      - name: Check the README compatibility badge and install link
-        run: npm run check:readme
-      - name: Audit WCAG contrast of the token pairs
-        run: npm run audit:contrast
-      - name: Fail if the committed theme.css drifted from src
-        run: git diff --exit-code theme.css
+      - name: Verify theme source, artifact, docs, and contrast
+        run: npm run verify
