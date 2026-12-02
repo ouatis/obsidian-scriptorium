@@ -4,12 +4,14 @@
   "private": true,
   "description": "A warm, minimal Obsidian theme for long-form reading and writing.",
   "scripts": {
+    "audit:deps": "npm audit --audit-level=moderate",
     "lint": "stylelint \"src/**/*.css\"",
     "build": "esbuild src/theme.css --bundle --minify --legal-comments=inline --outfile=theme.css",
     "icons": "node scripts/build-callout-icons.mjs",
     "check:css": "node scripts/check-css.mjs",
+    "check:readme": "node scripts/check-readme.mjs",
     "audit:contrast": "node scripts/audit-contrast.mjs",
-  "check:readme": "node scripts/check-readme.mjs",
+    "verify": "npm run audit:deps && npm run lint && npm run build && npm run check:css && npm run check:readme && npm run audit:contrast && git diff --exit-code theme.css",
     "install:vault": "node scripts/install-vault.mjs"
   },
   "devDependencies": {
