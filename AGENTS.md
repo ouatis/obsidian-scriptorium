@@ -27,6 +27,8 @@ npm run lint    # stylelint 检查 src/theme.css
 npm run build   # esbuild 压缩 src/theme.css → theme.css(保留 /*! @settings)
 npm run check:css  # 校验声明留在产物里、其余零注释、语法可解析
 npm run audit:contrast  # 解析亮/暗令牌链，校验 WCAG 对比度矩阵（失败即 exit 1）
+npm run verify  # 完整门禁：audit:deps → lint → build → check:css → check:readme → audit:contrast → theme.css 零漂移
+npm run validate:release -- <version>  # 校验 tag / manifest / package / lockfile 版本一致
 ```
 
 CI(lint.yml)跑 lint + build + check:css + audit:contrast,并用 `git diff --exit-code theme.css`
@@ -41,9 +43,7 @@ CI(lint.yml)跑 lint + build + check:css + audit:contrast,并用 `git diff --exi
 - `theme.css` —— 构建产物,随商店分发。**不要手改**。
 - `manifest.json` —— name/version/minAppVersion;version 与发布标签保持
   一致(package.json 的 version 字段是它的镜像)。
-- 发版流程:bump manifest/package → tag;release 工作流先跑完整 verify 并校验
-  manifest/package 版本 = tag,通过后才创建 Release 并挂载 theme.css + manifest.json
-  (Obsidian 审核要求)。
+- 发版流程:用 `npm version patch --no-git-tag-version`（或 `minor`）同步 `package.json` / `package-lock.json` / `manifest.json`，运行 `npm run verify` 与 `npm run validate:release -- <version>`，提交并打与 manifest 版本一致的 tag 推送；`Release theme` 工作流会先跑只读 verify 与版本校验，通过后为 `theme.css` + `manifest.json` 生成 provenance 证明并创建 Release 挂载资产（Obsidian 审核要求）。
 - `img/` —— README 引用的截图与徽章资产。
 
 ## 约定
