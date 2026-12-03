@@ -41,7 +41,6 @@
     --scrip-shadow-s: none;
     --scrip-shadow-l: none;
     --scrip-shadow-tactile: none;
-    --scrip-inset-highlight: none;
     --scrip-chrome-muted-opacity: 1;
 }
 
@@ -225,7 +224,6 @@
      --scrip-texture-noise         the light-mode grain tile
      --scrip-texture-noise-dark    the dark-mode grain tile
      --scrip-chrome-muted-opacity  resting opacity of quiet chrome (0.72)
-     --scrip-inset-highlight       modal top-edge inner glow
      --scrip-icon-stroke-modifier  icon stroke multiplier (0.8 thins core icons)
 
    Paper & surfaces
