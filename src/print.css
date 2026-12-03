@@ -68,11 +68,11 @@
         background-image: none;
     }
 
-    :is(h1, h2, h3, h4) {
+    :is(h1, h2, h3, h4, h5, h6) {
         break-after: avoid;
     }
 
-    :is(blockquote, pre, table, .callout, .math-block) {
+    :is(blockquote, pre, table, .callout, .math-block, .markdown-embed) {
         break-inside: avoid;
     }
 
@@ -80,7 +80,6 @@
         orphans: 3;
         widows: 3;
     }
-
 
     .markdown-reading-view .markdown-preview-view {
         max-width: none;
@@ -92,26 +91,10 @@
         box-shadow: none;
     }
 
-
     .markdown-preview-view pre,
     .callout,
     .markdown-embed,
     table {
         box-shadow: none;
-    }
-
-
-    .markdown-preview-view p {
-        orphans: 2;
-        widows: 2;
-    }
-
-
-    .markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
-        break-after: avoid;
-    }
-
-    .markdown-preview-view :is(pre, .callout, table, blockquote, .markdown-embed) {
-        break-inside: avoid;
     }
 }
