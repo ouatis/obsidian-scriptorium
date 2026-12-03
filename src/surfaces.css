@@ -85,38 +85,6 @@
     color: var(--interactive-accent);
 }
 
-.canvas-controls {
-    background-color: var(--layer-1);
-    border: var(--border-width) solid var(--border-subtle-1);
-    border-radius: var(--radius-m);
-    box-shadow: var(--scrip-shadow-tactile);
-    padding: var(--size-1);
-}
-
-.canvas-controls .canvas-control-item {
-    color: var(--text-secondary);
-    border-radius: var(--radius-s);
-}
-
-.canvas-controls .canvas-control-item:hover {
-    color: var(--text-primary);
-    background-color: var(--background-hover);
-}
-
-.canvas-card-menu {
-    background-color: var(--layer-1);
-    border: var(--border-width) solid var(--border-subtle-1);
-    border-radius: var(--radius-m);
-    box-shadow: var(--scrip-shadow-l);
-}
-
-.graph-controls {
-    background-color: var(--layer-1);
-    border: var(--border-width) solid var(--border-subtle-1);
-    border-radius: var(--radius-m);
-    box-shadow: var(--scrip-shadow-tactile);
-}
-
 .bases-view {
     border-radius: var(--radius-s);
 }
@@ -148,8 +116,3 @@
     box-shadow: none;
 }
 
-.math-block {
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: var(--size-2) 0;
-}

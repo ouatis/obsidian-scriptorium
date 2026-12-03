@@ -112,10 +112,6 @@
     margin-bottom: 0;
 }
 
-.callout-content>p:last-child {
-    margin-bottom: 0;
-}
-
 .callout-content>p {
     margin-block-end: calc(var(--paragraph-spacing-tight) * 0.72);
 }

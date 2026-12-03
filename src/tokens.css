@@ -545,7 +545,7 @@ body {
     text-autospace: normal;
     hanging-punctuation: first;
 
-    --scrip-font-heading-stack: "IBM Plex Serif", "Noto Serif SC", "Source Han Serif SC", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Georgia", "Times New Roman", serif;
+    --scrip-font-heading-stack: "IBM Plex Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Georgia", "Times New Roman", serif;
     --density-modifier: 1;
     --scrip-line-height-prose: 1.72;
 
