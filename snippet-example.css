@@ -41,7 +41,6 @@
     --scrip-shadow-s: none;
     --scrip-shadow-l: none;
     --scrip-shadow-tactile: none;
-    --scrip-inset-highlight: none;
     --scrip-chrome-muted-opacity: 1;
 }
 
@@ -225,7 +224,6 @@
      --scrip-texture-noise         the light-mode grain tile
      --scrip-texture-noise-dark    the dark-mode grain tile
      --scrip-chrome-muted-opacity  resting opacity of quiet chrome (0.72)
-     --scrip-inset-highlight       modal top-edge inner glow
      --scrip-icon-stroke-modifier  icon stroke multiplier (0.8 thins core icons)
 
    Paper & surfaces
@@ -233,7 +231,6 @@
      --scrip-surface-paper-muted   secondary paper surface
      --scrip-table-header-bg       table header row surface
      --scrip-native-surface        native panel surface (settings, modals)
-     --scrip-native-surface-muted  muted native panel surface
      --scrip-reading-paper-radius  reading sheet corner radius
      --scrip-reading-paper-border  reading sheet hairline frame
      --scrip-reading-paper-shadow  reading sheet shadow

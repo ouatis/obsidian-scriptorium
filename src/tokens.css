@@ -292,8 +292,6 @@
 
     --scrip-app-texture: var(--scrip-texture-noise);
 
-    --scrip-inset-highlight: rgba(255, 255, 255, 0.4);
-
     --mermaid-background: rgb(var(--white));
     --mermaid-text-color: rgb(var(--gray-100));
     --mermaid-muted-color: rgb(var(--gray-70));
@@ -394,8 +392,6 @@
     --highlight: rgba(var(--color-warning-rgb), 0.22);
     --highlight-subtle: rgba(var(--color-warning-rgb), 0.16);
     --highlight-strong: rgba(var(--color-warning-rgb), 0.34);
-
-    --scrip-inset-highlight: rgba(255, 255, 255, 0.07);
 
 
     --scrip-syntax-keyword: #d98a6a;
@@ -610,7 +606,6 @@ body {
             color-mix(in srgb, var(--interactive-accent) 42%, transparent) 26%,
             transparent 84%);
     --scrip-native-surface: color-mix(in srgb, var(--panel-surface) 96%, transparent);
-    --scrip-native-surface-muted: color-mix(in srgb, var(--layer-2) 46%, transparent);
     --scrip-native-rule: color-mix(in srgb, var(--paper-frame-border) 52%, transparent);
 
 
@@ -640,6 +635,12 @@ body {
     --tag-background-active: rgba(var(--color-secondary-rgb), var(--opacity-moderate));
     --tag-border-color: rgba(var(--color-secondary-rgb), var(--opacity-moderate));
     --tag-border-color-hover: rgba(var(--color-secondary-rgb), var(--opacity-half));
+
+    --footnote-ref-background: color-mix(in srgb, var(--tag-background) 55%, var(--panel-surface));
+    --footnote-ref-color: var(--text-secondary-accent);
+    --footnote-ref-radius: var(--radius-s);
+    --footnote-ref-size: 0.78em;
+    --footnote-ref-heading-size: 0.65em;
 
     --search-clear-button-color: var(--icon-secondary);
 
