@@ -2,7 +2,7 @@
 
 
     --scrip-font-mono-stack: "IBM Plex Mono", "SF Mono", "Consolas", "Monaco", "Menlo", "Roboto Mono", "Courier New", monospace;
-    --scrip-font-cjk-stack: "IBM Plex Sans", "IBM Plex Sans SC", "IBM Plex Sans JP", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+    --scrip-font-cjk-stack: "IBM Plex Sans", "IBM Plex Sans SC", "IBM Plex Sans JP", -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
 
 
 
@@ -545,7 +545,7 @@ body {
     text-autospace: normal;
     hanging-punctuation: first;
 
-    --scrip-font-heading-stack: "IBM Plex Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Georgia", "Times New Roman", serif;
+    --scrip-font-heading-stack: "IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif;
     --density-modifier: 1;
     --scrip-line-height-prose: 1.72;
 

@@ -36,7 +36,7 @@ Manual install: copy `theme.css` and `manifest.json` into `.obsidian/themes/Scri
 ## Design
 
 - Scriptorium is drawn in the IBM Plex family — install [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans), [IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) (or the [full IBM Plex release](https://github.com/IBM/plex/releases)) and they apply automatically.
-- Set a different font in Appearance and your choice leads the stack; IBM Plex and the CJK fallbacks follow.
+- Set a different font in Appearance and your choice leads the stack; IBM Plex follows, then the system's Latin font (Segoe UI, San Francisco, Roboto), then the CJK fallbacks. Without IBM Plex, English is still set in a Latin font rather than in the Latin glyphs of a CJK font.
 - On mobile, installed fonts don't travel — the system fonts lead the stack and the reading stays comfortable on them.
 - Document surfaces stay light: texture, shadow, and accent color are deliberately restrained.
 - Navigation, search, menus, tags, callouts, and embeds stay quiet so prose remains central.

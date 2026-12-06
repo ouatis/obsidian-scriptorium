@@ -36,7 +36,7 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 ## 设计
 
 - Scriptorium 以 IBM Plex 家族排印——安装 [IBM Plex Sans SC](https://fonts.google.com/specimen/IBM+Plex+Sans+SC)（中英混排）、[IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif) 与 [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) 即自动生效；Google Fonts 不可达时可用 [IBM Plex 官方发布包](https://github.com/IBM/plex/releases)。
-- 在外观设置里选择自己的字体会领先字体栈，IBM Plex 与中文回退紧随其后。
+- 在外观设置里选择自己的字体会领先字体栈，其后依次是 IBM Plex、系统西文字体（Segoe UI、San Francisco、Roboto）与中文回退。没装 IBM Plex 时，英文仍由西文字体排印，不会借用中文字体里的西文字形。
 - 移动端装不了桌面字体，字体栈由系统字体领先，回退链保证手机上的阅读依然舒适。
 - 阅读面保持轻：纹理、阴影和强调色都刻意压低。
 - 导航、搜索、菜单、标签、callout 和 embed 尽量安静，让正文居中。
