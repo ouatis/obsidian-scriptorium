@@ -637,7 +637,9 @@ body {
     --tag-border-color-hover: rgba(var(--color-secondary-rgb), var(--opacity-half));
 
     --footnote-ref-background: color-mix(in srgb, var(--tag-background) 55%, var(--panel-surface));
+    --footnote-ref-background-hover: color-mix(in srgb, var(--tag-background-hover) 55%, var(--panel-surface));
     --footnote-ref-color: var(--text-secondary-accent);
+    --footnote-ref-color-hover: var(--text-secondary-accent-hover);
     --footnote-ref-radius: var(--radius-s);
     --footnote-ref-size: 0.78em;
     --footnote-ref-heading-size: 0.65em;
