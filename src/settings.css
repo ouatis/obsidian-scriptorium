@@ -39,16 +39,16 @@ settings:
     title: Heading typeface
     description: Headings only; body text keeps the theme's sans pairing.
     type: variable-select
-    default: '"IBM Plex Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Georgia", "Times New Roman", serif'
+    default: '"IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif'
     options:
       - label: IBM Plex Serif (theme default)
-        value: '"IBM Plex Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Georgia", "Times New Roman", serif'
+        value: '"IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif'
       - label: Noto Serif SC first
         value: '"Noto Serif SC", "Source Han Serif SC", "Georgia", "Times New Roman", serif'
       - label: System serif
         value: 'Georgia, "Times New Roman", "Songti SC", "SimSun", serif'
       - label: Sans, matching the body
-        value: '"IBM Plex Sans", "IBM Plex Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
+        value: '"IBM Plex Sans", "IBM Plex Sans SC", -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
   - id: scrip-info
     title: Token contract
     description: Everything else stays adjustable through the token contract — see `snippet-example.css` in the theme repository for the annotated token tour.

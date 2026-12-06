@@ -36,7 +36,7 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 ## 設計
 
 - Scriptorium は IBM Plex ファミリーで組まれています。[IBM Plex Sans JP](https://fonts.google.com/specimen/IBM+Plex+Sans+JP)、[IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif)、[IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) を導入すると自動で適用されます（Google Fonts が利用できない場合は [IBM Plex 公式リリース](https://github.com/IBM/plex/releases)）。
-- 外観設定で別のフォントを選ぶとそのフォントが優先され、IBM Plex と CJK フォールバックが続きます。
+- 外観設定で別のフォントを選ぶとそのフォントが優先され、IBM Plex、システムの欧文フォント（Segoe UI、San Francisco、Roboto）、CJK フォールバックの順に続きます。IBM Plex がなくても、英文は CJK フォントの欧文グリフではなく欧文フォントで組まれます。
 - モバイルではデスクトップで導入したフォントは使えません。システムフォントがスタックの先頭になり、フォールバックが読み心地を保ちます。
 - ドキュメント面は軽く保つ: 画像的な質感、影、アクセント色は意図的に抑えています。
 - ナビゲーション、検索、メニュー、タグ、callout、embed は静かに保ち、本文を中央に置きます。

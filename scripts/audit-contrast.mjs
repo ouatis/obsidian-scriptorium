@@ -489,6 +489,22 @@ const PAIRS = [
     surface: "--scrip-surface-paper",
     min: 4.5,
   },
+  // Obsidian 1.16 draws footnote references as chips. Its hover background
+  // defaults to the violet accent at 10%, so the theme has to set both states.
+  {
+    id: "footnote-ref/chip",
+    fg: "--footnote-ref-color",
+    bg: "--footnote-ref-background",
+    surface: "--scrip-surface-paper",
+    min: 4.5,
+  },
+  {
+    id: "footnote-ref-hover/chip-hover",
+    fg: "--footnote-ref-color-hover",
+    bg: "--footnote-ref-background-hover",
+    surface: "--scrip-surface-paper",
+    min: 4.5,
+  },
   { id: "on-accent/accent", fg: "--text-on-accent", bg: "--interactive-accent", min: 4.5 },
   { id: "code-keyword/code", fg: "--scrip-syntax-keyword", bg: "--scrip-syntax-surface", min: 4.5 },
   { id: "code-string/code", fg: "--scrip-syntax-string", bg: "--scrip-syntax-surface", min: 4.5 },
