@@ -44,7 +44,6 @@
 
     --outline-width: 2px;
     --outline-offset: 2px;
-    --focus-ring-width: 2px;
     --focus-ring-width-large: 4px;
 
 
@@ -71,18 +70,10 @@
     --ease-moderate-smooth: var(--duration-moderate) var(--motion-apple);
 
 
-
-    --transition-fast-ease: transform var(--ease-fast-smooth), opacity var(--ease-fast-smooth);
-
     --transition-state:
         background-color var(--ease-fast-smooth),
         color var(--ease-fast-smooth),
         box-shadow var(--ease-fast-smooth);
-
-    --transition-interactive:
-        var(--transition-state),
-        border-color var(--ease-fast-smooth),
-        var(--transition-fast-ease);
 
 
     --radius-s: 4px;
@@ -92,11 +83,9 @@
 
 
     --transform-scale-pressed: 0.97;
-    --transform-translate-hover: 0;
 
 
     --multiplier-tight: 0.8;
-    --multiplier-relaxed: 1.2;
 
 
     --opacity-minimal: 0.04;
@@ -105,7 +94,6 @@
     --opacity-medium: 0.25;
     --opacity-half: 0.45;
     --opacity-strong: 0.65;
-    --opacity-glass: 0.82;
 
 
     --scrip-texture-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.032'/%3E%3C/svg%3E");
@@ -213,23 +201,11 @@
     --background-hover: rgba(var(--gray-50), var(--opacity-subtle));
     --background-active: rgba(var(--gray-50), var(--opacity-moderate));
     --background-selected: rgba(var(--gray-50), var(--opacity-moderate));
-    --background-selected-hover: rgba(var(--gray-50), var(--opacity-moderate));
 
-
-    --layer-glass-1: rgba(var(--layer-1-rgb), var(--opacity-glass));
-    --layer-glass-2: rgba(var(--layer-2-rgb), var(--opacity-glass));
 
     --layer-1-rgb: var(--white);
     --layer-2-rgb: var(--gray-10);
     --scrip-table-header-bg: rgb(var(--gray-30));
-    --layer-hover-1: rgb(var(--gray-10));
-    --layer-hover-2: rgba(var(--gray-20), var(--opacity-half));
-    --layer-active-1: rgb(var(--gray-30));
-    --layer-active-2: rgb(var(--gray-30));
-    --layer-selected-1: rgb(var(--gray-20));
-    --layer-selected-2: rgb(var(--gray-20));
-    --layer-selected-hover-1: rgba(var(--gray-30), var(--opacity-half));
-    --layer-selected-hover-2: rgba(var(--gray-30), var(--opacity-half));
 
 
     --field-1-rgb: var(--white);
@@ -239,16 +215,11 @@
     --border-subtle-0-rgb: var(--gray-20);
     --border-subtle-1-rgb: var(--gray-20);
     --border-subtle-2-rgb: var(--gray-20);
-    --border-subtle-selected-1-rgb: var(--gray-30);
-    --border-subtle-selected-2-rgb: var(--gray-30);
     --border-strong-1-rgb: var(--gray-50);
-    --border-strong-2-rgb: var(--gray-50);
-    --border-inverse-rgb: var(--gray-100);
 
 
     --text-primary-rgb: var(--gray-100);
     --text-secondary-rgb: var(--gray-80);
-    --text-placeholder-rgb: var(--gray-70);
     --text-muted-rgb: var(--gray-70);
     --text-error: #bf4535;
     --text-success: #4d784d;
@@ -257,8 +228,6 @@
 
     --icon-primary-rgb: var(--gray-100);
     --icon-secondary-rgb: var(--gray-70);
-    --icon-on-color-rgb: var(--white);
-    --icon-inverse-rgb: var(--white);
 
 
     --focus: rgb(var(--color-accent-rgb));
@@ -328,44 +297,25 @@
     --background-hover: rgba(var(--gray-50), var(--opacity-subtle));
     --background-active: rgba(var(--gray-50), var(--opacity-medium));
     --background-selected: rgba(var(--gray-50), var(--opacity-moderate));
-    --background-selected-hover: var(--background-selected);
 
-
-    --layer-glass-1: rgba(var(--layer-1-rgb), var(--opacity-glass));
-    --layer-glass-2: rgba(var(--layer-2-rgb), var(--opacity-glass));
 
     --layer-1-rgb: var(--gray-90);
     --layer-2-rgb: var(--gray-80);
     --scrip-table-header-bg: color-mix(in srgb, var(--layer-2) 96%, var(--panel-surface));
-    --layer-hover-1: rgba(var(--layer-1-rgb), var(--opacity-half));
-    --layer-hover-2: rgba(var(--layer-2-rgb), var(--opacity-half));
-    --layer-active-1: rgb(var(--gray-70));
-    --layer-active-2: rgb(var(--gray-60));
-    --layer-selected-1: rgb(var(--layer-1-rgb));
-    --layer-selected-2: rgb(var(--layer-2-rgb));
-    --layer-selected-hover-1: rgba(var(--gray-70), var(--opacity-half));
-    --layer-selected-hover-2: rgba(var(--gray-60), var(--opacity-half));
     --field-1-rgb: var(--layer-1-rgb);
     --field-hover-1-rgb: var(--layer-2-rgb);
     --border-subtle-0-rgb: var(--gray-80);
     --border-subtle-1-rgb: var(--border-subtle-0-rgb);
     --border-subtle-2-rgb: var(--gray-70);
-    --border-subtle-selected-1-rgb: var(--border-subtle-2-rgb);
-    --border-subtle-selected-2-rgb: var(--gray-60);
     --border-strong-1-rgb: var(--gray-60);
-    --border-strong-2-rgb: var(--gray-50);
-    --border-inverse-rgb: var(--gray-10);
     --text-primary-rgb: var(--gray-10);
     --text-secondary-rgb: var(--gray-20);
-    --text-placeholder-rgb: var(--gray-30);
     --text-muted-rgb: var(--gray-30);
     --text-error: #e59f94;
     --text-success: #91bc91;
     --text-warning: #f0b95a;
     --icon-primary-rgb: var(--text-primary-rgb);
     --icon-secondary-rgb: var(--text-secondary-rgb);
-    --icon-on-color-rgb: var(--white);
-    --icon-inverse-rgb: var(--background-base-rgb);
     --focus: rgb(var(--color-accent-rgb));
     --interactive: var(--focus);
     --overlay: color-mix(in srgb, rgb(var(--background-base-rgb)) 60%, rgba(0, 0, 0, 0.6));
@@ -391,7 +341,6 @@
 
     --highlight: rgba(var(--color-warning-rgb), 0.22);
     --highlight-subtle: rgba(var(--color-warning-rgb), 0.16);
-    --highlight-strong: rgba(var(--color-warning-rgb), 0.34);
 
 
     --scrip-syntax-keyword: #d98a6a;
@@ -448,24 +397,17 @@
 
     --text-primary: rgb(var(--text-primary-rgb));
     --text-secondary: rgb(var(--text-secondary-rgb));
-    --text-placeholder: rgb(var(--text-placeholder-rgb));
     --text-muted: rgb(var(--text-muted-rgb));
 
 
     --icon-primary: rgb(var(--icon-primary-rgb));
     --icon-secondary: rgb(var(--icon-secondary-rgb));
-    --icon-on-color: rgb(var(--icon-on-color-rgb));
-    --icon-inverse: rgb(var(--icon-inverse-rgb));
 
 
     --border-subtle-0: rgb(var(--border-subtle-0-rgb));
     --border-subtle-1: rgb(var(--border-subtle-1-rgb));
     --border-subtle-2: rgb(var(--border-subtle-2-rgb));
-    --border-subtle-selected-1: rgb(var(--border-subtle-selected-1-rgb));
-    --border-subtle-selected-2: rgb(var(--border-subtle-selected-2-rgb));
     --border-strong-1: rgb(var(--border-strong-1-rgb));
-    --border-strong-2: rgb(var(--border-strong-2-rgb));
-    --border-inverse: rgb(var(--border-inverse-rgb));
 
 
     --background-modifier-success-hover: rgba(var(--color-success-rgb), var(--opacity-moderate));
@@ -476,15 +418,12 @@
     --text-accent: var(--interactive);
     --text-accent-hover: color-mix(in srgb, var(--interactive) 82%, var(--text-primary));
     --text-accent-active: color-mix(in srgb, var(--interactive) 68%, var(--text-primary));
-    --text-accent-subtle: color-mix(in srgb, var(--interactive) 54%, var(--text-primary));
     --interactive-accent: rgb(var(--color-accent-fill-rgb));
     --interactive-accent-hover: color-mix(in srgb, var(--interactive-accent) 90%, rgb(var(--gray-100)));
-    --interactive-accent-active: color-mix(in srgb, var(--interactive-accent) 82%, rgb(var(--gray-100)));
     --interactive-accent-rgb: var(--color-accent-fill-rgb);
 
     --highlight: rgba(var(--color-warning-rgb), 0.38);
     --highlight-subtle: rgba(var(--color-warning-rgb), 0.3);
-    --highlight-strong: rgba(var(--color-warning-rgb), 0.55);
     --text-highlight-bg: var(--highlight);
     --color-accent-1: color-mix(in srgb, var(--interactive) 90%, var(--layer-1));
     --color-accent-2: color-mix(in srgb, var(--interactive) 82%, var(--layer-1));
@@ -518,10 +457,7 @@
     --background-modifier-success: var(--green);
     --background-modifier-form-field: var(--field-1);
     --background-modifier-form-field-highlighted: var(--field-hover-1);
-    --background-modifier-form-field-active: var(--field-hover-1);
-    --background-modifier-form-field-disabled: rgba(var(--gray-50), var(--opacity-minimal));
     --background-modifier-selected: var(--background-selected);
-    --background-modifier-selected-hover: var(--background-selected-hover);
     --background-modifier-cover: var(--overlay);
 
     --mermaid-border-color: rgb(var(--gray-60));
@@ -567,37 +503,17 @@ body {
 
     --border-color: var(--border-subtle-1);
     --border-color-hover: var(--border-subtle-2);
-    --border-color-hover-strong: var(--border-strong-1);
-    --border-color-active: var(--border-strong-1);
-    --border-color-active-strong: var(--border-strong-2);
-    --border-color-focus: var(--focus);
-    --border-color-focus-subtle: rgba(var(--color-accent-rgb), var(--opacity-moderate));
-    --border-color-secondary: rgba(var(--color-secondary-rgb), var(--opacity-moderate));
-    --border-color-secondary-strong: rgba(var(--color-secondary-rgb), var(--opacity-half));
 
     --interactive-hover: color-mix(in srgb, var(--interactive) 88%, var(--background));
-    --interactive-hover-strong: color-mix(in srgb, var(--interactive) 84%, var(--background));
     --interactive-active: color-mix(in srgb, var(--interactive) 78%, var(--background));
-    --interactive-active-strong: color-mix(in srgb, var(--interactive) 72%, var(--background));
-    --interactive-pressed: color-mix(in srgb, var(--interactive) 68%, var(--background));
-    --interactive-focus: color-mix(in srgb, var(--interactive) 92%, var(--layer-1));
-    --interactive-disabled: color-mix(in srgb, var(--interactive) 35%, var(--text-muted));
 
-    --interactive-bg-light: color-mix(in srgb, var(--interactive) 18%, var(--background));
-    --interactive-bg-medium: color-mix(in srgb, var(--interactive) 26%, var(--background));
-    --interactive-bg-strong: color-mix(in srgb, var(--interactive) 34%, var(--background));
     --scrip-surface-paper: color-mix(in srgb, var(--layer-1) 90%, var(--background));
     --scrip-syntax-surface: color-mix(in srgb, var(--panel-surface) 92%, var(--layer-2));
-    --scrip-surface-paper-muted: color-mix(in srgb, var(--layer-1) 80%, var(--background));
     --scrip-rule-soft: color-mix(in srgb, var(--border-subtle-1) 78%, transparent);
     --scrip-rule-strong: color-mix(in srgb, var(--border-subtle-1) 88%, var(--background));
     --scrip-heading-accent: color-mix(in srgb, var(--interactive) 84%, var(--background));
     --paper-frame-border: var(--scrip-rule-strong);
-    --paper-frame-shadow: var(--scrip-shadow-s);
     --panel-surface: var(--scrip-surface-paper);
-    --panel-surface-strong: var(--scrip-surface-paper-muted);
-    --panel-border-color: var(--scrip-rule-soft);
-    --panel-shadow-soft: 0 8px 18px -18px rgba(var(--gray-100), 0.12);
     --scrip-reading-paper-radius: var(--radius-l);
     --scrip-reading-paper-border: color-mix(in srgb, var(--paper-frame-border) 48%, transparent);
     --scrip-reading-paper-shadow: 0 18px 42px rgba(var(--gray-100), 0.08);
@@ -613,7 +529,6 @@ body {
     --icon-color: var(--icon-primary);
     --icon-color-hover: var(--icon-secondary);
     --icon-color-active: var(--interactive);
-    --icon-color-disabled: var(--icon-secondary);
 
     --divider-color: var(--border-subtle-1);
     --tab-text-color: var(--text-secondary);
@@ -624,7 +539,6 @@ body {
     --shadow-tactile: var(--scrip-shadow-tactile);
     --input-shadow: var(--shadow-tactile);
     --input-shadow-hover: var(--shadow-s);
-    --input-shadow-focus: 0 0 0 var(--focus-ring-width) var(--focus);
 
     --tag-color: var(--color-secondary);
     --tag-color-hover: var(--text-secondary-accent-hover);
@@ -694,15 +608,7 @@ body.is-mobile {
     --nav-item-color: var(--text-primary);
     --nav-item-color-hover: var(--text-primary);
     --nav-item-color-active: var(--interactive-active);
-    --nav-item-color-subtle: var(--text-secondary);
-    --nav-file-background-hover: rgba(var(--color-accent-rgb), var(--opacity-subtle));
-    --nav-file-background-hover-strong: rgba(var(--color-accent-rgb), var(--opacity-moderate));
-    --nav-file-color: var(--text-primary);
-    --nav-file-color-hover: var(--text-primary);
-    --nav-file-color-active: var(--interactive-active);
-    --nav-folder-color: var(--text-primary);
     --nav-folder-color-hover: var(--text-primary);
-    --nav-folder-color-active: var(--interactive-active);
 
 
     --menu-background: var(--layer-1);
@@ -723,26 +629,19 @@ body.is-mobile {
     --text-title-h6: var(--text-muted);
 
 
-    --text-a: var(--interactive);
     --text-a-active: var(--text-accent-active);
 
 
     --icon-size: 1em;
-    --icon-size-s: 0.875em;
-    --icon-size-m: 1em;
-    --icon-size-l: 1.25em;
 
 
     --blockquote-border-color: rgba(var(--color-secondary-rgb), var(--opacity-strong));
     --blockquote-background-subtle: rgba(var(--color-secondary-rgb), var(--opacity-minimal));
     --blockquote-text-color: var(--text-primary);
-    --blockquote-text-color-accent: var(--text-secondary-accent-subtle);
 
 
     --list-marker-color: var(--text-secondary);
     --list-marker-color-hover: var(--text-primary);
-    --list-marker-color-active: var(--interactive);
-
 
 
     font-family: var(--font-text);
@@ -756,7 +655,6 @@ body.is-mobile {
     --paragraph-spacing-base: 1.28rem;
     --paragraph-spacing: calc(var(--paragraph-spacing-base) * var(--density-modifier));
     --paragraph-spacing-tight: calc(var(--paragraph-spacing-base) * var(--multiplier-tight));
-    --paragraph-spacing-relaxed: calc(var(--paragraph-spacing-base) * var(--multiplier-relaxed));
     --scrip-editorial-rule: linear-gradient(90deg,
             var(--scrip-heading-accent) 0,
             color-mix(in srgb, var(--scrip-heading-accent) 48%, transparent) 16%,
