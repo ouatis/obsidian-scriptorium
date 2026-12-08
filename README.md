@@ -89,4 +89,4 @@ Created by [@ouatis](https://github.com/ouatis/). Inspired by [Sanctum](https://
 
 ## More from SigiL
 
-[Desk Lamp](https://github.com/ouatis/obsidian-desklamp) (Obsidian focus-mode plugin) · [Collate (比稿)](https://github.com/ouatis/obsidian-bigao) (Obsidian side-by-side diff plugin) · [Skill Switchboard](https://github.com/ouatis/obsidian-skill-switchboard) (Agent Skills sync plugin) · [SIGIL](https://github.com/ouatis/hugo-theme-sigil) (Minimal Hugo blog theme) · [All projects](https://ouatis.com/projects/)
+[Desk Lamp](https://github.com/ouatis/obsidian-desklamp) (Obsidian focus-mode plugin) · [Collate (比稿)](https://github.com/ouatis/obsidian-bigao) (Obsidian side-by-side diff plugin) · [Skill Switchboard](https://github.com/ouatis/obsidian-skill-switchboard) (Agent Skills sync plugin) · [SIGIL](https://github.com/ouatis/hugo-theme-sigil) (Minimal Hugo blog theme) · [All projects](https://ouatis.com/en/projects/)
