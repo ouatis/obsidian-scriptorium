@@ -91,6 +91,8 @@ Created by [@ouatis](https://github.com/ouatis/). Inspired by [Sanctum](https://
 
 [MIT](LICENSE)。
 
-## その他のプロジェクト
+## デスクシリーズ
 
-[Desk Lamp](https://github.com/ouatis/obsidian-desklamp)（Obsidian 執筆フォーカスプラグイン） · [Collate](https://github.com/ouatis/obsidian-bigao)（Obsidian 並列比較・差分ハイライトプラグイン） · [Faircopy](https://github.com/ouatis/obsidian-qinggao)（Obsidian CJK Markdown 整形・入力プラグイン） · [Skill Switchboard](https://github.com/ouatis/obsidian-skill-switchboard)（Agent Skills 同期・配布プラグイン） · [SIGIL](https://github.com/ouatis/hugo-theme-sigil)（ミニマルな Hugo ブログテーマ） · [プロジェクト一覧](https://ouatis.com/ja/projects/)
+SigiL の**デスクシリーズ**の一部です。[Desk over panel](https://ouatis.com/2026/11/desk-over-panel/)（英語）の設計思想に沿い、いずれも単体で動作します。
+
+[SIGIL](https://github.com/ouatis/hugo-theme-sigil)（ミニマルな Hugo テーマ） · [Desk Lamp](https://github.com/ouatis/obsidian-desklamp)（Obsidian 執筆フォーカスプラグイン） · [Faircopy](https://github.com/ouatis/obsidian-qinggao)（Obsidian 日中英混植整形・入力プラグイン） · [Collate](https://github.com/ouatis/obsidian-bigao)（Obsidian 分割校正プラグイン） · [Skill Switchboard](https://github.com/ouatis/obsidian-skill-switchboard)（Obsidian スキル管理・配布プラグイン） · [プロジェクト一覧](https://ouatis.com/ja/projects/) · [hi@ouatis.com](mailto:hi@ouatis.com)
