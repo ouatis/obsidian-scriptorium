@@ -48,16 +48,11 @@ body:not(.is-mobile) .view-header {
 body:not(.is-mobile) .view-header :is(.view-header-left, .view-header-title-container > div, .view-actions) {
     transition:
         opacity var(--ease-fast-smooth),
-        transform var(--ease-fast-smooth),
         color var(--ease-fast-smooth);
 }
 
 body:not(.is-mobile) .view-header-title-parent {
     color: var(--text-muted);
-}
-
-body:not(.is-mobile) .view-header:not(:hover):not(:focus-within) :is(.view-header-left, .view-header-title-container > div, .view-actions):not(:focus-within) {
-    transform: translateY(-4px);
 }
 
 body:not(.is-mobile) .view-header:not(:hover):not(:focus-within) :is(.view-header-left, .view-header-title-container > div:not(.view-header-title-parent), .view-actions):not(:focus-within) {
@@ -66,14 +61,12 @@ body:not(.is-mobile) .view-header:not(:hover):not(:focus-within) :is(.view-heade
 
 body:not(.is-mobile) .view-header:is(:hover, :focus-within) :is(.view-header-left, .view-header-title-container > div, .view-actions) {
     opacity: 1;
-    transform: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     body:not(.is-mobile) .view-header:is(:hover, :focus-within) :is(.view-header-left, .view-header-title-container > div, .view-actions) {
         transition:
             opacity var(--ease-moderate-smooth),
-            transform var(--ease-moderate-smooth),
             color var(--ease-fast-smooth);
     }
 }
@@ -175,7 +168,6 @@ body:not(.is-mobile) .view-header:is(:hover, :focus-within) :is(.view-header-lef
 
 .workspace-tabs.mod-stacked .workspace-tab-header.is-active .workspace-tab-header-inner-title {
     color: var(--text-primary);
-    font-weight: 600;
 }
 
 body:not(.is-mobile) {
