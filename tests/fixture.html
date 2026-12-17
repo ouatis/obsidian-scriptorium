@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="theme-light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scriptorium Computed CSS Fixture</title>
+  <style>
+    body {
+      --font-text-size: 16px;
+      --font-default: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-text: var(--font-text-theme, var(--font-default));
+      --font-interface: var(--font-interface-theme, var(--font-default));
+      --font-monospace: var(--font-monospace-theme, monospace);
+      font-size: var(--font-text-size);
+      margin: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="../theme.css" />
+</head>
+<body>
+  <div class="app-container">
+    <div class="workspace">
+      <div class="workspace-tabs">
+        <div class="workspace-tab-header-container">
+          <div class="workspace-tab-header" id="tab-inactive" tabindex="0">
+            <div class="workspace-tab-header-inner">
+              <div class="workspace-tab-header-inner-title">Inactive Note</div>
+            </div>
+          </div>
+          <div class="workspace-tab-header is-active" id="tab-active" tabindex="0">
+            <div class="workspace-tab-header-inner">
+              <div class="workspace-tab-header-inner-title">Active Note</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-files-container">
+        <div class="nav-file-title" id="nav-inactive" tabindex="0">
+          <div class="nav-file-title-content">Archive.md</div>
+        </div>
+        <div class="nav-file-title is-active" id="nav-active" tabindex="0">
+          <div class="nav-file-title-content">Desk over panel.md</div>
+        </div>
+      </div>
+
+      <div class="markdown-reading-view">
+        <div class="markdown-preview-view" id="reading-paper">
+          <div class="inline-title">Desk over panel</div>
+          <h1>一级标题 Heading One</h1>
+          <h2>二级标题 Heading Two</h2>
+          <h3>三级标题 Heading Three</h3>
+          <h4>四级标题 Heading Four</h4>
+          <p id="prose-p">正文段落用于验证暖纸阅读版心、行高与字体栈。Software for reading and thinking should feel like a quiet desk, not a control panel. <a class="internal-link" href="#prose-p">内部链接</a> <a class="tag" href="#tag">#reading</a></p>
+          <blockquote><p>引文段落保持克制边框与可读性。</p></blockquote>
+          <table id="data-table">
+            <thead>
+              <tr><th>Metric</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Size</td><td>110972</td></tr>
+              <tr><td>Contrast</td><td>16.49</td></tr>
+            </tbody>
+          </table>
+          <pre><code>const desk = "quiet";</code></pre>
+        </div>
+      </div>
+
+      <div class="status-bar" id="status-bar">
+        <div class="status-bar-item plugin-sync">Synced</div>
+        <div class="status-bar-item">1,240 words</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

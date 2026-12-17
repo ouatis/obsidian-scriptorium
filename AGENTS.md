@@ -27,12 +27,12 @@ npm run lint    # stylelint 检查 src/theme.css
 npm run build   # esbuild 压缩 src/theme.css → theme.css(保留 /*! @settings)
 npm run check:css  # 校验声明留在产物里、其余零注释、语法可解析
 npm run audit:contrast  # 解析亮/暗令牌链，校验 WCAG 对比度矩阵（失败即 exit 1）
+npm run test:css  # Playwright 浏览器计算样式断言（亮/暗、版心、字阶、字重、降动效、打印）
 npm run verify  # 完整门禁：audit:deps → lint → build → check:css → check:readme → audit:contrast → theme.css 零漂移
 npm run validate:release -- <version>  # 校验 tag / manifest / package / lockfile 版本一致
 ```
 
-CI(lint.yml)跑 lint + build + check:css + audit:contrast,并用 `git diff --exit-code theme.css`
-守住**源与产物的同步**:改了 src 忘了 build,CI 直接红。
+CI(lint.yml)跑 `npm run verify`（守住源与产物同步及对比度基线），并在独立 `computed-css` job 中运行 `npm run test:css`（Playwright 计算样式断言）。改了 src 忘了 build,CI 直接红。
 
 ## 地图
 
@@ -71,3 +71,17 @@ CI(lint.yml)跑 lint + build + check:css + audit:contrast,并用 `git diff --exi
 - callout、嵌入和浮动 UI 保持同一材质语言，但不让日常操作界面看起来像层叠卡片。
 - 标签保持安静：标注正文，而不与标题、链接竞争。
 - 阅读舒适优先于装饰新奇。
+
+## 设计规则与守卫（Design rules）
+
+上述理念落为可核验的硬约束；每条规则绑定对应守卫。当本表与实际渲染不一致时，在同一次改动中修正错的那一边，防止文档与代码漂移。
+
+| 规则 | 含义与边界 | 守卫 |
+| --- | --- | --- |
+| 暖纸与深墨双表面 | 亮色正文底色为暖纸 `#fcf8ef`，暗色为深墨 `#201c13`，暗色打印时 Mermaid 与代码自动切回浅色纸面。 | `audit:contrast`、`test:css` |
+| 阅读版心与严格字阶 | 桌面阅读纸面受 `--size-max-width-reading-paper` 约束，正文行高 `1.8`，标题字号严格单调递增（`h1 > h2 > h3 > h4 > body`），标题走衬线栈、正文走无衬线栈。 | `test:css` |
+| 常规标签页字重不漂移 | 常规横向标签页激活态与非激活态均保持 `500` 字重，靠底色与底部细线区分；仅堆叠标签（`.mod-stacked`）与文件树当前项（`.nav-file-title.is-active`）按显式例外使用 `600`。 | `test:css` |
+| 表内数字等宽对齐 | 表格统一使用 `font-variant-numeric: tabular-nums`，避免数字列视觉跳动。 | `test:css` |
+| 键盘焦点环与对比度 | `:focus-visible` 绘制 2px 实线强调色焦点环；亮/暗正文对比度 ≥ 4.5:1，非文本 UI 与任务图标 ≥ 3:1，暗色细线控制亮度防散光晕染。 | `audit:contrast`、`test:css` |
+| 降动效完全收敛 | `prefers-reduced-motion: reduce` 下 `--duration-fast` / `--duration-moderate` 收敛至 `0.01ms`，并从状态栏与自动隐藏控件剥离几何过渡属性。 | `audit:contrast`、`test:css` |
+| 4 控件与零漂移产物 | Style Settings 面板锁定 4 个阅读控件、`theme.css` 严守 160 KiB 预算且与 `src/` 同步，无多余注释与死 token。 | `lint`、`check:css`、`verify` |
