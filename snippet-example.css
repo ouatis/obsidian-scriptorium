@@ -23,10 +23,19 @@
      Appearance drives `--color-accent`, and `--font-text-size` (or the
      Text size slider) drives the type scale. The theme respects both.
 
-   Stability
-   - Scriptorium keeps no frozen API contract. If a future release
-     renames a token your snippet relies on, the snippet quietly stops
-     applying. Pin the release you tuned against (`versions.json`).
+   Stability (1.x contract)
+   - Starting at 1.0.0, Scriptorium freezes four public surfaces for the
+     1.x line: the four Style Settings control IDs (`file-line-width`,
+     `scrip-line-height-prose`, `density-modifier`,
+     `scrip-font-heading-stack`), the documented `cssClasses` helpers,
+     the Tier 1 `--scrip-*` tokens listed in the reference below
+     (excluding internal `--scrip-icon-*` glyph URIs), and the Tier 2
+     base palette tokens (`--white`, `--gray-*`, `--color-accent-rgb-*`,
+     and the eight `--color-<name>-rgb` pigments).
+   - Renames or removals within those surfaces wait for a major release
+     (2.0.0). Anything else is internal and may change without notice.
+     To keep an older release, download that tag's `theme.css` and
+     `manifest.json` from GitHub Releases.
    ===================================================================== */
 /* =====================================================================
    [A] Flat paper — remove the texture and the shadows
@@ -72,9 +81,9 @@
    [C] Swap the heading serif
    ---------------------------------------------------------------------
    The heading stack is one token. Set a font you have installed and it
-   leads the stack; the bundled IBM Plex Serif and CJK fallbacks follow.
-   (Fonts themselves are installed in Appearance → Quick font loader or
-   your system — the theme only names them.)
+   leads the stack; IBM Plex Serif (if installed) and the CJK fallbacks
+   follow. (Fonts are not bundled — install them on your system or pick
+   one under Settings → Appearance → Font; the theme only names them.)
    =====================================================================
 
 .theme-light,
@@ -215,9 +224,11 @@
 /* =====================================================================
    Token reference
    ---------------------------------------------------------------------
-   One line per token, grouped by family. Values shown are the stock
-   defaults; anything not listed here is internal and may change
-   without notice.
+   One line per token, grouped by family, with stock defaults noted
+   where helpful. Starting at 1.0.0, the tokens listed here (along with
+   the Tier 2 base ramps above) form the frozen 1.x token surface;
+   anything not listed here (including `--scrip-icon-*` glyph URIs) is
+   internal and may change without notice.
 
    Texture & chrome
      --scrip-app-texture           texture layered over the app canvas (noise | none)
@@ -252,7 +263,7 @@
      --scrip-shadow-ambient        multi-layer soft light source
      --scrip-shadow-key            the key light pass
      --scrip-shadow-s              small composite (key + ambient)
-     --scrip-shadow-l              large composite, six stacked layers
+     --scrip-shadow-l              large layered composite shadow
      --scrip-shadow-tactile        pressed-control shadow
 
    Syntax (code faces)
@@ -279,7 +290,9 @@
      --scrip-type-h1-tracking      h1 letter spacing (em)
      --scrip-type-h2-size          h2 (x1.62) — plus -leading / -tracking
      --scrip-type-h3-size          h3 (x1.24) — plus -leading / -tracking
+     --scrip-type-h4-size          h4 (x1.08) — plus h5 (x0.98) / h6 (x0.9)
      --scrip-type-inline-title-size inline titles (x2.08) — plus -leading / -tracking
+     --scrip-line-height-prose     body prose line height (1.72, also in Style Settings)
      --scrip-font-heading-stack    heading serif stack
      --scrip-font-cjk-stack        CJK sans stack (UI & body fallback)
      --scrip-font-mono-stack       code stack

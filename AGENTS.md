@@ -11,10 +11,11 @@ Scriptorium——暖纸色的 Obsidian 阅读与写作主题,已进入官方社�
 (1) Style Settings 面板只暴露 4 个阅读控件(阅读行宽、正文行高、段落间距、
 标题字体栈),需安装同名社区插件;src 顶部的 `/*! @settings` 声明必须保留,
 esbuild 把它当 legal comment 带进产物,丢了面板就是空的;
-(2) 按文件 cssClasses 的 helper classes(cards/row-lines/col-lines/
-table-lines/row-alt/table-tabular/table-nowrap/table-fixed/
-table-compact)——能力藏在笔记里;(3) 其余可调项走 token 契约,
-改 token 即改主题。`src/theme.css` 除那段声明外不带注释,
+(2) 按文件 cssClasses 的 helper classes（`cards` / `row-lines` / `col-lines` /
+`table-lines` / `row-alt` / `table-tabular` / `table-nowrap` / `table-fixed` /
+`table-compact` / `wide` / `plain` / `indent` [仅阅读视图]）以及语义任务标记
+（`[!]` `[?]` `[>]` `[-]`）——能力藏在笔记里;(3) 其余可调项走 token 契约,
+改 token 即改主题。`src/settings.css` 顶部的 `/*! @settings` 之外，所有源码均不带注释,
 `snippet-example.css` 是带注释的 token 导览。新增可调项进 token,不扩面板。
 
 **注释纪律:** 所有代码尽量不写注释;设计取舍与出处写进 commit 信息
@@ -36,10 +37,11 @@ CI(lint.yml)跑 `npm run verify`（守住源与产物同步及对比度基线）
 
 ## 地图
 
-- `src/theme.css` + `src/*.css` —— **唯一事实来源**：`src/theme.css` 只保留顶部
-  `/*! @settings` 声明(4 个控件)和 `@import` 顺序，样式按职责拆为
-  `tokens` / `typography` / `chrome` / `callouts` / `icons` / `surfaces` / `print` / `helpers`
-  8 个无注释模块（`esbuild --bundle` 打成根目录单文件 `theme.css`）。token 导览见 `snippet-example.css`。
+- `src/theme.css` + `src/*.css` —— **唯一事实来源**：`src/theme.css` 只保留
+  `@import` 顺序，`src/settings.css` 放置顶部 `/*! @settings` 声明（4 个控件），
+  其余样式按职责拆为 `tokens` / `typography` / `chrome` / `callouts` / `icons` /
+  `surfaces` / `print` / `helpers` 8 个无注释模块（`esbuild --bundle` 打成根目录
+  单文件 `theme.css`）。token 导览见 `snippet-example.css`。
 - `theme.css` —— 构建产物,随商店分发。**不要手改**。
 - `manifest.json` —— name/version/minAppVersion;version 与发布标签保持
   一致(package.json 的 version 字段是它的镜像)。
@@ -71,7 +73,6 @@ CI(lint.yml)跑 `npm run verify`（守住源与产物同步及对比度基线）
 - callout、嵌入和浮动 UI 保持同一材质语言，但不让日常操作界面看起来像层叠卡片。
 - 标签保持安静：标注正文，而不与标题、链接竞争。
 - 阅读舒适优先于装饰新奇。
-
 ## 设计规则与守卫（Design rules）
 
 上述理念落为可核验的硬约束；每条规则绑定对应守卫。当本表与实际渲染不一致时，在同一次改动中修正错的那一边，防止文档与代码漂移。
@@ -80,8 +81,19 @@ CI(lint.yml)跑 `npm run verify`（守住源与产物同步及对比度基线）
 | --- | --- | --- |
 | 暖纸与深墨双表面 | 亮色正文底色为暖纸 `#fcf8ef`，暗色为深墨 `#201c13`，暗色打印时 Mermaid 与代码自动切回浅色纸面。 | `audit:contrast`、`test:css` |
 | 阅读版心与严格字阶 | 桌面阅读纸面受 `--size-max-width-reading-paper` 约束，正文行高 `1.8`，标题字号严格单调递增（`h1 > h2 > h3 > h4 > body`），标题走衬线栈、正文走无衬线栈。 | `test:css` |
-| 常规标签页字重不漂移 | 常规横向标签页激活态与非激活态均保持 `500` 字重，靠底色与底部细线区分；仅堆叠标签（`.mod-stacked`）与文件树当前项（`.nav-file-title.is-active`）按显式例外使用 `600`。 | `test:css` |
+| 标签页字重不漂移 | 常规横向标签页与堆叠标签（`.mod-stacked`）激活态与非激活态均保持 `500` 字重，靠底色与细线区分；仅侧边栏当前项（`.nav-folder-title` / `.nav-file-title` / `.tree-item-inner` 的 `.is-active`）按显式例外使用 `600`（`--font-semibold`），与渐变底色及左侧 4px 强调条配合定位当前文件。 | `test:css` |
 | 表内数字等宽对齐 | 表格统一使用 `font-variant-numeric: tabular-nums`，避免数字列视觉跳动。 | `test:css` |
 | 键盘焦点环与对比度 | `:focus-visible` 绘制 2px 实线强调色焦点环；亮/暗正文对比度 ≥ 4.5:1，非文本 UI 与任务图标 ≥ 3:1，暗色细线控制亮度防散光晕染。 | `audit:contrast`、`test:css` |
 | 降动效完全收敛 | `prefers-reduced-motion: reduce` 下 `--duration-fast` / `--duration-moderate` 收敛至 `0.01ms`，并从状态栏与自动隐藏控件剥离几何过渡属性。 | `audit:contrast`、`test:css` |
 | 4 控件与零漂移产物 | Style Settings 面板锁定 4 个阅读控件、`theme.css` 严守 160 KiB 预算且与 `src/` 同步，无多余注释与死 token。 | `lint`、`check:css`、`verify` |
+
+## 1.0.0 稳定契约与发布门禁
+
+- **公开冻结面（自 `1.0.0` 起在 `1.x` 内不破坏）**：
+  1. 4 个 Style Settings 控件 ID（`file-line-width`、`scrip-line-height-prose`、`density-modifier`、`scrip-font-heading-stack`）；
+  2. 文档化的 `cssClasses` 辅助类（含 `indent` 仅阅读视图的约定）与语义任务标记；
+  3. `snippet-example.css` 列出的 Tier 1 `--scrip-*` token（不含内部 `--scrip-icon-*` 图标 URI）；
+  4. Tier 2 公开基色（`--white`、`--gray-*`、`--color-accent-rgb-*` 与 8 组 `--color-<name>-rgb` 手稿色）。
+  重命名或移除上述公开项须延后至 `2.0.0`；未列出的变量视为内部实现。
+- **`minAppVersion`**：保持 `1.5.8`（渐进增强；新核心面如 `Bases` 与 1.16 脚注 token 不破坏旧版渲染）。
+- **观察期门禁**：参照 `hugo-theme-sigil` 的 14 天无回归原则——上次 `fix:` 落盘于 `2026-12-06`（`0.25.1`），纯文档 / `ci:` / `style:` 准备项不重置计时；最早随 `SIGIL v1.0.0` 于 **`2026-12-23`** 同步发布。

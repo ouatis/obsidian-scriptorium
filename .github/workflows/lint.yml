@@ -5,6 +5,7 @@ on:
     paths:
       - "src/**"
       - "theme.css"
+      - "manifest.json"
       - "package.json"
       - "package-lock.json"
       - "scripts/**"
