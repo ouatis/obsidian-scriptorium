@@ -382,6 +382,22 @@ body.is-mobile .workspace-drawer {
     background-color: var(--background-secondary);
 }
 
+body.is-mobile .workspace-drawer-header {
+    border-bottom: var(--border-width) solid var(--scrip-rule-soft);
+}
+
+body.is-mobile .mobile-navbar,
+body.is-mobile .mobile-toolbar {
+    background-color: var(--panel-surface);
+    border-top: var(--border-width) solid var(--scrip-native-rule);
+    box-shadow: none;
+}
+
+body.is-mobile .modal {
+    background-color: var(--layer-1);
+    border-color: var(--scrip-native-rule);
+}
+
 body.is-mobile .markdown-reading-view .markdown-preview-view {
     max-width: calc(100vw - 1rem);
     padding: var(--size-5);

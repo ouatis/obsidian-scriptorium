@@ -550,6 +550,31 @@ body {
     --tag-border-color: rgba(var(--color-secondary-rgb), var(--opacity-moderate));
     --tag-border-color-hover: rgba(var(--color-secondary-rgb), var(--opacity-half));
 
+    --metadata-background: transparent;
+    --metadata-border-color: var(--scrip-native-rule);
+    --metadata-border-width: 0;
+    --metadata-divider-color: var(--scrip-rule-soft);
+    --metadata-label-text-color: var(--text-muted);
+    --metadata-label-background-hover: var(--background-hover);
+    --metadata-label-background-active: var(--background-active);
+    --metadata-input-text-color: var(--text-primary);
+    --metadata-input-background: transparent;
+    --metadata-input-background-hover: var(--background-hover);
+    --metadata-input-background-active: var(--background-active);
+    --metadata-property-radius: var(--radius-s);
+    --metadata-property-radius-hover: var(--radius-s);
+    --metadata-property-radius-focus: var(--radius-s);
+
+    --pill-background: var(--tag-background);
+    --pill-background-hover: var(--tag-background-hover);
+    --pill-border-color: var(--tag-border-color);
+    --pill-border-color-hover: var(--tag-border-color-hover);
+    --pill-color: var(--tag-color);
+    --pill-color-hover: var(--tag-color-hover);
+    --pill-color-remove: var(--text-muted);
+    --pill-color-remove-hover: var(--text-primary);
+    --pill-radius: var(--radius-s);
+
     --footnote-ref-background: color-mix(in srgb, var(--tag-background) 55%, var(--panel-surface));
     --footnote-ref-background-hover: color-mix(in srgb, var(--tag-background-hover) 55%, var(--panel-surface));
     --footnote-ref-color: var(--text-secondary-accent);

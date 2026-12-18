@@ -196,6 +196,77 @@ check("print media in dark theme switches Mermaid background to light paper", as
   await ctx.close();
 });
 
+check("Properties blend into paper with flat pills and tabular-nums values", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const props = await page.evaluate(() => {
+    const container = getComputedStyle(document.getElementById("props-container"));
+    const value = getComputedStyle(document.getElementById("props-value"));
+    const pill = getComputedStyle(document.getElementById("props-pill"));
+    return {
+      containerBg: container.backgroundColor,
+      containerBottomWidth: container.borderBottomWidth,
+      valueNumeric: value.fontVariantNumeric,
+      pillShadow: pill.boxShadow,
+      pillBorderWidth: pill.borderTopWidth,
+    };
+  });
+
+  assert.equal(props.containerBg, "rgba(0, 0, 0, 0)", `Properties container should stay transparent, got ${props.containerBg}`);
+  assert.equal(props.containerBottomWidth, "1px", `Properties bottom rule should be 1px, got ${props.containerBottomWidth}`);
+  assert.match(props.valueNumeric, /tabular-nums/, `Properties values should use tabular-nums, got ${props.valueNumeric}`);
+  assert.equal(props.pillShadow, "none", `Properties pills should stay flat, got ${props.pillShadow}`);
+  assert.equal(props.pillBorderWidth, "1px", `Properties pills should have 1px border, got ${props.pillBorderWidth}`);
+  await ctx.close();
+});
+
+check("Bases, PDF viewer, Canvas controls, and Mobile navbar stay flat on warm paper", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const desktop = await page.evaluate(() => {
+    const basesCell = getComputedStyle(document.getElementById("bases-cell"));
+    const basesCard = getComputedStyle(document.getElementById("bases-card"));
+    const pdfToolbar = getComputedStyle(document.getElementById("pdf-toolbar"));
+    const pdfPageInput = getComputedStyle(document.getElementById("pdf-page-input"));
+    const canvasControls = getComputedStyle(document.getElementById("canvas-controls"));
+    return {
+      basesNumeric: basesCell.fontVariantNumeric,
+      basesCardShadow: basesCard.boxShadow,
+      basesCardBorder: basesCard.borderTopWidth,
+      pdfToolbarShadow: pdfToolbar.boxShadow,
+      pdfToolbarBorder: pdfToolbar.borderBottomWidth,
+      pdfNumeric: pdfPageInput.fontVariantNumeric,
+      canvasControlsBorder: canvasControls.borderTopWidth,
+    };
+  });
+
+  assert.match(desktop.basesNumeric, /tabular-nums/, `Bases cells should use tabular-nums, got ${desktop.basesNumeric}`);
+  assert.equal(desktop.basesCardShadow, "none", `Bases cards should stay flat, got ${desktop.basesCardShadow}`);
+  assert.equal(desktop.basesCardBorder, "1px", `Bases cards should have 1px border, got ${desktop.basesCardBorder}`);
+  assert.equal(desktop.pdfToolbarShadow, "none", `PDF toolbar should stay flat, got ${desktop.pdfToolbarShadow}`);
+  assert.equal(desktop.pdfToolbarBorder, "1px", `PDF toolbar should have 1px bottom rule, got ${desktop.pdfToolbarBorder}`);
+  assert.match(desktop.pdfNumeric, /tabular-nums/, `PDF page input should use tabular-nums, got ${desktop.pdfNumeric}`);
+  assert.equal(desktop.canvasControlsBorder, "1px", `Canvas controls should have 1px border, got ${desktop.canvasControlsBorder}`);
+
+  await page.evaluate(() => {
+    document.body.classList.add("is-mobile");
+  });
+  const mobile = await page.evaluate(() => {
+    const nav = getComputedStyle(document.getElementById("mobile-navbar"));
+    return {
+      shadow: nav.boxShadow,
+      borderTop: nav.borderTopWidth,
+    };
+  });
+  assert.equal(mobile.shadow, "none", `Mobile navbar should stay flat, got ${mobile.shadow}`);
+  assert.equal(mobile.borderTop, "1px", `Mobile navbar should have 1px top border, got ${mobile.borderTop}`);
+  await ctx.close();
+});
+
 const launchOptions = process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : {};
