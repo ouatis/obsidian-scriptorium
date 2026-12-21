@@ -14,7 +14,6 @@
 .markdown-source-view .cm-line {
     margin-block-end: calc(var(--paragraph-spacing) * var(--multiplier-tight));
     letter-spacing: 0;
-    text-wrap: pretty;
     position: relative;
 
     @media (max-width: 900px) {
@@ -45,10 +44,7 @@
     max-width: var(--size-max-width-reading-paper);
     padding: clamp(1.6rem, 3vw, 2.6rem);
     margin-block: clamp(1rem, 2.4vw, 2.4rem);
-    background:
-        linear-gradient(180deg,
-            color-mix(in srgb, var(--panel-surface) 99%, transparent),
-            color-mix(in srgb, var(--background-primary) 96%, transparent));
+    background: var(--panel-surface);
     border: var(--border-width) solid var(--scrip-reading-paper-border);
     border-radius: var(--scrip-reading-paper-radius);
     box-shadow: var(--scrip-reading-paper-shadow);
@@ -60,12 +56,11 @@
     letter-spacing: 0;
     word-break: break-word;
     line-break: auto;
-    text-align: justify;
+    text-align: start;
     hyphens: none;
 
     @media (max-width: 900px) {
         margin-block-end: calc(var(--paragraph-spacing) * 0.8);
-        text-align: start;
     }
 }
 
@@ -172,7 +167,7 @@
     letter-spacing: var(--scrip-type-h3-tracking);
     font-family: var(--font-headings);
     font-weight: var(--font-semibold);
-    color: var(--text-secondary-accent);
+    color: var(--scrip-ink-strong);
     margin-top: calc(var(--paragraph-spacing) * 0.98);
     margin-bottom: calc(var(--paragraph-spacing-tight) * 0.82);
 }
@@ -187,12 +182,12 @@
 
 .markdown-preview-view h4 {
     font-size: var(--scrip-type-h4-size);
-    color: color-mix(in srgb, var(--h4-color) 78%, var(--text-primary));
+    color: var(--scrip-ink-strong);
 }
 
 .markdown-preview-view h5 {
     font-size: var(--scrip-type-h5-size);
-    color: color-mix(in srgb, var(--h5-color) 86%, var(--text-primary));
+    color: var(--scrip-ink-soft);
 }
 
 .markdown-preview-view h6 {
@@ -238,7 +233,7 @@
     font-size: var(--scrip-type-h3-size);
     line-height: var(--scrip-type-h3-leading);
     letter-spacing: var(--scrip-type-h3-tracking);
-    color: var(--text-secondary-accent);
+    color: var(--scrip-ink-strong);
     margin-top: calc(var(--paragraph-spacing) * 0.4);
 }
 
@@ -253,12 +248,12 @@
 
 .markdown-source-view.mod-cm6 .HyperMD-header-4.cm-line {
     font-size: var(--scrip-type-h4-size);
-    color: color-mix(in srgb, var(--h4-color) 78%, var(--text-primary));
+    color: var(--scrip-ink-strong);
 }
 
 .markdown-source-view.mod-cm6 .HyperMD-header-5.cm-line {
     font-size: var(--scrip-type-h5-size);
-    color: color-mix(in srgb, var(--h5-color) 86%, var(--text-primary));
+    color: var(--scrip-ink-soft);
 }
 
 .markdown-source-view.mod-cm6 .cm-active:not(.HyperMD-header, .HyperMD-codeblock)::before,
@@ -287,21 +282,19 @@
 }
 
 :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table {
-    --table-border-radius: var(--radius-l);
-    --table-border-width: var(--border-width);
+    --table-border-radius: 0;
+    --table-border-width: 0;
     --table-border-color: var(--border-subtle-1);
-
     --table-header-border-width: 0;
     --table-header-border-color: transparent;
     --table-column-first-border-width: 0;
     --table-column-last-border-width: 0;
     --table-row-last-border-width: 0;
     --table-column-alt-background: transparent;
-    border-collapse: separate;
+    border-collapse: collapse;
     border-spacing: 0;
-    border: var(--table-border-width) solid var(--table-border-color);
-    border-radius: var(--table-border-radius);
-    overflow: hidden;
+    border: 0;
+    border-radius: 0;
     width: 100%;
 
     font-variant-numeric: tabular-nums;
@@ -310,47 +303,23 @@
 }
 
 :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table th {
-    background-color: var(--scrip-table-header-bg);
+    background-color: transparent;
     font-weight: var(--font-semibold);
-    padding: var(--size-2) var(--size-4);
+    padding: var(--size-2) var(--size-3);
     text-align: start;
-    border-bottom: var(--border-width) solid var(--border-subtle-1);
-}
-
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table th:first-child {
-    border-top-left-radius: calc(var(--table-border-radius) - var(--table-border-width));
-}
-
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table th:last-child {
-    border-top-right-radius: calc(var(--table-border-radius) - var(--table-border-width));
-}
-
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table tbody tr:last-child td:first-child {
-    border-bottom-left-radius: calc(var(--table-border-radius) - var(--table-border-width));
-}
-
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table tbody tr:last-child td:last-child {
-    border-bottom-right-radius: calc(var(--table-border-radius) - var(--table-border-width));
+    border: 0;
+    border-bottom: var(--border-width-thick) solid var(--color-secondary);
 }
 
 :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table td {
-    padding: var(--size-2) var(--size-4);
-}
-
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table :is(th + th, td + td) {
-    border-inline-start: 1px solid var(--border-subtle-0);
-}
-
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table tbody tr + tr td {
-    border-top: 1px solid var(--border-subtle-0);
-}
-
-:is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table tbody tr:nth-child(even) {
-    background-color: color-mix(in srgb, var(--table-zebra) 72%, transparent);
+    padding: var(--size-2) var(--size-3);
+    border: 0;
+    border-bottom: var(--border-width) solid var(--scrip-rule-soft);
+    vertical-align: top;
 }
 
 :is(.markdown-preview-view, .markdown-source-view.mod-cm6 .cm-table-widget) table tbody tr:hover {
-    background-color: color-mix(in srgb, var(--table-hover) 72%, transparent);
+    background-color: color-mix(in srgb, var(--table-hover) 56%, transparent);
     transition: background-color var(--ease-fast-smooth);
 }
 
@@ -358,12 +327,12 @@
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-inline-code {
     font-family: var(--font-monospace);
-    font-size: 0.94em;
+    font-size: 0.92em;
     color: var(--text-primary);
-    background-color: color-mix(in srgb, var(--layer-2) 68%, var(--panel-surface));
-    border: 1px solid color-mix(in srgb, var(--paper-frame-border) 50%, transparent);
+    background-color: color-mix(in srgb, var(--layer-2) 56%, var(--panel-surface));
+    border: 0;
     border-radius: var(--radius-s);
-    padding: 0.08em 0.36em;
+    padding: 0.08em 0.34em;
 }
 
 .markdown-preview-view pre,
@@ -631,9 +600,9 @@
     --link-external-color-base: var(--link-color-base);
     --link-external-color-hover: var(--link-color-hover);
     --link-external-color-active: var(--text-a-active);
-    --link-visited-color-base: color-mix(in srgb, var(--text-secondary-accent) 78%, var(--text-primary));
-    --link-visited-color-hover: color-mix(in srgb, var(--text-secondary-accent-active) 84%, var(--text-primary));
-    --link-underline-offset: 0.15em;
+    --link-visited-color-base: color-mix(in srgb, var(--text-accent) 72%, var(--text-primary));
+    --link-visited-color-hover: var(--link-color-hover);
+    --link-underline-offset: 0.2em;
 }
 
 .markdown-rendered :is(.internal-link, .external-link),
@@ -641,7 +610,8 @@
     font-style: var(--link-style);
     text-transform: var(--link-text-transform);
     color: var(--link-color-base);
-    font-weight: var(--font-semibold);
+    font-weight: var(--font-normal);
+    text-decoration-thickness: 1px;
     text-underline-offset: var(--link-underline-offset);
     transition:
         color var(--ease-fast-smooth),
@@ -683,7 +653,7 @@
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link).is-unresolved {
     color: var(--link-unresolved-color);
     opacity: var(--link-unresolved-opacity);
-    font-weight: var(--font-medium);
+    font-weight: var(--font-normal);
     transition: color var(--ease-moderate-smooth),
         opacity var(--ease-moderate-smooth);
 
@@ -701,26 +671,19 @@
 .markdown-source-view :is(.cm-em, .cm-formatting-em) {
     font-style: italic;
     font-synthesis: style;
-    color: var(--text-secondary-accent-subtle);
+    color: inherit;
 }
 
 .markdown-preview-view blockquote {
-    background-image:
-        linear-gradient(to right,
-            color-mix(in srgb, var(--blockquote-background-subtle) 50%, var(--panel-surface)),
-            color-mix(in srgb, var(--panel-surface) 94%, transparent) 72%,
-            transparent);
-    background-color: color-mix(in srgb, var(--panel-surface) 94%, transparent);
-    border-left: var(--indicator-width-wide) solid color-mix(in srgb, var(--blockquote-border-color) 64%, transparent);
-    padding: var(--size-2) var(--size-4);
+    background: transparent;
+    border: 0;
+    border-inline-start: 2px solid color-mix(in srgb, var(--blockquote-border-color) 82%, transparent);
+    padding: var(--size-1) 0 var(--size-1) var(--size-4);
     margin: calc(var(--paragraph-spacing) * 0.96) 0;
-    border-radius: var(--radius-s);
-    border-top: var(--border-width) solid color-mix(in srgb, var(--paper-frame-border) 36%, transparent);
-    border-right: var(--border-width) solid color-mix(in srgb, var(--paper-frame-border) 20%, transparent);
-    border-bottom: var(--border-width) solid color-mix(in srgb, var(--paper-frame-border) 24%, transparent);
+    border-radius: 0;
     font-style: normal;
     line-height: var(--line-height-relaxed);
-    color: color-mix(in srgb, var(--blockquote-text-color) 82%, var(--text-muted));
+    color: var(--scrip-ink-soft);
     box-shadow: none;
 }
 
@@ -744,13 +707,13 @@
 }
 
 .tag {
-    background-color: color-mix(in srgb, var(--tag-background) 44%, var(--panel-surface));
-    border: 1px solid color-mix(in srgb, var(--tag-border-color) 46%, transparent);
-    color: var(--tag-color-subtle);
+    background-color: var(--tag-background);
+    border: 1px solid var(--tag-border-color);
+    color: var(--tag-color);
     border-radius: var(--radius-s);
     padding: 0.06em 0.42em;
 
-    font-size: 0.92em;
+    font-size: 0.9em;
     font-weight: var(--font-medium);
     line-height: var(--line-height-tight);
     transition:
@@ -763,7 +726,7 @@
     box-shadow: none;
 
     &:hover {
-        background-color: color-mix(in srgb, var(--tag-background-hover) 54%, transparent);
+        background-color: var(--tag-background-hover);
         border-color: var(--tag-border-color-hover);
         color: var(--tag-color-hover);
         box-shadow: none;
@@ -771,7 +734,7 @@
 
     &:active,
     &.is-active {
-        background-color: color-mix(in srgb, var(--tag-background-active) 48%, transparent);
+        background-color: var(--tag-background-active);
         border-color: var(--tag-border-color-hover);
         color: var(--tag-color-active);
         box-shadow: none;
@@ -779,10 +742,10 @@
 }
 
 .markdown-source-view.mod-cm6 :is(.cm-hashtag-begin, .cm-hashtag-end) {
-    color: var(--tag-color-subtle);
+    color: var(--tag-color);
     font-weight: var(--font-medium);
     line-height: var(--line-height-tight);
-    background-color: color-mix(in srgb, var(--tag-background) 44%, var(--panel-surface));
+    background-color: var(--tag-background);
     transition:
         background-color var(--ease-fast-smooth),
         border-color var(--ease-fast-smooth),
@@ -790,21 +753,21 @@
 }
 
 .markdown-source-view.mod-cm6 .cm-hashtag-begin {
-    border: 1px solid color-mix(in srgb, var(--tag-border-color) 46%, transparent);
+    border: 1px solid var(--tag-border-color);
     border-right: 0;
     border-radius: var(--radius-s) 0 0 var(--radius-s);
     padding: 0.06em 0 0.06em 0.42em;
 }
 
 .markdown-source-view.mod-cm6 .cm-hashtag-end {
-    border: 1px solid color-mix(in srgb, var(--tag-border-color) 46%, transparent);
+    border: 1px solid var(--tag-border-color);
     border-left: 0;
     border-radius: 0 var(--radius-s) var(--radius-s) 0;
     padding: 0.06em 0.42em 0.06em 0;
 }
 
 .markdown-source-view.mod-cm6 :is(.cm-hashtag-begin, .cm-hashtag-end):hover {
-    background-color: color-mix(in srgb, var(--tag-background-hover) 54%, transparent);
+    background-color: var(--tag-background-hover);
     border-color: var(--tag-border-color-hover);
     color: var(--tag-color-hover);
 }

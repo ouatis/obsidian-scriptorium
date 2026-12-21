@@ -102,6 +102,22 @@ check("horizontal tabs keep constant font-weight across inactive and active stat
   await ctx.close();
 });
 
+check("sidebar active file uses medium weight and a 2px inset bar", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const active = await page.evaluate(() => {
+    const style = getComputedStyle(document.getElementById("nav-active"));
+    return { weight: style.fontWeight, shadow: style.boxShadow };
+  });
+
+  assert.equal(active.weight, "500", `sidebar active file weight should be 500, got ${active.weight}`);
+  assert.match(active.shadow, /inset/, `sidebar active file should have an inset bar, got ${active.shadow}`);
+  assert.match(active.shadow, /2px/, `sidebar active file inset bar should be 2px, got ${active.shadow}`);
+  await ctx.close();
+});
+
 check("tables use tabular-nums for numeric alignment", async (browser) => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
@@ -211,6 +227,7 @@ check("Properties blend into paper with flat pills and tabular-nums values", asy
       valueNumeric: value.fontVariantNumeric,
       pillShadow: pill.boxShadow,
       pillBorderWidth: pill.borderTopWidth,
+      pillBorderColor: pill.borderTopColor,
     };
   });
 
@@ -218,7 +235,8 @@ check("Properties blend into paper with flat pills and tabular-nums values", asy
   assert.equal(props.containerBottomWidth, "1px", `Properties bottom rule should be 1px, got ${props.containerBottomWidth}`);
   assert.match(props.valueNumeric, /tabular-nums/, `Properties values should use tabular-nums, got ${props.valueNumeric}`);
   assert.equal(props.pillShadow, "none", `Properties pills should stay flat, got ${props.pillShadow}`);
-  assert.equal(props.pillBorderWidth, "1px", `Properties pills should have 1px border, got ${props.pillBorderWidth}`);
+  assert.equal(props.pillBorderWidth, "1px", `Properties pills should reserve 1px border to prevent hover shift, got ${props.pillBorderWidth}`);
+  assert.equal(props.pillBorderColor, "rgba(0, 0, 0, 0)", `Properties pills should stay borderless at rest, got ${props.pillBorderColor}`);
   await ctx.close();
 });
 

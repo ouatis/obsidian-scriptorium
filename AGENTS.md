@@ -24,7 +24,7 @@ CI（`lint.yml`）运行 `npm run verify` 并在独立 `computed-css` job 运行
 | --- | --- | --- |
 | 暖纸与深墨双表面 | 亮色 `#fcf8ef`、暗色 `#201c13`；暗色打印时 Mermaid 与代码自动切回浅色纸面。 | `audit:contrast`、`test:css` |
 | 阅读版心与严格字阶 | 桌面阅读纸面受 `--size-max-width-reading-paper` 约束，正文行高 `1.8`，标题严格单调递增（`h1 > h2 > h3 > h4 > body`），标题衬线栈、正文无衬线栈。 | `test:css` |
-| 标签页字重不漂移 | 横向与堆叠标签激活/非激活均为 `500` 字重；仅侧边栏当前项（`.is-active`）按显式例外用 `600`（`--font-semibold`）配左侧 4px 强调条。 | `test:css` |
+| 标签页字重不漂移 | 横向与堆叠标签激活/非激活均为 `500` 字重；仅侧边栏当前项（`.is-active`）按显式例外用 `500`（`--font-medium`）配左侧 2px `--color-secondary` 强调条。 | `test:css` |
 | 表内数字等宽对齐 | 表格统一 `font-variant-numeric: tabular-nums`。 | `test:css` |
 | 键盘焦点环与对比度 | `:focus-visible` 2px 实线强调色环；正文对比度 ≥ 4.5:1，非文本 UI/任务图标 ≥ 3:1。 | `audit:contrast`、`test:css` |
 | 降动效完全收敛 | `prefers-reduced-motion: reduce` 下 `--duration-fast` / `--duration-moderate` 收敛至 `0.01ms` 并剥离几何过渡。 | `audit:contrast`、`test:css` |

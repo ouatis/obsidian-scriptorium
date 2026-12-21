@@ -130,15 +130,15 @@
     --scrip-syntax-comment: #61594f;
 
 
-    --color-accent-rgb-light: 194, 78, 24;
-    --color-accent-rgb-dark: 218, 114, 56;
-    --color-accent-fill-rgb-light: 194, 78, 24;
+    --color-accent-rgb-light: 173, 62, 50;
+    --color-accent-rgb-dark: 214, 118, 100;
+    --color-accent-fill-rgb-light: 173, 62, 50;
 
-    --color-accent-fill-rgb-dark: 188, 76, 16;
+    --color-accent-fill-rgb-dark: 176, 66, 53;
 
 
-    --color-secondary-rgb-light: 64, 110, 64;
-    --color-secondary-rgb-dark: 126, 158, 119;
+    --color-secondary-rgb-light: 47, 103, 84;
+    --color-secondary-rgb-dark: 125, 168, 144;
 
 
     --h4-color-rgb-light: 188, 80, 26;
@@ -210,7 +210,7 @@
 
     --border-subtle-0-rgb: var(--gray-20);
     --border-subtle-1-rgb: var(--gray-20);
-    --border-subtle-2-rgb: var(--gray-20);
+    --border-subtle-2-rgb: var(--gray-30);
     --border-strong-1-rgb: var(--gray-50);
 
 
@@ -386,9 +386,9 @@
     --color-pink: rgb(var(--color-pink-rgb));
 
 
-    --h3-color: rgb(var(--color-accent-rgb));
-    --h4-color: rgb(var(--h4-color-rgb));
-    --h5-color: rgb(var(--h5-color-rgb));
+    --h3-color: var(--scrip-ink-strong);
+    --h4-color: var(--scrip-ink-strong);
+    --h5-color: var(--scrip-ink-soft);
 
 
     --text-primary: rgb(var(--text-primary-rgb));
@@ -510,9 +510,9 @@ body {
     --scrip-heading-accent: color-mix(in srgb, var(--interactive) 84%, var(--background));
     --paper-frame-border: var(--scrip-rule-strong);
     --panel-surface: var(--scrip-surface-paper);
-    --scrip-reading-paper-radius: var(--radius-l);
-    --scrip-reading-paper-border: color-mix(in srgb, var(--paper-frame-border) 48%, transparent);
-    --scrip-reading-paper-shadow: 0 18px 42px rgba(var(--gray-100), 0.08);
+    --scrip-reading-paper-radius: var(--radius-m);
+    --scrip-reading-paper-border: color-mix(in srgb, var(--paper-frame-border) 42%, transparent);
+    --scrip-reading-paper-shadow: 0 2px 12px -4px rgba(var(--gray-100), 0.06), 0 1px 3px rgba(var(--gray-100), 0.04);
     --scrip-editorial-rule-strong: linear-gradient(90deg,
             color-mix(in srgb, var(--interactive-accent) 86%, var(--text-primary)) 0,
             color-mix(in srgb, var(--interactive-accent) 42%, transparent) 26%,
@@ -537,14 +537,14 @@ body {
     --input-shadow-hover: var(--shadow-s);
 
     --tag-color: var(--color-secondary);
-    --tag-color-hover: var(--text-secondary-accent-hover);
-    --tag-color-active: var(--text-secondary-accent-active);
-    --tag-color-subtle: var(--text-secondary-accent-subtle);
-    --tag-background: rgba(var(--color-secondary-rgb), var(--opacity-subtle));
-    --tag-background-hover: rgba(var(--color-secondary-rgb), var(--opacity-moderate));
-    --tag-background-active: rgba(var(--color-secondary-rgb), var(--opacity-moderate));
-    --tag-border-color: rgba(var(--color-secondary-rgb), var(--opacity-moderate));
-    --tag-border-color-hover: rgba(var(--color-secondary-rgb), var(--opacity-half));
+    --tag-color-hover: color-mix(in srgb, var(--interactive) 74%, var(--text-primary));
+    --tag-color-active: var(--text-accent-active);
+    --tag-color-subtle: var(--text-secondary-accent);
+    --tag-background: var(--background-hover);
+    --tag-background-hover: var(--background-active);
+    --tag-background-active: var(--background-active);
+    --tag-border-color: transparent;
+    --tag-border-color-hover: color-mix(in srgb, var(--text-accent) 42%, transparent);
 
     --metadata-background: transparent;
     --metadata-border-color: var(--scrip-native-rule);
@@ -561,12 +561,12 @@ body {
     --metadata-property-radius-hover: var(--radius-s);
     --metadata-property-radius-focus: var(--radius-s);
 
-    --pill-background: var(--tag-background);
-    --pill-background-hover: var(--tag-background-hover);
-    --pill-border-color: var(--tag-border-color);
-    --pill-border-color-hover: var(--tag-border-color-hover);
-    --pill-color: var(--tag-color);
-    --pill-color-hover: var(--tag-color-hover);
+    --pill-background: var(--background-hover);
+    --pill-background-hover: var(--background-active);
+    --pill-border-color: transparent;
+    --pill-border-color-hover: var(--scrip-native-rule);
+    --pill-color: var(--text-secondary);
+    --pill-color-hover: var(--text-primary);
     --pill-color-remove: var(--text-muted);
     --pill-color-remove-hover: var(--text-primary);
     --pill-radius: var(--radius-s);
@@ -656,8 +656,8 @@ body.is-mobile {
     --icon-size: 1em;
 
 
-    --blockquote-border-color: rgba(var(--color-secondary-rgb), var(--opacity-strong));
-    --blockquote-background-subtle: rgba(var(--color-secondary-rgb), var(--opacity-minimal));
+    --blockquote-border-color: var(--color-secondary);
+    --blockquote-background-subtle: transparent;
     --blockquote-text-color: var(--text-primary);
 
 

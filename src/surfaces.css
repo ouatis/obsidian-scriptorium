@@ -1,13 +1,13 @@
-.markdown-embed,
-.markdown-preview-view .internal-embed {
-    border: var(--border-width) solid var(--scrip-native-rule);
-    border-radius: var(--radius-m);
-    background-color: var(--scrip-native-surface);
+.markdown-embed {
+    border: 0;
+    border-inline-start: 2px solid color-mix(in srgb, var(--color-secondary) 58%, var(--scrip-native-rule));
+    border-radius: 0;
+    background-color: color-mix(in srgb, var(--panel-surface) 48%, transparent);
     box-shadow: none;
 }
 
 .markdown-embed-content {
-    padding: var(--size-3);
+    padding: var(--size-2) var(--size-4);
 }
 
 .markdown-embed .markdown-preview-view {
@@ -140,6 +140,18 @@
     background-color: var(--pill-background);
     color: var(--pill-color);
     box-shadow: none;
+    transition: var(--transition-state), border-color var(--ease-fast-smooth);
+}
+
+.multi-select-pill:hover {
+    background-color: var(--pill-background-hover);
+    border-color: var(--pill-border-color-hover);
+    color: var(--pill-color-hover);
+}
+
+.metadata-property-value[data-property-type="tags"] .multi-select-pill:hover {
+    border-color: var(--tag-border-color-hover);
+    color: var(--tag-color-hover);
 }
 
 .metadata-add-button {

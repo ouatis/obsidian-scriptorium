@@ -33,8 +33,8 @@
     --callout-shadow: none;
 
     background-color: color-mix(in srgb, var(--panel-surface) 95%, color-mix(in srgb, var(--callout-color) calc(var(--callout-bg-opacity) * 100%), transparent));
-    border: var(--border-width) solid color-mix(in srgb, var(--paper-frame-border) 64%, color-mix(in srgb, var(--callout-color) 18%, transparent));
-    border-left: var(--indicator-width-wide) solid color-mix(in srgb, var(--callout-color) calc(var(--callout-border-opacity) * 100%), transparent);
+    border: var(--border-width) solid color-mix(in srgb, var(--paper-frame-border) 56%, color-mix(in srgb, var(--callout-color) 16%, transparent));
+    border-left: var(--indicator-width) solid color-mix(in srgb, var(--callout-color) calc(var(--callout-border-opacity) * 100%), transparent);
     border-radius: var(--callout-radius);
     padding: 0;
     margin: var(--size-5) 0;
@@ -53,11 +53,8 @@
     font-size: 1em;
     letter-spacing: 0;
     color: var(--scrip-ink-strong);
-    background:
-        linear-gradient(90deg,
-            color-mix(in srgb, var(--callout-color) 3%, transparent),
-            transparent 82%);
-    border-bottom: var(--border-width) solid color-mix(in srgb, color-mix(in srgb, var(--callout-color) 12%, transparent) 58%, transparent);
+    background: transparent;
+    border-bottom: var(--border-width) solid color-mix(in srgb, var(--callout-color) 10%, transparent);
 }
 
 .callout-title .callout-icon {
@@ -72,7 +69,6 @@
     min-width: 0;
     overflow-wrap: anywhere;
     word-break: normal;
-    text-wrap: pretty;
 }
 
 .callout-title .callout-title-inner p {
@@ -150,14 +146,12 @@
 .callout[data-callout="important"],
 .callout[data-callout="example"] {
     --callout-color: rgb(var(--callout-accent-rgb));
-    --callout-shadow: 0 10px 24px rgba(var(--gray-100), 0.035);
 }
 
 .callout[data-callout="warning"],
 .callout[data-callout="caution"],
 .callout[data-callout="attention"] {
     --callout-color: rgb(var(--callout-warning-rgb));
-    --callout-shadow: 0 10px 24px rgba(var(--gray-100), 0.035);
 }
 
 .callout[data-callout="danger"],
@@ -167,7 +161,6 @@
 .callout[data-callout="fail"],
 .callout[data-callout="missing"] {
     --callout-color: rgb(var(--callout-danger-rgb));
-    --callout-shadow: 0 10px 24px rgba(var(--gray-100), 0.035);
 }
 
 .callout[data-callout="quote"],

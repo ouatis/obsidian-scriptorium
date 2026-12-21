@@ -25,13 +25,10 @@
 }
 
 .workspace :is(.nav-folder-title, .nav-file-title, .tree-item-inner).is-active {
-    background:
-        linear-gradient(90deg,
-            color-mix(in srgb, var(--interactive-accent) 16%, transparent),
-            transparent 78%);
+    background-color: color-mix(in srgb, var(--color-secondary) 9%, transparent);
     color: var(--text-primary);
-    box-shadow: inset 4px 0 0 0 var(--interactive-accent);
-    font-weight: var(--font-semibold);
+    box-shadow: inset 2px 0 0 0 var(--color-secondary);
+    font-weight: var(--font-medium);
 }
 
 body.is-mobile :is(.nav-folder-title, .nav-file-title, .tree-item-inner).is-active {
@@ -477,7 +474,7 @@ body:not(.is-mobile) .mod-sidedock.mod-right-split .workspace-tabs:last-of-type 
 }
 
 .vertical-tab-nav-item.is-active {
-    box-shadow: inset 3px 0 0 0 var(--interactive-accent);
+    box-shadow: inset 2px 0 0 0 var(--color-secondary);
 }
 
 .setting-hotkey {
