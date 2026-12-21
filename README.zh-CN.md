@@ -9,9 +9,9 @@ _一张安静的书桌。_
 <a href="https://community.obsidian.md/themes/scriptorium"><img src="img/open-in-obsidian-button.svg" alt="在 Obsidian 中打开 Scriptorium" width="150"></a>
 
 <p>
-  <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=c24e18" alt="Latest release">
+  <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=ad3e32" alt="Latest release">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freleases.obsidian.md%2Fstats%2Ftheme&query=$.Scriptorium.download&style=flat-square&logo=obsidian&logoColor=white&label=downloads&color=6d665d&cacheSeconds=3600" alt="Gallery downloads">
-  <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=406e40" alt="MIT License">
+  <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=2f6754" alt="MIT License">
   <a href="https://community.obsidian.md/themes/scriptorium"><img src="https://img.shields.io/badge/Obsidian-1.5.8%2B-6d665d?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian 1.5.8 or newer"></a>
 </p>
 
@@ -21,9 +21,7 @@ _一张安静的书桌。_
 
 一款温暖、简洁的 Obsidian 主题，面向长文阅读与写作。
 
-Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工作区界面、更平的标签与 callout，以及针对中英文混排调过的字体层级。
-
-纸页、光与连接：Scriptorium 与小台灯、技能接线台、比稿（Collate）共享安静的轮廓和视觉节奏。四件产品各自独立，使用主题不需要安装任何插件。
+Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工作区界面、去框化的标签与内嵌，以及针对中英文混排调过的字体层级。
 
 ## 安装
 
@@ -35,14 +33,11 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 
 ## 设计
 
-- Scriptorium 以 IBM Plex 家族排印——安装 [IBM Plex Sans SC](https://fonts.google.com/specimen/IBM+Plex+Sans+SC)（中英混排）、[IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif) 与 [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) 即自动生效；Google Fonts 不可达时可用 [IBM Plex 官方发布包](https://github.com/IBM/plex/releases)。
-- 在外观设置里选择自己的字体会领先字体栈，其后依次是 IBM Plex、系统西文字体（Segoe UI、San Francisco、Roboto）与中文回退。没装 IBM Plex 时，英文仍由西文字体排印，不会借用中文字体里的西文字形。
-- 移动端装不了桌面字体，字体栈由系统字体领先，回退链保证手机上的阅读依然舒适。
-- 阅读面保持轻：纹理、阴影和强调色都刻意压低。
-- 导航、搜索、菜单、标签、callout 和 embed 尽量安静，让正文居中。
-- 主题以单一 `theme.css` 发布，无外部依赖、无 `backdrop-filter`；CI 体积预算守住轻量，打字始终跟手。
-- 主界面常用图标（快速切换、图谱、日历、白板、数据库、设置、搜索等）与 callout 图标以 Phosphor 线稿绘制；同形图标、插件图标与方向微符保持原生。
-- Obsidian 分给白板卡片与分组、图谱标签与附件、彩色高亮、Mermaid 和插件文字的八种颜色，换成压低饱和度的手稿颜料；每一种在亮暗两种模式下当文字都看得清（对比度不低于 4.5:1）。
+- **暖纸三墨**：与 [SIGIL](https://github.com/ouatis/hugo-theme-sigil) 共享色彩分工——朱砂负责交互、链接与焦点，青墨绿负责导航定位、引文细线、表头底线与标签，琥珀用于文本高亮。
+- **IBM Plex 与中英混排**：安装 [IBM Plex Sans SC](https://fonts.google.com/specimen/IBM+Plex+Sans+SC)、[IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif) 与 [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)（或 [IBM Plex 官方发布包](https://github.com/IBM/plex/releases)）即自动生效。外观自选字体始终领先；未装桌面字体或移动端时，系统西文字体先于中文回退，英文不借用中文字形。
+- **书桌高于面板**：导航、属性栏、内嵌、引用、callout 与表格均克制画框与阴影，让正文稳居视觉中心。
+- **手稿颜料与 Phosphor 图标**：Obsidian 原生八色重调为低饱和手稿颜料（亮暗作文字均 ≥ 4.5:1），界面与 callout 图标统一采用 Phosphor 线稿语言。
+- **单一轻量产物**：仅发布一个 `theme.css`，无外部依赖、无 `backdrop-filter`，由 CI 160 KiB 体积预算守住打字跟手。
 
 | 亮色阅读 | 暗色阅读 |
 | --- | --- |
@@ -68,7 +63,7 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 | `wide` | 更宽的页面与行宽——给宽表、图表和长代码用 |
 | `plain` | 去掉纸张边框、投影与标题下的编辑线 |
 | `indent` | 中文长文书稿式首行缩进（`2em`）并收紧段距，标题与引用后首段不缩进（仅阅读视图） |
-| 任务语法 `[!]` `[?]` `[>]` `[-]` | 语义复选框：琥珀、苔绿、铜橙、删除线淡墨，每种各有自己的字形（! ? > 与空框）——阅读与实时预览都生效 |
+| 任务语法 `[!]` `[?]` `[>]` `[-]` | 语义复选框：琥珀、青墨绿、朱砂、删除线淡墨，每种各有自己的字形（! ? > 与空框）——阅读与实时预览都生效 |
 
 ## 插件适配
 
@@ -76,14 +71,7 @@ Scriptorium 让正文保持主位：柔和纸色、克制对比、安静的工�
 
 ## 开发
 
-可读源码按职责拆在 `src/*.css` 模块中（由 `src/theme.css` 统一导入），所有可调项定义在 `src/tokens.css`（完整导览见 [snippet-example.css](snippet-example.css)）。代码面选择器成对书写——CodeMirror `.cm-*` 与 Prism `.token.*` 指向同一组 token；新增表面时照这个形状抄。
-
-修改 `src/` 下文件后，运行以下脚本构建与校验：
-
-- `npm run lint` —— 对 `src/**/*.css` 运行 stylelint
-- `npm run build` —— 使用 esbuild 将 `src/theme.css` 打包压缩生成 `theme.css`
-- `npm run check:css` —— 校验 `@settings` 声明保留、无多余注释、产物在 160 KiB 体积预算内，且 callout 图标保留 `forced-colors` 兜底
-- `npm run audit:contrast` —— 解析亮暗两套令牌链，任一对文本/表面组合跌破 WCAG 阈值即失败
+源码按职责拆在 `src/*.css`（由 `src/theme.css` 统一导入），可调令牌集中在 `src/tokens.css`。修改 `src/` 后运行 `npm run verify`（stylelint、esbuild 打包 `theme.css`、注释/体积/README 校验、WCAG 对比度审计与产物一致性检查）与 `npm run test:css`（Playwright 计算样式断言）。
 
 由 [@ouatis](https://github.com/ouatis/) 制作。受 [Sanctum](https://github.com/jdanielmourao/obsidian-sanctum) 与 [Baseline](https://github.com/aaaaalexis/obsidian-baseline) 启发。
 

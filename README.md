@@ -9,9 +9,9 @@ _A quiet desk for long thoughts._
 <a href="https://community.obsidian.md/themes/scriptorium"><img src="img/open-in-obsidian-button.svg" alt="Open Scriptorium in Obsidian" width="150"></a>
 
 <p>
-  <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=c24e18" alt="Latest release">
+  <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=ad3e32" alt="Latest release">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freleases.obsidian.md%2Fstats%2Ftheme&query=$.Scriptorium.download&style=flat-square&logo=obsidian&logoColor=white&label=downloads&color=6d665d&cacheSeconds=3600" alt="Gallery downloads">
-  <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=406e40" alt="MIT License">
+  <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=2f6754" alt="MIT License">
   <a href="https://community.obsidian.md/themes/scriptorium"><img src="https://img.shields.io/badge/Obsidian-1.5.8%2B-6d665d?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian 1.5.8 or newer"></a>
 </p>
 
@@ -21,9 +21,7 @@ _A quiet desk for long thoughts._
 
 A warm, minimal Obsidian theme for long-form reading and writing.
 
-Scriptorium keeps the writing surface primary: soft paper tones, restrained contrast, quiet workspace chrome, flatter tags and callouts, and typography tuned for mixed CJK and Latin notes.
-
-Paper, light and connections: Scriptorium shares quiet shapes and a visual rhythm with Desk Lamp, Skill Switchboard and Collate. Each product works independently; the theme does not require any of the plugins.
+Scriptorium keeps the writing surface primary: soft paper tones, restrained contrast, quiet workspace chrome, borderless tags and embeds, and typography tuned for mixed CJK and Latin notes.
 
 ## Install
 
@@ -35,14 +33,11 @@ Manual install: copy `theme.css` and `manifest.json` into `.obsidian/themes/Scri
 
 ## Design
 
-- Scriptorium is drawn in the IBM Plex family — install [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans), [IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) (or the [full IBM Plex release](https://github.com/IBM/plex/releases)) and they apply automatically.
-- Set a different font in Appearance and your choice leads the stack; IBM Plex follows, then the system's Latin font (Segoe UI, San Francisco, Roboto), then the CJK fallbacks. Without IBM Plex, English is still set in a Latin font rather than in the Latin glyphs of a CJK font.
-- On mobile, installed fonts don't travel — the system fonts lead the stack and the reading stays comfortable on them.
-- Document surfaces stay light: texture, shadow, and accent color are deliberately restrained.
-- Navigation, search, menus, tags, callouts, and embeds stay quiet so prose remains central.
-- The theme ships as a single `theme.css` with no external dependencies and no `backdrop-filter`; a CI size budget keeps it lean, so typing stays instant.
-- Interface chrome icons (quick switcher, graph, calendar, canvas, database, settings, search and more) and callout icons are drawn in the Phosphor line language; same-shape icons, plugin icons and directional glyphs stay native.
-- The eight colours Obsidian hands out — Canvas cards and groups, graph tags and attachments, coloured highlights, Mermaid series and plugin text — are re-mixed as muted manuscript pigments, and each stays readable as text in both modes (4.5:1 or more).
+- **Three inks on warm paper**: shares [SIGIL](https://github.com/ouatis/hugo-theme-sigil)'s palette roles — vermilion for interactive links and focus, ink-green for navigation, quote rules, table headers and tags, and amber for highlights.
+- **IBM Plex & CJK/Latin pairing**: install [IBM Plex Sans](https://fonts.google.com/specimen/IBM+Plex+Sans), [IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) (or the [full IBM Plex release](https://github.com/IBM/plex/releases)) and they apply automatically. Custom Appearance fonts still lead the stack; without IBM Plex or on mobile, system Latin fonts precede CJK fallbacks so English stays crisp.
+- **Desk over panel**: navigation, properties, embeds, quotes, callouts and tables stay light and border-restrained so prose remains central.
+- **Manuscript pigments & Phosphor icons**: Obsidian's eight palette colours are re-mixed as muted manuscript pigments (≥ 4.5:1 as text in both modes), paired with Phosphor line-art chrome and callout icons.
+- **Single lean stylesheet**: ships as one `theme.css` with no external dependencies, no `backdrop-filter`, and a CI 160 KiB size budget so typing stays instant.
 
 | Light reading | Dark reading |
 | --- | --- |
@@ -68,7 +63,7 @@ Per-file helper classes go in the `cssClasses` frontmatter key and compose:
 | `wide` | Wider page and line measure — for wide tables, diagrams, and long code |
 | `plain` | Drops the paper frame, its shadow, and the editorial rules under titles |
 | `indent` | Book-style first-line indentation (`2em`) with tighter paragraph spacing for long-form CJK prose (reading view only) |
-| `[!]` `[?]` `[>]` `[-]` in tasks | Semantic task markers: amber, green, copper, and struck-muted chips, each with its own glyph (! ? > and an empty box) — in reading and live preview |
+| `[!]` `[?]` `[>]` `[-]` in tasks | Semantic task markers: amber, ink-green, vermilion, and struck-muted chips, each with its own glyph (! ? > and an empty box) — in reading and live preview |
 
 ## Plugin support
 
@@ -76,14 +71,7 @@ Structural styling only — panes and cards from [Dataview](https://github.com/b
 
 ## Development
 
-The readable source lives in modular `src/*.css` files (imported by `src/theme.css`), with all adjustable tokens in `src/tokens.css` (and documented in [snippet-example.css](snippet-example.css)). Code-face selectors are written as pairs — CodeMirror `.cm-*` and Prism `.token.*` over the same tokens; copy that shape when adding a surface.
-
-After editing files in `src/`, run the verification and build scripts:
-
-- `npm run lint` — runs stylelint against `src/**/*.css`
-- `npm run build` — bundles and minifies `src/theme.css` into `theme.css` with esbuild
-- `npm run check:css` — verifies the `@settings` block stays intact, no stray comments remain, `theme.css` stays under the 160 KiB budget, and the callout icons keep their `forced-colors` fallback
-- `npm run audit:contrast` — resolves both light/dark token chains and fails if any text/surface pair drops below WCAG thresholds
+Source lives in modular `src/*.css` files (imported by `src/theme.css`), with all adjustable tokens in `src/tokens.css`. After editing `src/`, run `npm run verify` (lint, esbuild bundle to `theme.css`, comment/size/README checks, WCAG contrast audit, and clean-build diff) and `npm run test:css` (Playwright computed-style assertions).
 
 Created by [@ouatis](https://github.com/ouatis/). Inspired by [Sanctum](https://github.com/jdanielmourao/obsidian-sanctum) and [Baseline](https://github.com/aaaaalexis/obsidian-baseline).
 

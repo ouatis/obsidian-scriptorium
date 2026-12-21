@@ -99,7 +99,7 @@
    ---------------------------------------------------------------------
    Every mapping derives from the ramp below, so a small change here
    re-tints the entire theme. The stock ramp is warm: paper 254 252 246,
-   ink 32 28 19, accent 194 78 24 (light) / 218 114 56 (dark).
+   ink 32 28 19, accent 173 62 50 (light) / 214 118 100 (dark).
    This example moves light mode to cool stock — keep the three hues in
    agreement (paper warm-neutral, ink its complement) or shadows and the
    grain, which stay calibrated for warm tones, will read slightly off.

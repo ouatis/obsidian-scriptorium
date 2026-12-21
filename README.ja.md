@@ -9,9 +9,9 @@ _長い思考のための、静かな机。_
 <a href="https://community.obsidian.md/themes/scriptorium"><img src="img/open-in-obsidian-button.svg" alt="Obsidian で Scriptorium を開く" width="150"></a>
 
 <p>
-  <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=c24e18" alt="Latest release">
+  <img src="https://img.shields.io/github/v/release/ouatis/obsidian-scriptorium?style=flat-square&label=version&color=ad3e32" alt="Latest release">
   <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Freleases.obsidian.md%2Fstats%2Ftheme&query=$.Scriptorium.download&style=flat-square&logo=obsidian&logoColor=white&label=downloads&color=6d665d&cacheSeconds=3600" alt="Gallery downloads">
-  <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=406e40" alt="MIT License">
+  <img src="https://img.shields.io/github/license/ouatis/obsidian-scriptorium?style=flat-square&label=license&color=2f6754" alt="MIT License">
   <a href="https://community.obsidian.md/themes/scriptorium"><img src="https://img.shields.io/badge/Obsidian-1.5.8%2B-6d665d?style=flat-square&logo=obsidian&logoColor=white" alt="Obsidian 1.5.8 or newer"></a>
 </p>
 
@@ -21,9 +21,7 @@ _長い思考のための、静かな机。_
 
 長文の読書と執筆のための、温かくミニマルな Obsidian テーマです。
 
-Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑えたコントラスト、静かなワークスペースのクローム、よりフラットなタグと callout、そして CJK とラテン文字の混在ノートに合わせたタイポグラフィを備えています。
-
-紙、光、つながり。Scriptorium は Desk Lamp、Skill Switchboard、Collate と静かな輪郭と視覚リズムを共有します。各製品は独立して動作し、テーマを使うためにプラグインを導入する必要はありません。
+Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑えたコントラスト、静かなワークスペースのクローム、枠を抑えたタグや埋め込み、そして CJK とラテン文字の混在ノートに合わせたタイポグラフィを備えています。
 
 ## インストール
 
@@ -35,14 +33,11 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 
 ## 設計
 
-- Scriptorium は IBM Plex ファミリーで組まれています。[IBM Plex Sans JP](https://fonts.google.com/specimen/IBM+Plex+Sans+JP)、[IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif)、[IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) を導入すると自動で適用されます（Google Fonts が利用できない場合は [IBM Plex 公式リリース](https://github.com/IBM/plex/releases)）。
-- 外観設定で別のフォントを選ぶとそのフォントが優先され、IBM Plex、システムの欧文フォント（Segoe UI、San Francisco、Roboto）、CJK フォールバックの順に続きます。IBM Plex がなくても、英文は CJK フォントの欧文グリフではなく欧文フォントで組まれます。
-- モバイルではデスクトップで導入したフォントは使えません。システムフォントがスタックの先頭になり、フォールバックが読み心地を保ちます。
-- ドキュメント面は軽く保つ: 画像的な質感、影、アクセント色は意図的に抑えています。
-- ナビゲーション、検索、メニュー、タグ、callout、embed は静かに保ち、本文を中央に置きます。
-- テーマは単一の `theme.css` として配布され、外部依存も `backdrop-filter` もありません。CI のサイズ予算が軽量さを守り、タイピングは常に機敏です。
-- クイックスイッチャー、グラフ、カレンダー、キャンバス、データベース、設定、検索などのインターフェースアイコンと callout アイコンは Phosphor の線言語で描きます。同形のアイコン、プラグインのアイコン、方向記号はネイティブのままです。
-- キャンバスのカードとグループ、グラフのタグと添付ファイル、カラーハイライト、Mermaid、プラグインの文字に Obsidian が割り当てる 8 色を、彩度を抑えた写本の顔料に置き換えています。どの色もライトとダークの両方で文字として読めます（コントラスト比 4.5:1 以上）。
+- **温かい紙と三墨**: [SIGIL](https://github.com/ouatis/hugo-theme-sigil) と色の役割を共有——朱（vermilion）をリンクやフォーカスなどの操作に、墨緑（ink-green）をナビゲーション・引用罫線・表見出し罫線・タグに、琥珀（amber）をハイライトに割り当てています。
+- **IBM Plex と和欧混植**: [IBM Plex Sans JP](https://fonts.google.com/specimen/IBM+Plex+Sans+JP)、[IBM Plex Serif](https://fonts.google.com/specimen/IBM+Plex+Serif)、[IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)（または [IBM Plex 公式リリース](https://github.com/IBM/plex/releases)）を導入すると自動適用。外観設定のフォントが常に優先され、未導入時やモバイルでもシステム欧文フォントが CJK より先に当たり、英文の視認性を保ちます。
+- **パネルより机**: ナビゲーション、プロパティ、埋め込み、引用、callout、表の枠線と影を抑え、本文を中央に置きます。
+- **写本顔料と Phosphor アイコン**: Obsidian 標準の 8 色を低彩度の写本顔料へ調色（ライト・ダークとも文字コントラスト 4.5:1 以上）し、UI と callout のアイコンを Phosphor の線言語で統一しています。
+- **単一の軽量スタイルシート**: 外部依存も `backdrop-filter` もない単一 `theme.css` で配布し、CI の 160 KiB 予算が軽快な入力を守ります。
 
 | ライトの読書 | ダークの読書 |
 | --- | --- |
@@ -68,7 +63,7 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 | `wide` | ページと行幅を広げる——横長の表・図・長いコード向け |
 | `plain` | 紙の枠、影、見出し下のエディトリアル罫線を外す |
 | `indent` | 長文・書籍風の段落頭 2 字下げ（`2em`）と引き締めた段落間余白（見出し直後や引用内は除外、閲覧ビューのみ） |
-| タスクの `[!]` `[?]` `[>]` `[-]` | セマンティックチェックボックス：琥珀、緑、銅、打ち消し。それぞれ固有の字形（! ? > と空枠）付き——読書とライブプレビュー両方 |
+| タスクの `[!]` `[?]` `[>]` `[-]` | セマンティックチェックボックス：琥珀、墨緑、朱、打ち消し。それぞれ固有の字形（! ? > と空枠）付き——読書とライブプレビュー両方 |
 
 ## プラグイン対応
 
@@ -76,14 +71,7 @@ Scriptorium は本文を主役に保ちます。やわらかな紙の色、抑�
 
 ## 開発
 
-可読ソースは役割別の `src/*.css` モジュールに分かれており（`src/theme.css` から一括インポート）、調整可能なトークンは `src/tokens.css` にまとめています（注釈付きツアーは [snippet-example.css](snippet-example.css) を参照）。コード面のセレクタはペアで書きます——CodeMirror `.cm-*` と Prism `.token.*` が同じトークンを指す形です。面を追加するときはこの形をどうぞ。
-
-`src/` 配下を編集した後は、次の検証・ビルドスクリプトを実行してください：
-
-- `npm run lint` —— `src/**/*.css` に stylelint を実行
-- `npm run build` —— esbuild で `src/theme.css` をバンドル・圧縮し `theme.css` を生成
-- `npm run check:css` —— `@settings` 宣言の維持、余分なコメントがないこと、160 KiB 予算内であること、callout アイコンに `forced-colors` のフォールバックが残っていることを検証
-- `npm run audit:contrast` —— ライト/ダーク両チェーンを解決し、WCAG しきい値を下回る組み合わせがあれば失敗
+可読ソースは役割別の `src/*.css` に分割され（`src/theme.css` から一括インポート）、調整可能なトークンは `src/tokens.css` に集約しています。`src/` を編集したら `npm run verify`（stylelint、esbuild による `theme.css` 生成、コメント/サイズ/README 検証、WCAG コントラスト監査、生成物差分確認）と `npm run test:css`（Playwright の計算スタイル検証）を実行してください。
 
 Created by [@ouatis](https://github.com/ouatis/). Inspired by [Sanctum](https://github.com/jdanielmourao/obsidian-sanctum) and [Baseline](https://github.com/aaaaalexis/obsidian-baseline).
 
