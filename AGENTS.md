@@ -34,4 +34,4 @@ CI（`lint.yml`）运行 `npm run verify` 并在独立 `computed-css` job 运行
 ## 1.0.0 稳定契约与发版门禁
 
 - **公开冻结面（1.x 内不破坏，重命名/移除须至 2.0.0）**：4 个 Style Settings 控件 ID、文档化 `cssClasses` 与语义任务标记、`snippet-example.css` 的 Tier 1 `--scrip-*` token（不含内部 `--scrip-icon-*`）、Tier 2 公开基色（`--white`、`--gray-*`、`--color-accent-rgb-*` 与 8 组 `--color-<name>-rgb` 手稿色）。`minAppVersion` 保持 `1.5.8`。
-- **发版与观察期**：用 `npm version patch|minor --no-git-tag-version` 同步 `package.json` / `package-lock.json` / `manifest.json`，跑 `npm run verify` 与 `npm run validate:release -- <version>` 后打与 manifest 一致的 tag。14 天无回归门禁（上次 `fix:` 为 `2026-12-06`，纯 `docs:`/`ci:`/`style:` 不重置）最早随 SIGIL v1.0.0 于 **`2026-12-23`** 同步发布。
+- **发版与观察期**：用 `npm version patch|minor --no-git-tag-version` 同步 `package.json` / `package-lock.json` / `manifest.json`，跑 `npm run verify` 与 `npm run validate:release -- <version>` 后打与 manifest 一致的 tag。14 天无回归门禁（上次 `fix:` 为 `2026-12-06`，纯 `docs:`/`ci:`/`style:` 不重置）最早随 SIGIL v1.0.0 于 **`2027-01-05`** 同步发布（SIGIL 的上次 `fix:` 是 `2026-12-22`）。
