@@ -6,7 +6,7 @@ Obsidian 暖纸色长文本阅读与写作主题（`community.obsidian.md/themes
 
 ```bash
 npm run verify          # 完整门禁：audit:deps → lint → build → check:css → check:readme → audit:contrast → theme.css 零漂移
-npm run test:css        # Playwright 浏览器计算样式断言（亮/暗、版心、字阶、字重、降动效、打印）
+npm run test:css        # Playwright 浏览器计算样式断言（亮/暗、版心、字阶、标题线、字重、降动效、打印）
 npm run validate:release -- <version>  # 校验 tag / manifest / package / lockfile 版本一致
 ```
 
@@ -24,6 +24,7 @@ CI（`lint.yml`）运行 `npm run verify` 并在独立 `computed-css` job 运行
 | --- | --- | --- |
 | 暖纸与深墨双表面 | 亮色 `#fcf8ef`、暗色 `#201c13`；暗色打印时 Mermaid 与代码自动切回浅色纸面。 | `audit:contrast`、`test:css` |
 | 阅读版心与严格字阶 | 桌面阅读纸面受 `--size-max-width-reading-paper` 约束，正文行高 `1.8`，标题严格单调递增（`h1 > h2 > h3 > h4 > body`），标题衬线栈、正文无衬线栈。 | `test:css` |
+| 标题线用墨色 | 笔记标题下的线取 `--scrip-ink-strong`；一级标题（阅读视图与实时预览）下的线取 `--scrip-heading-accent`，默认 `--scrip-ink-faint`，比笔记标题的线浅一级；两条都不用强调色，`plain` 辅助类会把两条都关掉。 | `test:css` |
 | 标签页字重不漂移 | 横向与堆叠标签激活/非激活均为 `500` 字重；仅侧边栏当前项（`.is-active`）按显式例外用 `500`（`--font-medium`）配左侧 2px `--color-secondary` 强调条。 | `test:css` |
 | 表内数字等宽对齐 | 表格统一 `font-variant-numeric: tabular-nums`。 | `test:css` |
 | 键盘焦点环与对比度 | `:focus-visible` 2px 实线强调色环；正文对比度 ≥ 4.5:1，非文本 UI/任务图标 ≥ 3:1。 | `audit:contrast`、`test:css` |
