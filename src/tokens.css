@@ -141,19 +141,11 @@
     --color-secondary-rgb-dark: 125, 168, 144;
 
 
-    --h4-color-rgb-light: 188, 80, 26;
-
-    --h4-color-rgb-dark: 208, 106, 44;
-    --h5-color-rgb-light: 80, 124, 78;
-    --h5-color-rgb-dark: 98, 142, 95;
-
-
     --border-width: 1px;
     --border-width-thick: calc(var(--border-width) * 2);
 
 
     --indicator-width: 3px;
-    --indicator-width-wide: 4px;
 
 
     --table-zebra-light: rgba(var(--gray-20), var(--opacity-medium));
@@ -189,8 +181,6 @@
     --color-accent-rgb: var(--color-accent-rgb-light);
     --color-accent-fill-rgb: var(--color-accent-fill-rgb-light);
     --color-secondary-rgb: var(--color-secondary-rgb-light);
-    --h4-color-rgb: var(--h4-color-rgb-light);
-    --h5-color-rgb: var(--h5-color-rgb-light);
 
 
     --background-base-rgb: var(--gray-10);
@@ -287,8 +277,6 @@
     --color-accent-rgb: var(--color-accent-rgb-dark);
     --color-accent-fill-rgb: var(--color-accent-fill-rgb-dark);
     --color-secondary-rgb: var(--color-secondary-rgb-dark);
-    --h4-color-rgb: var(--h4-color-rgb-dark);
-    --h5-color-rgb: var(--h5-color-rgb-dark);
     --background-base-rgb: var(--gray-100);
     --background-hover: rgba(var(--gray-50), var(--opacity-subtle));
     --background-active: rgba(var(--gray-50), var(--opacity-medium));
@@ -432,8 +420,6 @@
 
     --text-secondary-accent: color-mix(in srgb, var(--color-secondary) 86%, var(--text-primary));
     --text-secondary-accent-hover: color-mix(in srgb, var(--color-secondary) 74%, var(--text-primary));
-    --text-secondary-accent-active: color-mix(in srgb, var(--color-secondary) 62%, var(--text-primary));
-    --text-secondary-accent-subtle: color-mix(in srgb, var(--color-secondary) 52%, var(--text-primary));
 
 
     --background-primary: var(--background);
@@ -539,7 +525,6 @@ body {
     --tag-color: var(--color-secondary);
     --tag-color-hover: color-mix(in srgb, var(--interactive) 74%, var(--text-primary));
     --tag-color-active: var(--text-accent-active);
-    --tag-color-subtle: var(--text-secondary-accent);
     --tag-background: var(--background-hover);
     --tag-background-hover: var(--background-active);
     --tag-background-active: var(--background-active);
@@ -657,7 +642,6 @@ body.is-mobile {
 
 
     --blockquote-border-color: var(--color-secondary);
-    --blockquote-background-subtle: transparent;
     --blockquote-text-color: var(--text-primary);
 
 
