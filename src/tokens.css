@@ -507,15 +507,15 @@ body {
     --scrip-syntax-surface: color-mix(in srgb, var(--panel-surface) 92%, var(--layer-2));
     --scrip-rule-soft: color-mix(in srgb, var(--border-subtle-1) 78%, transparent);
     --scrip-rule-strong: color-mix(in srgb, var(--border-subtle-1) 88%, var(--background));
-    --scrip-heading-accent: color-mix(in srgb, var(--interactive) 84%, var(--background));
+    --scrip-heading-accent: var(--scrip-ink-faint);
     --paper-frame-border: var(--scrip-rule-strong);
     --panel-surface: var(--scrip-surface-paper);
     --scrip-reading-paper-radius: var(--radius-m);
     --scrip-reading-paper-border: color-mix(in srgb, var(--paper-frame-border) 42%, transparent);
     --scrip-reading-paper-shadow: 0 2px 12px -4px rgba(var(--gray-100), 0.06), 0 1px 3px rgba(var(--gray-100), 0.04);
     --scrip-editorial-rule-strong: linear-gradient(90deg,
-            color-mix(in srgb, var(--interactive-accent) 86%, var(--text-primary)) 0,
-            color-mix(in srgb, var(--interactive-accent) 42%, transparent) 26%,
+            var(--scrip-ink-strong) 0,
+            color-mix(in srgb, var(--scrip-ink-strong) 42%, transparent) 26%,
             transparent 84%);
     --scrip-native-surface: color-mix(in srgb, var(--panel-surface) 96%, transparent);
     --scrip-native-rule: color-mix(in srgb, var(--paper-frame-border) 52%, transparent);
