@@ -285,6 +285,56 @@ check("Bases, PDF viewer, Canvas controls, and Mobile navbar stay flat on warm p
   await ctx.close();
 });
 
+check("title rules are drawn in ink, never in the accent", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+  await page.evaluate(() => {
+    const gap = document.createElement("p");
+    gap.textContent = "An epigraph keeps the first heading apart from the note title.";
+    document.querySelector(".inline-title").after(gap);
+    const editor = document.createElement("div");
+    editor.className = "markdown-source-view mod-cm6";
+    editor.innerHTML = '<div class="cm-line HyperMD-header HyperMD-header-1" id="live-h1">Live Preview heading</div>';
+    document.getElementById("reading-paper").after(editor);
+  });
+
+  for (const theme of ["theme-light", "theme-dark"]) {
+    const rules = await page.evaluate((name) => {
+      document.documentElement.classList.remove("theme-light", "theme-dark");
+      document.documentElement.classList.add(name);
+      const probe = document.createElement("span");
+      document.getElementById("reading-paper").append(probe);
+      const resolve = (token) => {
+        probe.style.color = `var(${token})`;
+        return getComputedStyle(probe).color;
+      };
+      const firstStop = (el) => {
+        const image = getComputedStyle(el).backgroundImage;
+        const match = image.match(/^linear-gradient\(90deg, ((?:rgb|color)\([^)]*\))/);
+        return match ? match[1] : image;
+      };
+      const out = {
+        inkStrong: resolve("--scrip-ink-strong"),
+        inkFaint: resolve("--scrip-ink-faint"),
+        accent: resolve("--interactive-accent"),
+        title: firstStop(document.querySelector(".inline-title")),
+        h1: firstStop(document.querySelector("#reading-paper h1")),
+        liveH1: firstStop(document.getElementById("live-h1")),
+      };
+      probe.remove();
+      return out;
+    }, theme);
+
+    assert.equal(rules.title, rules.inkStrong, `${theme}: the note title rule should start in --scrip-ink-strong ${rules.inkStrong}, got ${rules.title}`);
+    assert.equal(rules.h1, rules.inkFaint, `${theme}: the H1 rule should start in --scrip-ink-faint ${rules.inkFaint}, got ${rules.h1}`);
+    assert.equal(rules.liveH1, rules.inkFaint, `${theme}: the Live Preview H1 rule should start in --scrip-ink-faint ${rules.inkFaint}, got ${rules.liveH1}`);
+    assert.notEqual(rules.title, rules.accent, `${theme}: the note title rule should not use the accent`);
+    assert.notEqual(rules.h1, rules.accent, `${theme}: the H1 rule should not use the accent`);
+  }
+  await ctx.close();
+});
+
 const launchOptions = process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : {};
