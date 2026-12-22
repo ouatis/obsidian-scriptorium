@@ -251,12 +251,12 @@
      --scrip-ink-faint             faintest ink (placeholders, whispers)
 
    Rules
-     --scrip-editorial-rule        the editorial horizontal rule (gradient)
-     --scrip-editorial-rule-strong heavier editorial rule variant
+     --scrip-editorial-rule        rule under H1 headings (gradient)
+     --scrip-editorial-rule-strong rule under the note title (gradient)
      --scrip-rule-soft             softest separator (78% border mix)
      --scrip-rule-strong           firmer separator (88% border mix)
      --scrip-native-rule           native panel separator
-     --scrip-heading-accent        accent behind headings
+     --scrip-heading-accent        ink of the rule under H1 headings
 
    Shadows
      --scrip-shadow-color          shadow hue as an HSL triplet (deg sat% light%)
