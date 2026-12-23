@@ -113,7 +113,7 @@
 :is(.markdown-preview-view.wide,
     .markdown-source-view.mod-cm6.wide) {
     --file-line-width: 56em;
-    --size-max-width-reading-paper: min(96ch, calc(100vw - 3rem));
+    --size-max-width-reading-paper: min(calc(var(--file-line-width) + clamp(3.2rem, 6vw, 5.2rem)), calc(100vw - 3rem));
 }
 
 @media (max-width: 900px) {

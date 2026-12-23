@@ -335,6 +335,68 @@ check("title rules are drawn in ink, never in the accent", async (browser) => {
   await ctx.close();
 });
 
+check("Style Settings controls (--file-line-width and --scrip-line-height-prose) drive reading view", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const initial = await page.evaluate(() => {
+    const paper = document.getElementById("reading-paper");
+    const p = document.getElementById("prose-p");
+    const bodyCs = getComputedStyle(document.body);
+    const pCs = getComputedStyle(p);
+    return {
+      fileLineWidth: bodyCs.getPropertyValue("--file-line-width").trim(),
+      paperWidth: paper.getBoundingClientRect().width,
+      ratio: parseFloat(pCs.lineHeight) / parseFloat(pCs.fontSize),
+    };
+  });
+
+  assert.equal(initial.fileLineWidth, "40em", `default --file-line-width should be 40em, got "${initial.fileLineWidth}"`);
+  assert.ok(Math.abs(initial.ratio - 1.8) < 0.05, `default reading prose line-height ratio should be ~1.8, got ${initial.ratio.toFixed(2)}`);
+
+  const narrow = await page.evaluate(() => {
+    document.body.style.setProperty("--file-line-width", "30em");
+    document.body.style.setProperty("--scrip-line-height-prose", "1.5");
+    const paper = document.getElementById("reading-paper");
+    const pCs = getComputedStyle(document.getElementById("prose-p"));
+    return {
+      paperWidth: paper.getBoundingClientRect().width,
+      ratio: parseFloat(pCs.lineHeight) / parseFloat(pCs.fontSize),
+    };
+  });
+
+  assert.ok(
+    narrow.paperWidth < initial.paperWidth - 100,
+    `setting --file-line-width to 30em should narrow reading paper (${narrow.paperWidth.toFixed(1)}px vs ${initial.paperWidth.toFixed(1)}px)`,
+  );
+  assert.ok(
+    Math.abs(narrow.ratio - 1.58) < 0.05,
+    `setting --scrip-line-height-prose to 1.5 should move reading line-height to ~1.58, got ${narrow.ratio.toFixed(2)}`,
+  );
+
+  const wide = await page.evaluate(() => {
+    document.body.style.setProperty("--file-line-width", "56em");
+    document.body.style.setProperty("--scrip-line-height-prose", "2");
+    const paper = document.getElementById("reading-paper");
+    const pCs = getComputedStyle(document.getElementById("prose-p"));
+    return {
+      paperWidth: paper.getBoundingClientRect().width,
+      ratio: parseFloat(pCs.lineHeight) / parseFloat(pCs.fontSize),
+    };
+  });
+
+  assert.ok(
+    wide.paperWidth > initial.paperWidth + 150,
+    `setting --file-line-width to 56em should widen reading paper beyond 75ch cap (${wide.paperWidth.toFixed(1)}px vs ${initial.paperWidth.toFixed(1)}px)`,
+  );
+  assert.ok(
+    Math.abs(wide.ratio - 2.08) < 0.05,
+    `setting --scrip-line-height-prose to 2 should move reading line-height to ~2.08, got ${wide.ratio.toFixed(2)}`,
+  );
+  await ctx.close();
+});
+
 const launchOptions = process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : {};
