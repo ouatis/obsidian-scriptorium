@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="theme-light">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,9 +15,44 @@
       margin: 0;
     }
   </style>
+  <style id="app-css">
+    /* A slice of Obsidian 1.16.2 app.css: the variables the theme also sets, on the
+       selectors app.css uses, loaded before the theme as in the app. Obsidian puts
+       theme-light / theme-dark and the platform class on <body>, so the fixture does too. */
+    body {
+      --file-line-width: 700px;
+      --line-height-normal: 1.5;
+      --radius-xl: 24px;
+      --interactive-hover: var(--color-base-10);
+    }
+    .theme-light {
+      --color-base-10: #fafafa;
+      --shadow-s: 0px 1px 2px rgba(0, 0, 0, .028), 0px 3.4px 6.7px rgba(0, 0, 0, .042), 0px 15px 30px rgba(0, 0, 0, .07);
+      --shadow-l: 0px 1.8px 7.3px rgba(0, 0, 0, .071), 0px 6.3px 24.7px rgba(0, 0, 0, .112), 0px 15px 30px rgba(0, 0, 0, .1);
+      --input-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), 0 1px 2px 0 rgba(0, 0, 0, .065), 0 0 0 0 transparent;
+      --input-shadow-hover: inset 0 0 0 1px rgba(0, 0, 0, .17), 0 1px 2px 0 rgba(0, 0, 0, .1), 0 0 0 0 transparent;
+    }
+    .theme-dark {
+      --color-base-35: #3f3f3f;
+      --interactive-hover: var(--color-base-35);
+      --shadow-s: 0px 1px 2px rgba(0, 0, 0, .121), 0px 3.4px 6.7px rgba(0, 0, 0, .179), 0px 15px 30px rgba(0, 0, 0, .3);
+      --shadow-l: 0px 1.8px 7.3px rgba(0, 0, 0, .071), 0px 6.3px 24.7px rgba(0, 0, 0, .112), 0px 30px 90px rgba(0, 0, 0, .2);
+      --input-shadow: inset 0 .5px .5px .5px rgba(255, 255, 255, .09), 0 2px 4px 0 rgba(0, 0, 0, .15), 0 1px 1.5px 0 rgba(0, 0, 0, .1), 0 1px 2px 0 rgba(0, 0, 0, .2), 0 0 0 0 transparent;
+      --input-shadow-hover: inset 0 .5px 1px .5px rgba(255, 255, 255, .16), 0 2px 3px 0 rgba(0, 0, 0, .3), 0 1px 1.5px 0 rgba(0, 0, 0, .2), 0 1px 2px 0 rgba(0, 0, 0, .4), 0 0 0 0 transparent;
+    }
+    .mod-macos {
+      --input-shadow: none;
+      --input-shadow-hover: none;
+    }
+    .is-mobile {
+      --radius-xl: 18px;
+      --input-shadow: none;
+      --input-shadow-hover: none;
+    }
+  </style>
   <link rel="stylesheet" href="../theme.css" />
 </head>
-<body>
+<body class="theme-light mod-windows">
   <div class="app-container">
     <div class="workspace">
       <div class="workspace-tabs">

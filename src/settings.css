@@ -8,7 +8,7 @@ settings:
     level: 2
   - id: file-line-width
     title: Reading line width
-    description: Applies when "Readable line length" is on (Settings → Editor). Theme default 40em.
+    description: Line width in editing ("Readable line length" on) and reading paper. Theme default 40em.
     type: variable-number-slider
     default: 40
     min: 30
@@ -17,7 +17,7 @@ settings:
     format: em
   - id: scrip-line-height-prose
     title: Prose line height
-    description: Line height of body text. Theme default 1.72.
+    description: Base body line height. Theme default 1.72 (reading view adds +0.08 to 1.8).
     type: variable-number-slider
     default: 1.72
     min: 1.5

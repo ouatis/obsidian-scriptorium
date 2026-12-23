@@ -292,7 +292,7 @@
      --scrip-type-h3-size          h3 (x1.24) — plus -leading / -tracking
      --scrip-type-h4-size          h4 (x1.08) — plus h5 (x0.98) / h6 (x0.9)
      --scrip-type-inline-title-size inline titles (x2.08) — plus -leading / -tracking
-     --scrip-line-height-prose     body prose line height (1.72, also in Style Settings)
+     --scrip-line-height-prose     body prose line height (1.72; reading view adds +0.08 to 1.8)
      --scrip-font-heading-stack    heading serif stack
      --scrip-font-cjk-stack        CJK sans stack (UI & body fallback)
      --scrip-font-mono-stack       code stack
