@@ -345,14 +345,23 @@ check("Style Settings controls (--file-line-width and --scrip-line-height-prose)
     const p = document.getElementById("prose-p");
     const bodyCs = getComputedStyle(document.body);
     const pCs = getComputedStyle(p);
+    const em = parseFloat(getComputedStyle(paper).fontSize);
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const vw = window.innerWidth / 100;
+    const gutter = Math.min(Math.max(3.2 * rem, 6 * vw), 5.2 * rem);
     return {
       fileLineWidth: bodyCs.getPropertyValue("--file-line-width").trim(),
       paperWidth: paper.getBoundingClientRect().width,
+      expectedPaper: Math.min(40 * em + gutter, 100 * vw - 4 * rem),
       ratio: parseFloat(pCs.lineHeight) / parseFloat(pCs.fontSize),
     };
   });
 
   assert.equal(initial.fileLineWidth, "40em", `default --file-line-width should be 40em, got "${initial.fileLineWidth}"`);
+  assert.ok(
+    Math.abs(initial.paperWidth - initial.expectedPaper) < 1,
+    `default reading paper should be 40em plus the gutter (${initial.expectedPaper.toFixed(1)}px), got ${initial.paperWidth.toFixed(1)}px`,
+  );
   assert.ok(Math.abs(initial.ratio - 1.8) < 0.05, `default reading prose line-height ratio should be ~1.8, got ${initial.ratio.toFixed(2)}`);
 
   const narrow = await page.evaluate(() => {

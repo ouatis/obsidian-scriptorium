@@ -100,8 +100,6 @@
     --scrip-texture-noise-dark: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.024'/%3E%3C/svg%3E");
 
 
-    --file-line-width: 40em;
-    --scrip-line-height-prose: 1.72;
     --size-max-width-reading: 65ch;
     --size-max-width-mobile: 90vw;
 
@@ -466,6 +464,8 @@ body {
 
     --scrip-font-heading-stack: "IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif;
     --density-modifier: 1;
+    --file-line-width: 40em;
+    --scrip-line-height-prose: 1.72;
     --size-max-width-reading-paper: min(calc(var(--file-line-width) + clamp(3.2rem, 6vw, 5.2rem)), calc(100vw - 4rem));
 
     --font-interface-theme: var(--scrip-font-cjk-stack);
