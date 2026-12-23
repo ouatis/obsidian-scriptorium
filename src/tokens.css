@@ -76,12 +76,6 @@
         box-shadow var(--ease-fast-smooth);
 
 
-    --radius-s: 4px;
-    --radius-m: 8px;
-    --radius-l: 12px;
-    --radius-xl: 20px;
-
-
     --transform-scale-pressed: 0.97;
 
 
@@ -441,6 +435,9 @@
     --background-modifier-selected: var(--background-selected);
     --background-modifier-cover: var(--overlay);
 
+    --shadow-s: var(--scrip-shadow-s);
+    --shadow-l: var(--scrip-shadow-l);
+
     --mermaid-border-color: rgb(var(--gray-60));
     --mermaid-accent: rgb(var(--color-accent-rgb));
     --mermaid-critical: rgb(var(--color-error-rgb));
@@ -487,7 +484,6 @@ body {
     --border-color: var(--border-subtle-1);
     --border-color-hover: var(--border-subtle-2);
 
-    --interactive-hover: color-mix(in srgb, var(--interactive) 88%, var(--background));
     --interactive-active: color-mix(in srgb, var(--interactive) 78%, var(--background));
 
     --scrip-surface-paper: color-mix(in srgb, var(--layer-1) 90%, var(--background));
@@ -517,11 +513,12 @@ body {
     --tab-text-color: var(--text-secondary);
     --tab-text-color-active: var(--text-primary);
     --tab-text-color-focused: var(--text-primary);
-    --shadow-s: var(--scrip-shadow-s);
-    --shadow-l: var(--scrip-shadow-l);
     --shadow-tactile: var(--scrip-shadow-tactile);
-    --input-shadow: var(--shadow-tactile);
-    --input-shadow-hover: var(--shadow-s);
+
+    --radius-s: 4px;
+    --radius-m: 8px;
+    --radius-l: 12px;
+    --radius-xl: 20px;
 
     --tag-color: var(--color-secondary);
     --tag-color-hover: color-mix(in srgb, var(--interactive) 74%, var(--text-primary));
@@ -581,6 +578,11 @@ body {
     --setting-items-background: color-mix(in srgb, var(--panel-surface) 96%, var(--background-primary));
     --setting-items-divider-color: color-mix(in srgb, var(--border-subtle-1) 58%, transparent);
     --slider-track-background: color-mix(in srgb, var(--text-muted) 38%, transparent);
+}
+
+body:not(.is-mobile, .mod-macos) {
+    --input-shadow: var(--shadow-tactile);
+    --input-shadow-hover: var(--shadow-s);
 }
 
 .app-container,

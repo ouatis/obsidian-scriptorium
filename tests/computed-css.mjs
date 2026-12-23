@@ -20,7 +20,7 @@ check("light & dark surface tokens resolve to warm paper and deep ink", async (b
   assert.equal(lightBg, "rgb(252, 248, 239)", `light body bg should be warm paper #fcf8ef, got ${lightBg}`);
 
   await page.evaluate(() => {
-    document.documentElement.classList.replace("theme-light", "theme-dark");
+    document.body.classList.replace("theme-light", "theme-dark");
   });
   const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   assert.equal(darkBg, "rgb(32, 28, 19)", `dark body bg should be deep ink #201c13, got ${darkBg}`);
@@ -191,7 +191,7 @@ check("print media in dark theme switches Mermaid background to light paper", as
   const page = await ctx.newPage();
   await page.goto(fixtureUrl, { waitUntil: "load" });
   await page.evaluate(() => {
-    document.documentElement.classList.replace("theme-light", "theme-dark");
+    document.body.classList.replace("theme-light", "theme-dark");
   });
   await page.emulateMedia({ media: "print" });
 
@@ -301,8 +301,8 @@ check("title rules are drawn in ink, never in the accent", async (browser) => {
 
   for (const theme of ["theme-light", "theme-dark"]) {
     const rules = await page.evaluate((name) => {
-      document.documentElement.classList.remove("theme-light", "theme-dark");
-      document.documentElement.classList.add(name);
+      document.body.classList.remove("theme-light", "theme-dark");
+      document.body.classList.add(name);
       const probe = document.createElement("span");
       document.getElementById("reading-paper").append(probe);
       const resolve = (token) => {
@@ -403,6 +403,125 @@ check("Style Settings controls (--file-line-width and --scrip-line-height-prose)
     Math.abs(wide.ratio - 2.08) < 0.05,
     `setting --scrip-line-height-prose to 2 should move reading line-height to ~2.08, got ${wide.ratio.toFixed(2)}`,
   );
+  await ctx.close();
+});
+
+const APP_CSS_TOKENS = [
+  "--file-line-width",
+  "--line-height-normal",
+  "--radius-xl",
+  "--shadow-s",
+  "--shadow-l",
+  "--input-shadow",
+  "--input-shadow-hover",
+];
+
+check("theme values win over app.css for the variables both declare", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  for (const theme of ["theme-light", "theme-dark"]) {
+    const { withApp, themeOnly } = await page.evaluate(({ name, tokens }) => {
+      document.body.classList.remove("theme-light", "theme-dark");
+      document.body.classList.add(name);
+      const sheet = document.getElementById("app-css").sheet;
+      const read = () => {
+        const cs = getComputedStyle(document.getElementById("reading-paper"));
+        return Object.fromEntries(tokens.map((token) => [token, cs.getPropertyValue(token).trim()]));
+      };
+      const withApp = read();
+      sheet.disabled = true;
+      const themeOnly = read();
+      sheet.disabled = false;
+      return { withApp, themeOnly };
+    }, { name: theme, tokens: APP_CSS_TOKENS });
+
+    for (const token of APP_CSS_TOKENS) {
+      assert.ok(themeOnly[token], `${theme}: the theme should declare ${token}`);
+      assert.equal(
+        withApp[token],
+        themeOnly[token],
+        `${theme}: app.css overrides the theme's ${token} (theme "${themeOnly[token]}", with app.css "${withApp[token]}")`,
+      );
+    }
+  }
+  await ctx.close();
+});
+
+check("macOS and mobile keep Obsidian's flat input shadows", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const platforms = await page.evaluate(() => {
+    const read = () => {
+      const cs = getComputedStyle(document.body);
+      return [cs.getPropertyValue("--input-shadow").trim(), cs.getPropertyValue("--input-shadow-hover").trim()];
+    };
+    const windows = read();
+    document.body.classList.replace("mod-windows", "mod-macos");
+    const macos = read();
+    document.body.classList.replace("mod-macos", "mod-windows");
+    document.body.classList.add("is-mobile");
+    const mobile = read();
+    return { windows, macos, mobile };
+  });
+
+  assert.notEqual(platforms.windows[0], "none", "desktop buttons should carry the theme's tactile shadow");
+  assert.deepEqual(platforms.macos, ["none", "none"], `macOS input shadows should stay none, got ${platforms.macos.join(" | ")}`);
+  assert.deepEqual(platforms.mobile, ["none", "none"], `mobile input shadows should stay none, got ${platforms.mobile.join(" | ")}`);
+  await ctx.close();
+});
+
+function parseColor(value) {
+  let m = value.match(/^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/);
+  if (m) return { rgb: [m[1], m[2], m[3]].map(Number), alpha: m[4] === undefined ? 1 : Number(m[4]) };
+  m = value.match(/^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.]+))?\)$/);
+  if (m) return { rgb: [m[1], m[2], m[3]].map((v) => Number(v) * 255), alpha: m[4] === undefined ? 1 : Number(m[4]) };
+  throw new Error(`cannot parse color "${value}"`);
+}
+
+function contrastRatio(a, b) {
+  const luminance = ({ rgb }) => {
+    const [r, g, bl] = rgb.map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+check("a hovered button keeps its text at AA contrast", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  for (const theme of ["theme-light", "theme-dark"]) {
+    const pair = await page.evaluate((name) => {
+      document.body.classList.remove("theme-light", "theme-dark");
+      document.body.classList.add(name);
+      const probe = document.createElement("span");
+      document.body.append(probe);
+      probe.style.color = "var(--text-normal)";
+      const text = getComputedStyle(probe).color;
+      probe.style.color = "var(--interactive-hover)";
+      const hover = getComputedStyle(probe).color;
+      probe.remove();
+      return { text, hover };
+    }, theme);
+
+    const text = parseColor(pair.text);
+    const hover = parseColor(pair.hover);
+    assert.equal(hover.alpha, 1, `${theme}: --interactive-hover should be opaque, got ${pair.hover}`);
+    const ratio = contrastRatio(text, hover);
+    assert.ok(
+      ratio >= 4.5,
+      `${theme}: button text ${pair.text} on hover background ${pair.hover} is ${ratio.toFixed(2)}:1, below 4.5:1`,
+    );
+  }
   await ctx.close();
 });
 
