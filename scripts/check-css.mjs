@@ -2,7 +2,7 @@
 /**
  * Guard against CSS that esbuild accepts but a browser/community-review parser rejects.
  *
- * 0.17.0 shipped a theme.css containing two stray close-comment tokens: the
+ * An earlier build shipped a theme.css containing two stray close-comment tokens: the
  * generator wrote "end" markers without an opening comment, esbuild stripped
  * comments but kept the bare closers, and Obsidian's review scanner reported
  * "CSS parse error: undefined".
