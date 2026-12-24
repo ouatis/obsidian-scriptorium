@@ -1,0 +1,57 @@
+/*! @settings
+name: Scriptorium
+id: scriptorium-theme
+settings:
+  - id: scrip-reading
+    title: Reading
+    type: heading
+    level: 2
+  - id: file-line-width
+    title: Reading line width
+    description: Line width in editing ("Readable line length" on) and reading paper. Theme default 40em.
+    type: variable-number-slider
+    default: 40
+    min: 30
+    max: 60
+    step: 1
+    format: em
+  - id: scrip-line-height-prose
+    title: Prose line height
+    description: Base body line height. Theme default 1.72 (reading view adds +0.08 to 1.8).
+    type: variable-number-slider
+    default: 1.72
+    min: 1.5
+    max: 2
+    step: 0.02
+  - id: density-modifier
+    title: Paragraph spacing
+    description: Multiplier on the theme's paragraph rhythm. 1 = theme default.
+    type: variable-number-slider
+    default: 1
+    min: 0.85
+    max: 1.15
+    step: 0.05
+  - id: scrip-typefaces
+    title: Typefaces
+    type: heading
+    level: 2
+  - id: scrip-font-heading-stack
+    title: Heading typeface
+    description: Headings only; body text keeps the theme's sans pairing.
+    type: variable-select
+    default: '"IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif'
+    options:
+      - label: IBM Plex Serif (theme default)
+        value: '"IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif'
+      - label: Noto Serif SC first
+        value: '"Noto Serif SC", "Source Han Serif SC", "Georgia", "Times New Roman", serif'
+      - label: System serif
+        value: 'Georgia, "Times New Roman", "Songti SC", "SimSun", serif'
+      - label: Sans, matching the body
+        value: '"IBM Plex Sans", "IBM Plex Sans SC", "IBM Plex Sans JP", -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif'
+  - id: scrip-info
+    title: Token contract
+    description: Everything else stays adjustable through the token contract — see `snippet-example.css` in the theme repository for the annotated token tour.
+    type: info-text
+    markdown: true
+*/

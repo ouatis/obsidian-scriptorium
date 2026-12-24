@@ -1,0 +1,7 @@
+# Protect verification, CI, review policy, and 1.0.0 public contracts
+/.github/                  @ouatis
+/REVIEW.md                 @ouatis
+/package.json              @ouatis
+/manifest.json             @ouatis
+/snippet-example.css       @ouatis
+/scripts/                  @ouatis

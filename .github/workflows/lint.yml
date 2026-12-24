@@ -1,0 +1,44 @@
+name: lint-and-build
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "theme.css"
+      - "manifest.json"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/**"
+      - "tests/**"
+      - ".stylelintrc.json"
+      - "snippet-example.css"
+      - "README*"
+      - ".github/workflows/lint.yml"
+  pull_request:
+
+jobs:
+  stylelint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Verify theme source, artifact, docs, and contrast
+        run: npm run verify
+
+  computed-css:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Assert computed CSS properties
+        run: npm run test:css

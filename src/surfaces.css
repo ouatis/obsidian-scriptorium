@@ -1,0 +1,252 @@
+.markdown-embed {
+    border: 0;
+    border-inline-start: 2px solid color-mix(in srgb, var(--color-secondary) 58%, var(--scrip-native-rule));
+    border-radius: 0;
+    background-color: color-mix(in srgb, var(--panel-surface) 48%, transparent);
+    box-shadow: none;
+}
+
+.markdown-embed-content {
+    padding: var(--size-2) var(--size-4);
+}
+
+.markdown-embed .markdown-preview-view {
+    max-width: none;
+    margin-block: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    line-height: inherit;
+}
+
+.popover .markdown-embed {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.popover .markdown-embed-content {
+    padding: 0;
+}
+
+.canvas-wrapper {
+    --canvas-background: var(--background-primary);
+    --canvas-dot-pattern: color-mix(in srgb, var(--text-muted) 28%, transparent);
+}
+
+.canvas-node-container {
+    border-radius: var(--radius-m);
+    border-color: var(--border-subtle-1);
+    background-color: var(--layer-1);
+    box-shadow: var(--scrip-shadow-s);
+}
+
+.canvas-node.canvas-node-group .canvas-node-container {
+    background-color: color-mix(in srgb, var(--layer-2) 42%, transparent);
+    border-style: solid;
+    border-color: var(--scrip-native-rule);
+    box-shadow: none;
+}
+
+.canvas-node.is-selected .canvas-node-container,
+.canvas-node:focus-within .canvas-node-container {
+    border-color: var(--interactive-accent);
+    box-shadow: 0 0 0 var(--focus-ring-width-large) color-mix(in srgb, var(--interactive-accent) 28%, transparent);
+}
+
+.canvas-node-label {
+    font-family: var(--font-headings);
+    color: var(--text-primary);
+}
+
+.canvas-node .markdown-embed {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.canvas-node .markdown-embed-content {
+    padding: 0;
+}
+
+.canvas-controls,
+.canvas-card-menu {
+    background-color: var(--panel-surface);
+    border: var(--border-width) solid var(--scrip-native-rule);
+    border-radius: var(--radius-m);
+    box-shadow: var(--scrip-shadow-tactile);
+}
+
+.graph-view.color-fill {
+    color: var(--color-secondary);
+}
+
+.graph-view.color-circle {
+    color: var(--color-accent);
+}
+
+.graph-view.color-line {
+    color: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+
+.graph-view.color-text {
+    color: var(--text-primary);
+}
+
+.graph-view.color-fill-highlight {
+    color: var(--interactive-accent);
+}
+
+.graph-view.color-line-highlight {
+    color: var(--interactive-accent);
+}
+
+.metadata-container {
+    margin-block-end: var(--size-5);
+    padding-block: var(--size-2);
+    border-block-end: var(--border-width) solid var(--scrip-native-rule);
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.metadata-properties-heading {
+    font-size: 0.84em;
+    font-weight: var(--font-medium);
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.metadata-property {
+    border-radius: var(--radius-s);
+    transition: var(--transition-state);
+}
+
+.metadata-property-key {
+    color: var(--text-muted);
+    font-size: 0.9em;
+}
+
+.metadata-property-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.multi-select-pill {
+    border: var(--border-width) solid var(--pill-border-color);
+    border-radius: var(--pill-radius);
+    background-color: var(--pill-background);
+    color: var(--pill-color);
+    box-shadow: none;
+    transition: var(--transition-state), border-color var(--ease-fast-smooth);
+}
+
+.multi-select-pill:hover {
+    background-color: var(--pill-background-hover);
+    border-color: var(--pill-border-color-hover);
+    color: var(--pill-color-hover);
+}
+
+.metadata-property-value[data-property-type="tags"] .multi-select-pill:hover {
+    border-color: var(--tag-border-color-hover);
+    color: var(--tag-color-hover);
+}
+
+.metadata-add-button {
+    color: var(--text-muted);
+    transition: var(--transition-state);
+}
+
+.metadata-add-button:hover {
+    color: var(--text-primary);
+    background-color: var(--background-hover);
+}
+
+.bases-view {
+    border-radius: var(--radius-s);
+}
+
+.bases-toolbar {
+    background-color: transparent;
+    border-block-end: var(--border-width) solid var(--scrip-native-rule);
+}
+
+.mod-sidedock .bases-table-container,
+.mod-sidedock .bases-tbody {
+    background-color: transparent;
+}
+
+.bases-table-container,
+.bases-table-cell,
+.bases-cards-property {
+    font-variant-numeric: tabular-nums;
+}
+
+.bases-thead .bases-td {
+    box-shadow: none;
+    border-radius: var(--radius-s);
+    overflow: visible;
+}
+
+.bases-tr:hover {
+    background-color: var(--table-hover);
+}
+
+.bases-table-cell > * {
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.bases-cards-item {
+    background-color: var(--scrip-native-surface);
+    border: var(--border-width) solid var(--scrip-native-rule);
+    border-radius: var(--radius-m);
+    box-shadow: none;
+    transition: var(--transition-state);
+}
+
+.bases-cards-item:hover {
+    border-color: var(--border-subtle-2);
+}
+
+.bases-cards-label {
+    color: var(--text-muted);
+}
+
+.workspace-leaf-content[data-type="markdown"] .bases-embed .bases-view {
+    border: var(--border-width) solid var(--scrip-native-rule);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.pdf-toolbar {
+    background-color: var(--panel-surface);
+    border-block-end: var(--border-width) solid var(--scrip-native-rule);
+    box-shadow: none;
+}
+
+.pdf-viewer-container {
+    background-color: var(--background-secondary);
+}
+
+.pdf-sidebar-container {
+    background-color: var(--layer-1);
+    border-inline-end: var(--border-width) solid var(--scrip-native-rule);
+}
+
+.pdf-thumbnail-view .pdf-thumbnail-selection-ring {
+    border-radius: var(--radius-s);
+    border-color: var(--scrip-native-rule);
+}
+
+.pdf-thumbnail-view.selected .pdf-thumbnail-selection-ring {
+    border-color: var(--interactive-accent);
+}
+
+.pdf-page-input {
+    font-variant-numeric: tabular-nums;
+}
+

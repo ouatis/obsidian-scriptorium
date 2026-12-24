@@ -1,0 +1,303 @@
+/* =====================================================================
+   SCRIPTORIUM — snippet example
+   ---------------------------------------------------------------------
+   A documented tour of the tokens a personal snippet may safely touch.
+
+   How to use
+   - Save this file as `snippet-example.css` inside `<vault>/.obsidian/snippets/`.
+   - Enable it under Settings → Appearance → CSS snippets.
+   - Everything below is commented out, so the snippet is a no-op until
+     you uncomment a block. Uncomment one block at a time; the effects
+     stack, and the last declaration wins.
+
+   The contract, in three tiers
+   - Tier 1 — `--scrip-*` tokens: the semantic layer Scriptorium itself
+     is built from (paper, ink, rules, shadows, type scale). Overriding
+     these is the intended way to adjust the theme.
+   - Tier 2 — the palette ramps in `:root` (`--white`, `--gray-*`,
+     `--color-accent-rgb-*`) and the eight pigments in each mode
+     (`--color-red-rgb` … `--color-pink-rgb`): the bedrock every
+     mapping derives from. Re-inking the whole theme means touching
+     these.
+   - Tier 3 — Obsidian's own controls: the accent color picker under
+     Appearance drives `--color-accent`, and `--font-text-size` (or the
+     Text size slider) drives the type scale. The theme respects both.
+
+   Stability (1.x contract)
+   - Starting at 1.0.0, Scriptorium freezes four public surfaces for the
+     1.x line: the four Style Settings control IDs (`file-line-width`,
+     `scrip-line-height-prose`, `density-modifier`,
+     `scrip-font-heading-stack`), the documented `cssClasses` helpers,
+     the Tier 1 `--scrip-*` tokens listed in the reference below
+     (excluding internal `--scrip-icon-*` glyph URIs), and the Tier 2
+     base palette tokens (`--white`, `--gray-*`, `--color-accent-rgb-*`,
+     and the eight `--color-<name>-rgb` pigments).
+   - Renames or removals within those surfaces wait for a major release
+     (2.0.0). Anything else is internal and may change without notice.
+     To keep an older release, download that tag's `theme.css` and
+     `manifest.json` from GitHub Releases.
+   ===================================================================== */
+/* =====================================================================
+   [A] Flat paper — remove the texture and the shadows
+   ---------------------------------------------------------------------
+   Scriptorium's tactility comes from a grain overlay plus layered
+   ambient shadows. Turning both off leaves pure tonal paper.
+   =====================================================================
+
+.theme-light,
+.theme-dark {
+    --scrip-app-texture: none;
+    --scrip-shadow-s: none;
+    --scrip-shadow-l: none;
+    --scrip-shadow-tactile: none;
+    --scrip-chrome-muted-opacity: 1;
+}
+
+===================================================================== */
+
+
+/* =====================================================================
+   [B] Type scale nudge
+   ---------------------------------------------------------------------
+   Heading sizes derive from the text size: `--scrip-type-h1-size` is
+   `calc(var(--font-text-size, 16px) * 2.16)`, and so on down the ramp.
+   Override either the whole expression or the resulting size. Leading
+   (`*-leading`, unitless) and tracking (`*-tracking`, em) sit beside
+   each size, so one heading can be retuned without touching the rest.
+   =====================================================================
+
+.theme-light,
+.theme-dark {
+    --scrip-type-h1-size: calc(var(--font-text-size, 16px) * 1.9);
+    --scrip-type-h1-tracking: -0.01em;
+    --scrip-type-h2-size: calc(var(--font-text-size, 16px) * 1.5);
+    --scrip-type-inline-title-size: calc(var(--font-text-size, 16px) * 1.9);
+}
+
+===================================================================== */
+
+
+/* =====================================================================
+   [C] Swap the heading serif
+   ---------------------------------------------------------------------
+   The heading stack is one token. Set a font you have installed and it
+   leads the stack; IBM Plex Serif (if installed) and the CJK fallbacks
+   follow. (Fonts are not bundled — install them on your system or pick
+   one under Settings → Appearance → Font; the theme only names them.)
+   =====================================================================
+
+.theme-light,
+.theme-dark {
+    --scrip-font-heading-stack: "Iowan Old Style", "Noto Serif SC", Georgia, serif;
+}
+
+===================================================================== */
+
+
+/* =====================================================================
+   [D] Re-ink the paper (Tier 2 — the whole palette)
+   ---------------------------------------------------------------------
+   Every mapping derives from the ramp below, so a small change here
+   re-tints the entire theme. The stock ramp is warm: paper 254 252 246,
+   ink 32 28 19, accent 173 62 50 (light) / 214 118 100 (dark).
+   This example moves light mode to cool stock — keep the three hues in
+   agreement (paper warm-neutral, ink its complement) or shadows and the
+   grain, which stay calibrated for warm tones, will read slightly off.
+   Dark ramps live in `.theme-dark` and follow the same shape.
+   =====================================================================
+
+.theme-light {
+    --white: 246, 248, 252;
+    --gray-10: 239, 243, 251;
+    --gray-100: 19, 28, 32;
+    --color-accent-rgb-light: 24, 110, 194;
+}
+
+===================================================================== */
+
+
+/* =====================================================================
+   [E] Reading paper — the page inside the app
+   ---------------------------------------------------------------------
+   The reading surface is drawn as a physical sheet: radius, hairline
+   frame, and a layered shadow. Flatten it into the canvas, or square
+   it off; mobile already runs flat and transparent (the theme does
+   that itself — see `body.is-mobile` in the source).
+   =====================================================================
+
+.theme-light,
+.theme-dark {
+    --scrip-reading-paper-radius: 0px;
+    --scrip-reading-paper-border: transparent;
+    --scrip-reading-paper-shadow: none;
+}
+
+===================================================================== */
+
+
+/* =====================================================================
+   [F] Syntax palette — the five code colors
+   ---------------------------------------------------------------------
+   Code faces hang off six tokens: five inks plus the block surface
+   (--scrip-syntax-surface). The stock set is warm-paper tuned and
+   audit-locked: every ink meets 4.5:1 against the surface in BOTH
+   modes — scripts/audit-contrast.mjs resolves the real surface mixes
+   and fails the build under threshold. Three rules keep a re-palette
+   safe:
+   - edit light and dark as a pair (.theme-light vs .theme-dark);
+     dark inks are not light inks brightened, they are re-picked.
+   - run `npm run audit:contrast` after re-inking; it catches any
+     pair that drops, before a user does.
+   - dark mode prints with the light inks. A snippet loads after the
+     theme, so its `.theme-dark` inks would win on paper too; repeat
+     the light values in a print block after them, as below.
+   The values below are a cool-slate variant that passes both modes.
+   =====================================================================
+
+.theme-light {
+    --scrip-syntax-keyword: #7c3aed;
+    --scrip-syntax-string: #2f6f4f;
+    --scrip-syntax-number: #8a6a1e;
+    --scrip-syntax-function: #2b5aa0;
+    --scrip-syntax-comment: #6e6660;
+}
+
+.theme-dark {
+    --scrip-syntax-keyword: #b794d6;
+    --scrip-syntax-string: #8fc9a5;
+    --scrip-syntax-number: #d0a85c;
+    --scrip-syntax-function: #8fb0cc;
+    --scrip-syntax-comment: #9c9684;
+}
+
+@media print {
+    .theme-dark {
+        --scrip-syntax-keyword: #7c3aed;
+        --scrip-syntax-string: #2f6f4f;
+        --scrip-syntax-number: #8a6a1e;
+        --scrip-syntax-function: #2b5aa0;
+        --scrip-syntax-comment: #6e6660;
+    }
+}
+
+===================================================================== */
+
+
+/* =====================================================================
+   [G] Re-pigment the eight core colors
+   ---------------------------------------------------------------------
+   Obsidian's eight colors paint Canvas cards and group labels, the
+   graph's tag and attachment nodes, colored highlights, Mermaid
+   series 5–8, and any plugin text drawn in them. Scriptorium mixes
+   each one as an RGB triplet per mode (`--color-<name>-rgb`) and
+   derives `--color-<name>` from it, so overriding the triplet is
+   enough. The stock pigments are audit-locked at 4.5:1 as text on the
+   raised surface (--layer-2) in both modes. Two rules:
+   - edit light and dark as a pair, as with the syntax inks.
+   - dark mode prints with the light set. A snippet loads after the
+     theme, so its `.theme-dark` values would win on paper too; repeat
+     the light values in a print block after them, as below.
+   The values below swap in a cooler blue and violet; each reads at
+   5.0:1 or better on the raised surface in either mode.
+   =====================================================================
+
+.theme-light {
+    --color-blue-rgb: 52, 100, 160;
+    --color-purple-rgb: 106, 84, 154;
+}
+
+.theme-dark {
+    --color-blue-rgb: 156, 186, 240;
+    --color-purple-rgb: 192, 170, 236;
+}
+
+@media print {
+    .theme-dark {
+        --color-blue-rgb: 52, 100, 160;
+        --color-purple-rgb: 106, 84, 154;
+    }
+}
+
+===================================================================== */
+
+
+/* =====================================================================
+   Token reference
+   ---------------------------------------------------------------------
+   One line per token, grouped by family, with stock defaults noted
+   where helpful. Starting at 1.0.0, the tokens listed here (along with
+   the Tier 2 base ramps above) form the frozen 1.x token surface;
+   anything not listed here (including `--scrip-icon-*` glyph URIs) is
+   internal and may change without notice.
+
+   Texture & chrome
+     --scrip-app-texture           texture layered over the app canvas (noise | none)
+     --scrip-texture-noise         the light-mode grain tile
+     --scrip-texture-noise-dark    the dark-mode grain tile
+     --scrip-chrome-muted-opacity  resting opacity of quiet chrome (0.72)
+     --scrip-icon-stroke-modifier  icon stroke multiplier (0.8 thins core icons)
+
+   Paper & surfaces
+     --scrip-surface-paper         primary paper surface
+     --scrip-table-header-bg       Bases table header surface
+     --scrip-native-surface        native panel surface (settings, modals)
+     --scrip-reading-paper-radius  reading sheet corner radius
+     --scrip-reading-paper-border  reading sheet hairline frame
+     --scrip-reading-paper-shadow  reading sheet shadow
+
+   Ink
+     --scrip-ink-strong            primary text ink
+     --scrip-ink-soft              secondary ink (captions, meta)
+     --scrip-ink-faint             faintest ink (placeholders, whispers)
+
+   Rules
+     --scrip-editorial-rule        rule under H1 headings (gradient)
+     --scrip-editorial-rule-strong rule under the note title (gradient)
+     --scrip-rule-soft             softest separator (78% border mix)
+     --scrip-rule-strong           firmer separator (88% border mix)
+     --scrip-native-rule           native panel separator
+     --scrip-heading-accent        ink of the rule under H1 headings
+
+   Shadows
+     --scrip-shadow-color          shadow hue as an HSL triplet (deg sat% light%)
+     --scrip-shadow-ambient        multi-layer soft light source
+     --scrip-shadow-key            the key light pass
+     --scrip-shadow-s              small composite (key + ambient)
+     --scrip-shadow-l              large layered composite shadow
+     --scrip-shadow-tactile        pressed-control shadow
+
+   Syntax (code faces)
+     --scrip-syntax-keyword        keywords, tags, attributes (rust / copper)
+     --scrip-syntax-string         strings, chars, attr values (moss / sage)
+     --scrip-syntax-number         numbers, booleans, constants (ochre / amber)
+     --scrip-syntax-function       functions, class names (slate / cornflower)
+     --scrip-syntax-comment        comments, prolog, cdata (warm gray, italic)
+     --scrip-syntax-surface        code block surface behind the five inks
+
+   Pigments (one RGB triplet per mode; --color-<name> derives from it)
+     --color-red-rgb               Canvas color 1, red highlights
+     --color-orange-rgb            Canvas color 2, orange highlights
+     --color-yellow-rgb            Canvas color 3, yellow highlights, graph attachments
+     --color-green-rgb             Canvas color 4, green highlights, graph tags
+     --color-cyan-rgb              Canvas color 5, Mermaid series 7
+     --color-blue-rgb              blue highlights, Mermaid series 5
+     --color-purple-rgb            Canvas color 6, purple highlights, Mermaid series 6
+     --color-pink-rgb              Mermaid series 8
+
+   Type
+     --scrip-type-h1-size          h1, derived from text size (x2.16)
+     --scrip-type-h1-leading       h1 line height (1.16, unitless)
+     --scrip-type-h1-tracking      h1 letter spacing (em)
+     --scrip-type-h2-size          h2 (x1.62) — plus -leading / -tracking
+     --scrip-type-h3-size          h3 (x1.24) — plus -leading / -tracking
+     --scrip-type-h4-size          h4 (x1.08) — plus h5 (x0.98) / h6 (x0.9)
+     --scrip-type-inline-title-size inline titles (x2.08) — plus -leading / -tracking
+     --scrip-line-height-prose     body prose line height (1.72; reading view adds +0.08 to 1.8)
+     --scrip-font-heading-stack    heading serif stack
+     --scrip-font-cjk-stack        CJK sans stack (UI & body fallback)
+     --scrip-font-mono-stack       code stack
+
+   Odds & ends
+     --scrip-highlight-dir         search-hit highlight sweep direction (RTL: flip it)
+     --scrip-status-expanded-width expanded status bar width (min(28rem, …))
+   ===================================================================== */
