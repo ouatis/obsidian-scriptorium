@@ -388,6 +388,28 @@ function contrast(a, b) {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
+// APCA-W3 0.0.98G-4g perceptual lightness contrast (Lc). Positive = dark on
+// light; negative = light on dark. Informational telemetry alongside WCAG 2.x.
+function apcaLc([fr, fg, fb], [br, bg, bb]) {
+  const toY = (r, g, b) =>
+    0.2126729 * (r / 255) ** 2.4 +
+    0.7151522 * (g / 255) ** 2.4 +
+    0.072175 * (b / 255) ** 2.4;
+  let yTxt = toY(fr, fg, fb);
+  let yBg = toY(br, bg, bb);
+  const blkThrs = 0.022;
+  const blkClmp = 1.414;
+  if (yTxt <= blkThrs) yTxt += (blkThrs - yTxt) ** blkClmp;
+  if (yBg <= blkThrs) yBg += (blkThrs - yBg) ** blkClmp;
+  if (Math.abs(yBg - yTxt) < 0.0005) return 0;
+  if (yBg > yTxt) {
+    const sapc = (yBg ** 0.56 - yTxt ** 0.57) * 1.14;
+    return sapc < 0.1 ? 0 : (sapc - 0.027) * 100;
+  }
+  const sapc = (yBg ** 0.65 - yTxt ** 0.62) * 1.14;
+  return sapc > -0.1 ? 0 : (sapc + 0.027) * 100;
+}
+
 function describe(color) {
   if (!color) return "unresolved";
   const [r, g, b, a] = color.map((value) => Math.round(value * 100) / 100);
@@ -1007,9 +1029,11 @@ for (const mode of [...MODES, "print-dark", "reduce"]) {
       continue;
     }
     const ratio = `${row.ratio.toFixed(2)}:1`.padStart(8);
+    const lcVal = row.fg && row.bg ? apcaLc(row.fg, row.bg) : null;
+    const lcText = lcVal === null ? "          " : `Lc ${(lcVal >= 0 ? "+" : "") + lcVal.toFixed(1)}`.padStart(9);
     const mark = row.status === "FAIL" ? "FAIL" : row.status === "waived" ? "waive" : "ok";
     const note = row.waive ? `  — ${row.waive}` : row.note ? `  — ${row.note}` : "";
-    console.log(`  ${label} ${ratio}  >= ${row.min}  ${mark}${note}`);
+    console.log(`  ${label} ${ratio}  ${lcText}  >= ${row.min}  ${mark}${note}`);
     if (verbose) {
       console.log(`  ${" ".repeat(width)}  fg ${describe(row.fg)}  bg ${describe(row.bg)}`);
     }
@@ -1025,6 +1049,29 @@ console.log(
   `\n${rows.length} checks: ${passing.length} ok, ${waived.length} waived, ` +
     `${unresolved.length} unresolved, ${failures.length} failing`,
 );
+
+// Informational APCA telemetry (non-gating): tracks dark-mode glare ceiling,
+// ink-tier perceptual ladder, and WCAG-green text pairs below |Lc| 45.
+for (const mode of MODES) {
+  const byId = new Map(
+    rows.filter((r) => r.mode === mode && r.fg && r.bg).map((r) => [r.id, apcaLc(r.fg, r.bg)]),
+  );
+  const ladder = ["prose/paper", "ink-soft/paper", "ink-faint/paper", "faint/paper"]
+    .map((id) => (byId.has(id) ? `${id.split("/")[0]} ${byId.get(id).toFixed(1)}` : null))
+    .filter(Boolean)
+    .join(" > ");
+  const linkLc = byId.has("link/paper") ? `link ${byId.get("link/paper").toFixed(1)}` : "";
+  const sub45 = rows.filter(
+    (r) =>
+      r.mode === mode &&
+      r.status === "ok" &&
+      r.min >= 4.5 &&
+      r.fg &&
+      r.bg &&
+      Math.abs(apcaLc(r.fg, r.bg)) < 45,
+  ).length;
+  console.log(`APCA[${mode}] ${ladder}${linkLc ? ` | ${linkLc}` : ""} | text<Lc45: ${sub45}`);
+}
 
 for (const row of unresolved) {
   console.error(`! ${row.mode} ${row.id}: an input resolves outside this file`);
