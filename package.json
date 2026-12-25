@@ -12,6 +12,7 @@
     "check:readme": "node scripts/check-readme.mjs",
     "audit:contrast": "node scripts/audit-contrast.mjs",
     "test:css": "node tests/computed-css.mjs",
+    "specimen": "node scripts/capture-specimen.mjs",
     "validate:release": "node scripts/validate-release.mjs",
     "version": "node version-bump.mjs",
     "verify": "npm run audit:deps && npm run lint && npm run build && npm run check:css && npm run check:readme && npm run audit:contrast && git diff --exit-code theme.css",
