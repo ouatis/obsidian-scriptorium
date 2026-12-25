@@ -124,7 +124,7 @@
 
 
     --color-accent-rgb-light: 173, 62, 50;
-    --color-accent-rgb-dark: 214, 118, 100;
+    --color-accent-rgb-dark: 232, 144, 126;
     --color-accent-fill-rgb-light: 173, 62, 50;
 
     --color-accent-fill-rgb-dark: 176, 66, 53;
@@ -285,9 +285,10 @@
     --border-subtle-1-rgb: var(--border-subtle-0-rgb);
     --border-subtle-2-rgb: var(--gray-70);
     --border-strong-1-rgb: var(--gray-60);
-    --text-primary-rgb: var(--gray-10);
+    --text-primary-rgb: 239, 232, 218;
     --text-secondary-rgb: var(--gray-20);
     --text-muted-rgb: var(--gray-30);
+    --text-faint: rgb(var(--gray-50));
     --text-error: #e59f94;
     --text-success: #91bc91;
     --text-warning: #f0b95a;
@@ -324,10 +325,10 @@
     --scrip-syntax-string: #9db27f;
     --scrip-syntax-number: #d0a85c;
     --scrip-syntax-function: #8fb0cc;
-    --scrip-syntax-comment: #9c9684;
+    --scrip-syntax-comment: #b0aa98;
 
     --mermaid-background: rgb(var(--gray-100));
-    --mermaid-text-color: rgb(var(--gray-10));
+    --mermaid-text-color: rgb(var(--text-primary-rgb));
     --mermaid-muted-color: rgb(var(--gray-40));
     --mermaid-line-color: rgb(var(--gray-50));
     --mermaid-surface: rgb(var(--gray-90));
