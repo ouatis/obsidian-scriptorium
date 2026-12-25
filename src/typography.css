@@ -1,13 +1,12 @@
 .markdown-source-view {
     line-height: var(--line-height-normal);
-    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures contextual;
     font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    text-autospace: normal;
 
     @media (max-width: 900px) {
-        font-feature-settings: "kern" 1, "liga" 1;
+        font-variant-ligatures: common-ligatures;
     }
 }
 
@@ -25,18 +24,23 @@
     line-height: var(--line-height-relaxed);
     max-width: var(--size-max-width-reading);
     margin: 0 auto;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures contextual;
+    font-variant-east-asian: proportional-width;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "palt" 1;
-
     text-autospace: normal;
 
     @media (max-width: 900px) {
         max-width: var(--size-max-width-mobile);
-        font-feature-settings: "kern" 1, "liga" 1;
+        font-variant-ligatures: common-ligatures;
+        font-variant-east-asian: normal;
     }
+}
+
+.theme-dark :is(.markdown-source-view, .markdown-preview-view) {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .markdown-reading-view .markdown-preview-view {

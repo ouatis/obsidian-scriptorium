@@ -525,6 +525,45 @@ check("a hovered button keeps its text at AA contrast", async (browser) => {
   await ctx.close();
 });
 
+check("font smoothing activates in dark mode only and editor avoids optimizeLegibility", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const read = () =>
+    page.evaluate(() => {
+      const preview = getComputedStyle(document.getElementById("reading-paper"));
+      const source = getComputedStyle(document.getElementById("source-view"));
+      const table = getComputedStyle(document.getElementById("data-table"));
+      return {
+        previewSmoothing: preview.webkitFontSmoothing,
+        sourceSmoothing: source.webkitFontSmoothing,
+        previewRendering: preview.textRendering,
+        sourceRendering: source.textRendering,
+        previewFeatures: preview.fontFeatureSettings,
+        sourceFeatures: source.fontFeatureSettings,
+        tableNumeric: table.fontVariantNumeric,
+      };
+    });
+
+  const light = await read();
+  assert.notEqual(light.previewSmoothing, "antialiased", `light reading view should keep native smoothing, got "${light.previewSmoothing}"`);
+  assert.notEqual(light.sourceSmoothing, "antialiased", `light source view should keep native smoothing, got "${light.sourceSmoothing}"`);
+  assert.equal(light.previewRendering, "optimizelegibility", `reading view should keep optimizeLegibility, got "${light.previewRendering}"`);
+  assert.notEqual(light.sourceRendering, "optimizelegibility", `CodeMirror source view should avoid optimizeLegibility, got "${light.sourceRendering}"`);
+  assert.equal(light.previewFeatures, "normal", `reading view should use high-level font-variant instead of raw font-feature-settings, got "${light.previewFeatures}"`);
+  assert.equal(light.sourceFeatures, "normal", `source view should use high-level font-variant instead of raw font-feature-settings, got "${light.sourceFeatures}"`);
+  assert.equal(light.tableNumeric, "tabular-nums", `data table should preserve tabular-nums, got "${light.tableNumeric}"`);
+
+  await page.evaluate(() => {
+    document.body.classList.replace("theme-light", "theme-dark");
+  });
+  const dark = await read();
+  assert.equal(dark.previewSmoothing, "antialiased", `dark reading view should use antialiased smoothing, got "${dark.previewSmoothing}"`);
+  assert.equal(dark.sourceSmoothing, "antialiased", `dark source view should use antialiased smoothing, got "${dark.sourceSmoothing}"`);
+  await ctx.close();
+});
+
 const launchOptions = process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : {};
