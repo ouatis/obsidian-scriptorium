@@ -12,6 +12,8 @@
       --font-interface: var(--font-interface-theme, var(--font-default));
       --font-monospace: var(--font-monospace-theme, monospace);
       font-size: var(--font-text-size);
+      font-family: var(--font-text);
+      color: var(--text-normal);
       margin: 0;
     }
   </style>
@@ -80,7 +82,7 @@
       </div>
 
       <div class="markdown-reading-view">
-        <div class="markdown-preview-view" id="reading-paper">
+        <div class="markdown-preview-view markdown-rendered" id="reading-paper">
           <div class="inline-title">Desk over panel</div>
           <h1>一级标题 Heading One</h1>
           <h2>二级标题 Heading Two</h2>
@@ -98,6 +100,12 @@
             </tbody>
           </table>
           <pre><code>const desk = "quiet";</code></pre>
+          <ul class="contains-task-list" id="task-specimen">
+            <li class="task-list-item is-checked" data-task="!"><input class="task-list-item-checkbox" type="checkbox" checked /> Important note</li>
+            <li class="task-list-item is-checked" data-task="?"><input class="task-list-item-checkbox" type="checkbox" checked /> Open question</li>
+            <li class="task-list-item is-checked" data-task=">"><input class="task-list-item-checkbox" type="checkbox" checked /> Forwarded item</li>
+            <li class="task-list-item is-checked" data-task="-"><input class="task-list-item-checkbox" type="checkbox" checked /> Cancelled item</li>
+          </ul>
           <div class="metadata-container" id="props-container">
             <div class="metadata-properties-heading">Properties</div>
             <div class="metadata-property">

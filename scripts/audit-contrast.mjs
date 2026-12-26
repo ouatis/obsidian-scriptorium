@@ -1050,18 +1050,20 @@ console.log(
     `${unresolved.length} unresolved, ${failures.length} failing`,
 );
 
-// Informational APCA telemetry (non-gating): tracks dark-mode glare ceiling,
-// ink-tier perceptual ladder, and WCAG-green text pairs below |Lc| 45.
+// APCA-W3 perceptual contract gates alongside WCAG 2.x: locks prose legibility,
+// dark-mode glare ceiling, ink-tier hierarchy, link floor, and zero AA text < Lc 45.
+const apcaFailures = [];
 for (const mode of MODES) {
   const byId = new Map(
     rows.filter((r) => r.mode === mode && r.fg && r.bg).map((r) => [r.id, apcaLc(r.fg, r.bg)]),
   );
-  const ladder = ["prose/paper", "ink-soft/paper", "ink-faint/paper", "faint/paper"]
+  const ladderIds = ["prose/paper", "ink-soft/paper", "ink-faint/paper", "faint/paper"];
+  const ladder = ladderIds
     .map((id) => (byId.has(id) ? `${id.split("/")[0]} ${byId.get(id).toFixed(1)}` : null))
     .filter(Boolean)
     .join(" > ");
   const linkLc = byId.has("link/paper") ? `link ${byId.get("link/paper").toFixed(1)}` : "";
-  const sub45 = rows.filter(
+  const sub45Rows = rows.filter(
     (r) =>
       r.mode === mode &&
       r.status === "ok" &&
@@ -1069,15 +1071,49 @@ for (const mode of MODES) {
       r.fg &&
       r.bg &&
       Math.abs(apcaLc(r.fg, r.bg)) < 45,
-  ).length;
-  console.log(`APCA[${mode}] ${ladder}${linkLc ? ` | ${linkLc}` : ""} | text<Lc45: ${sub45}`);
+  );
+  console.log(`APCA[${mode}] ${ladder}${linkLc ? ` | ${linkLc}` : ""} | text<Lc45: ${sub45Rows.length}`);
+
+  const abs = (id) => (byId.has(id) ? Math.abs(byId.get(id)) : null);
+  const prose = abs("prose/paper");
+  const soft = abs("ink-soft/paper");
+  const inkFaint = abs("ink-faint/paper");
+  const faint = abs("faint/paper");
+  const link = abs("link/paper");
+
+  if (prose !== null && prose < 75) {
+    apcaFailures.push(`${mode} prose/paper |Lc| ${prose.toFixed(1)} < 75`);
+  }
+  if (soft !== null && soft < 75) {
+    apcaFailures.push(`${mode} ink-soft/paper |Lc| ${soft.toFixed(1)} < 75`);
+  }
+  if (mode === "dark" && prose !== null && prose > 95) {
+    apcaFailures.push(`dark prose/paper |Lc| ${prose.toFixed(1)} > 95 (nocturnal glare ceiling)`);
+  }
+  if (link !== null && link < 50) {
+    apcaFailures.push(`${mode} link/paper |Lc| ${link.toFixed(1)} < 50`);
+  }
+  if (
+    prose !== null &&
+    soft !== null &&
+    inkFaint !== null &&
+    faint !== null &&
+    !(prose > soft && soft > inkFaint && inkFaint > faint)
+  ) {
+    apcaFailures.push(
+      `${mode} ink ladder not strictly monotonic (${prose.toFixed(1)}, ${soft.toFixed(1)}, ${inkFaint.toFixed(1)}, ${faint.toFixed(1)})`,
+    );
+  }
+  for (const r of sub45Rows) {
+    apcaFailures.push(`${mode} ${r.id} |Lc| ${Math.abs(apcaLc(r.fg, r.bg)).toFixed(1)} < 45`);
+  }
 }
 
 for (const row of unresolved) {
   console.error(`! ${row.mode} ${row.id}: an input resolves outside this file`);
 }
 
-if (failures.length > 0 || unresolved.length > 0) {
+if (failures.length > 0 || unresolved.length > 0 || apcaFailures.length > 0) {
   if (unresolved.length > 0) {
     console.error(
       "✗ an audited token no longer resolves in src/theme.css — a renamed or " +
@@ -1090,6 +1126,9 @@ if (failures.length > 0 || unresolved.length > 0) {
         ? `✗ ${row.mode} ${row.id}: ${row.note}`
         : `✗ ${row.mode} ${row.id}: ${row.ratio.toFixed(2)}:1 < ${row.min}:1`,
     );
+  }
+  for (const msg of apcaFailures) {
+    console.error(`✗ APCA ${msg}`);
   }
   process.exit(1);
 }

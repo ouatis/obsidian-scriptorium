@@ -46,3 +46,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Assert computed CSS properties
         run: npm run test:css
+      - name: Capture visual specimen
+        run: npm run specimen
+      - name: Upload visual specimen artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: scriptorium-visual-specimen
+          path: artifacts/specimen
+          retention-days: 14
