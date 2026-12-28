@@ -564,6 +564,73 @@ check("font smoothing activates in dark mode only and editor avoids optimizeLegi
   await ctx.close();
 });
 
+check("font stacks stay strictly IBM Plex plus standard generics and code uses slashed-zero", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const info = await page.evaluate(() => {
+    const bodyCs = getComputedStyle(document.body);
+    const preCs = getComputedStyle(document.querySelector("#reading-paper pre"));
+    return {
+      cjkStack: bodyCs.getPropertyValue("--scrip-font-cjk-stack").trim(),
+      headingStack: bodyCs.getPropertyValue("--scrip-font-heading-stack").trim(),
+      monoStack: bodyCs.getPropertyValue("--scrip-font-mono-stack").trim(),
+      preNumeric: preCs.fontVariantNumeric,
+    };
+  });
+
+  assert.equal(
+    info.cjkStack,
+    '"IBM Plex Sans", "IBM Plex Sans SC", "IBM Plex Sans JP", system-ui, sans-serif',
+    `unexpected body font stack: ${info.cjkStack}`,
+  );
+  assert.equal(
+    info.headingStack,
+    '\'??\', "IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif',
+    `unexpected heading font stack: ${info.headingStack}`,
+  );
+  assert.equal(
+    info.monoStack,
+    '"IBM Plex Mono", ui-monospace, monospace',
+    `unexpected mono font stack: ${info.monoStack}`,
+  );
+  assert.equal(info.preNumeric, "slashed-zero", `code block should enable slashed-zero, got "${info.preNumeric}"`);
+
+  // Verify Obsidian Appearance font overrides lead UI, body, headings, and code,
+  // while an explicit Style Settings / snippet heading stack can still lock headings.
+  const overridden = await page.evaluate(() => {
+    document.body.style.setProperty("--font-interface-override", '"Inter"');
+    document.body.style.setProperty("--font-text-override", '"LXGW WenKai"');
+    document.body.style.setProperty("--font-monospace-override", '"JetBrains Mono"');
+    const first = {
+      ui: getComputedStyle(document.getElementById("tab-active")).fontFamily,
+      body: getComputedStyle(document.getElementById("prose-p")).fontFamily,
+      title: getComputedStyle(document.querySelector("#reading-paper .inline-title")).fontFamily,
+      h1: getComputedStyle(document.querySelector("#reading-paper h1")).fontFamily,
+      code: getComputedStyle(document.querySelector("#reading-paper pre")).fontFamily,
+    };
+    document.body.style.setProperty(
+      "--scrip-font-heading-stack",
+      '"IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif',
+    );
+    const locked = {
+      body: getComputedStyle(document.getElementById("prose-p")).fontFamily,
+      h1: getComputedStyle(document.querySelector("#reading-paper h1")).fontFamily,
+    };
+    return { first, locked };
+  });
+
+  assert.match(overridden.first.ui, /^"?Inter"?\s*,/, `interface override should lead UI font, got ${overridden.first.ui}`);
+  assert.ok(overridden.first.body.startsWith('"LXGW WenKai"'), `text override should lead body font, got ${overridden.first.body}`);
+  assert.ok(overridden.first.title.startsWith('"LXGW WenKai"'), `text override should lead inline title, got ${overridden.first.title}`);
+  assert.ok(overridden.first.h1.startsWith('"LXGW WenKai"'), `text override should lead h1, got ${overridden.first.h1}`);
+  assert.ok(overridden.first.code.startsWith('"JetBrains Mono"'), `mono override should lead code font, got ${overridden.first.code}`);
+  assert.ok(overridden.locked.body.startsWith('"LXGW WenKai"'), `explicit heading lock should not change body, got ${overridden.locked.body}`);
+  assert.ok(overridden.locked.h1.startsWith('"IBM Plex Serif"'), `explicit heading lock should win over text override, got ${overridden.locked.h1}`);
+  await ctx.close();
+});
+
 const launchOptions = process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : {};

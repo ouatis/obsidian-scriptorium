@@ -8,9 +8,12 @@
     body {
       --font-text-size: 16px;
       --font-default: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-text: var(--font-text-theme, var(--font-default));
-      --font-interface: var(--font-interface-theme, var(--font-default));
-      --font-monospace: var(--font-monospace-theme, monospace);
+      --font-interface-override: '??';
+      --font-text-override: '??';
+      --font-monospace-override: '??';
+      --font-text: var(--font-text-override), var(--font-text-theme, var(--font-default));
+      --font-interface: var(--font-interface-override), var(--font-interface-theme, var(--font-default));
+      --font-monospace: var(--font-monospace-override), var(--font-monospace-theme, monospace);
       font-size: var(--font-text-size);
       font-family: var(--font-text);
       color: var(--text-normal);
