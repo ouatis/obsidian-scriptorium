@@ -460,7 +460,7 @@ body {
     text-autospace: normal;
     hanging-punctuation: first;
 
-    --scrip-font-heading-stack: "IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif;
+    --scrip-font-heading-stack: var(--font-text-override, "??"), "IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif;
     --density-modifier: 1;
     --file-line-width: 40em;
     --scrip-line-height-prose: 1.72;

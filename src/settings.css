@@ -37,18 +37,16 @@ settings:
     level: 2
   - id: scrip-font-heading-stack
     title: Heading typeface
-    description: Headings only; body text keeps the theme's sans pairing.
+    description: Headings follow your Obsidian Text font by default, or lock headings to an IBM Plex family below.
     type: variable-select
-    default: '"IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif'
+    default: 'var(--font-text-override, "??"), "IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif'
     options:
-      - label: IBM Plex Serif (theme default)
-        value: '"IBM Plex Serif", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Noto Serif JP", "Hiragino Mincho ProN", "Noto Serif TC", "Times New Roman", serif'
-      - label: Noto Serif SC first
-        value: '"Noto Serif SC", "Source Han Serif SC", "Georgia", "Times New Roman", serif'
-      - label: System serif
-        value: 'Georgia, "Times New Roman", "Songti SC", "SimSun", serif'
-      - label: Sans, matching the body
-        value: '"IBM Plex Sans", "IBM Plex Sans SC", "IBM Plex Sans JP", -apple-system, "BlinkMacSystemFont", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif'
+      - label: Follow Text font, or IBM Plex Serif (theme default)
+        value: 'var(--font-text-override, "??"), "IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif'
+      - label: Always IBM Plex Serif (override Text font)
+        value: '"IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif'
+      - label: Always IBM Plex Sans (matching body sans)
+        value: '"IBM Plex Sans", "IBM Plex Sans SC", "IBM Plex Sans JP", system-ui, sans-serif'
   - id: scrip-info
     title: Token contract
     description: Everything else stays adjustable through the token contract — see `snippet-example.css` in the theme repository for the annotated token tour.
