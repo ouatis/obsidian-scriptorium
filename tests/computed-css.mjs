@@ -564,6 +564,41 @@ check("font smoothing activates in dark mode only and editor avoids optimizeLegi
   await ctx.close();
 });
 
+check("font stacks stay strictly IBM Plex plus standard generics and code uses slashed-zero", async (browser) => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto(fixtureUrl, { waitUntil: "load" });
+
+  const info = await page.evaluate(() => {
+    const bodyCs = getComputedStyle(document.body);
+    const preCs = getComputedStyle(document.querySelector("#reading-paper pre"));
+    return {
+      cjkStack: bodyCs.getPropertyValue("--scrip-font-cjk-stack").trim(),
+      headingStack: bodyCs.getPropertyValue("--scrip-font-heading-stack").trim(),
+      monoStack: bodyCs.getPropertyValue("--scrip-font-mono-stack").trim(),
+      preNumeric: preCs.fontVariantNumeric,
+    };
+  });
+
+  assert.equal(
+    info.cjkStack,
+    '"IBM Plex Sans", "IBM Plex Sans SC", "IBM Plex Sans JP", system-ui, sans-serif',
+    `unexpected body font stack: ${info.cjkStack}`,
+  );
+  assert.equal(
+    info.headingStack,
+    '"IBM Plex Serif", "IBM Plex Sans SC", "IBM Plex Sans JP", ui-serif, serif',
+    `unexpected heading font stack: ${info.headingStack}`,
+  );
+  assert.equal(
+    info.monoStack,
+    '"IBM Plex Mono", ui-monospace, monospace',
+    `unexpected mono font stack: ${info.monoStack}`,
+  );
+  assert.equal(info.preNumeric, "slashed-zero", `code block should enable slashed-zero, got "${info.preNumeric}"`);
+  await ctx.close();
+});
+
 const launchOptions = process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : {};
